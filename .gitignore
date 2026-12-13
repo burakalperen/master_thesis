@@ -35,3 +35,6 @@ experiments/05_metric_validation_v2/zhang_cikti/
 experiments/05_metric_validation_v2/uretec_karsilastirma/
 experiments/05_metric_validation_v2/örnek_sentetik_bozulma_katalogları/*.png
 experiments/05_metric_validation_v2/zhang_onay_*.png
+report/progress_report_small.tex
+report/progress_report_small.aux
+report/fig_jpg/
