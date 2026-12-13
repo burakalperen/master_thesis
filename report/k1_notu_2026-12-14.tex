@@ -125,15 +125,38 @@ v1--v3, Seri~J, Zhang) aynı desen çıktı --- SAM ile ölçülen metrikler art
 metrikleri artmıyor. Açık uç, bölge haritasının her denemede SAM'den gelmesi; harita kaynağı değiştirilince
 tablo değişirse yöntem yolu yeniden açılır. İki olası çerçeve:
 \begin{itemize}
-  \item \textbf{Yöntem makalesi:} SAM'siz bir haritayla (Mask2Former ya da insan maskesi) rehber satırı bağımsız hakemde kazanç
-        verirse; ``SAM'i hakem değil rehber yapın, haritayı şuradan alın'' çizgisi kurulur.
+  \item \textbf{Yöntem makalesi:} yöntem yolunda hâlâ denenmemiş birkaç kapı var; hepsi K1 altyapısıyla
+        birer günlük iş ve aynı bağımsız hakemlerle ölçülecek:
+        \begin{itemize}
+          \item \emph{Harita kaynağı:} rehber satırını SAM'siz bir haritayla (Mask2Former; üst sınır olarak
+                insan maskesi) tekrar etmek. Kazanç çıkarsa sorun mekanizma değil SAM haritasıdır.
+          \item \emph{Özellik düzeyinde rehberlik:} SAM'in maskesini değil, image encoder özelliklerini
+                (256 kanal, 64$\times$64) renklendiriciye koşul olarak vermek. Literatürde segmentör
+                özelliğiyle koşullama var (DeepLab tabanlı), dondurulmuş foundation-model özelliğiyle yok.
+          \item \emph{Bölge-farkındalıklı dikkat (K2):} enjeksiyon yerine SAM bölgesi içinde kısıtlı
+                self-attention (MT-Color tarzı maske-attention); ortalama yerine bölge içi ilişki.
+          \item \emph{Daha güçlü taban:} aynı dört satır DDColor gibi güncel bir renklendiricide; Zhang'ın
+                256 px, 2016 mimarisi tavanı düşürüyor olabilir.
+          \item \emph{Etkileşimli çerçeve:} SAM'in kullanıcı tıklamasından bölge seçtiği, rengin bölgeye
+                uygulandığı yarı-otomatik renklendirme; farklı bir makale, ama SAM'in güçlü olduğu yer.
+        \end{itemize}
+        Bunlardan biri bağımsız hakemde kazanç verirse ``SAM'i hakem değil rehber yapın, haritayı/özelliği
+        şuradan alın'' çizgisi kurulur.
   \item \textbf{Değerlendirme/analiz makalesi:} vermezse. Elimizdeki tablo ana sonuç olur: \emph{SAM-tabanlı
         critic/rehber ile SAM-tabanlı değerlendirme birbirini besler; bağımsız segmentör ve kenar metrikleri
         bunu doğrulamaz; basit bir son-işlem aynı SAM artışını daha fazla verir.} Ön-kayıtlı kriterler, gerçek
         renklendirici ve dört kurulum bu çerçeveyi savunulabilir kılıyor.
 \end{itemize}
 
+\noindent\textbf{Hesaplama maliyeti.} Koşular RunPod'da kiralık tek bir RTX 4090 (24 GB) üzerinde yapıldı.
+K1 zinciri (dört eğitim + 300 val ölçümü) 4 saat 11 dakika sürdü: kontrol 14 dk, rehber 12 dk, hakem
+$\lambda{=}1$ ve $\lambda{=}5$ 94'er dk (SAM'in 1024 px'te ileri-geri geçişi, 24 GB VRAM dolu), ölçüm 37 dk.
+K1b (rehber tekrarı + ölçüm) 21 dk. Kurulum ve doğrulama koşularıyla birlikte toplam $\approx$5 GPU-saati,
+$\approx$4,5 \$. Aynı hakem eğitimi lokalde (M4, MPS) adım başına 7 dakika sürüyordu, yani bu test lokalde
+yapılamazdı.
+
+\medskip
 \noindent Kod, loglar ve görüntü düzeyi sonuçlar:
 \url{https://github.com/burakalperen/master_thesis/tree/main/experiments/09_zhang_k1}
-(deney kartı, özet tablo, görüntü düzeyi JSON, cfg ve loglar). 
+(deney kartı, eğitim ve ölçüm kodu, özet tablo, görüntü düzeyi JSON, cfg ve loglar).
 \end{document}
