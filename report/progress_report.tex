@@ -122,7 +122,11 @@ loss işe yarıyor mu.
         olarak kullanmak: bölge bilgisi loss'a değil mimariye (bölge enjeksiyonlu U-Net); iki loss varyantı
         yalnız teşhis kontrolü. Enjeksiyon insan maskesinde küçük, seed'e dayanıklı, gri-SAM haritasıyla da
         kalan bir kazanç verdi; ama eğitimsiz bölge medyanı onu geçti. Sebep ortam: sepya MSE tabanında taşacak
-        renk yok. Lokal seri kapatıldı; test renk basan modelde (Zhang) yapılacak.
+        renk yok. Lokal seri kapatıldı; test renk basan modelde (Zhang) yapıldı (§\ref{sec:k1}).
+  \item \hyperref[sec:k1]{§\ref{sec:k1} K1: Zhang tabanında dört satır (13--14.12).} Gerçekten renk basan
+        Zhang ECCV16 fine-tune edildi: kontrol / SAM hakem / SAM rehber / eğitimsiz medyan, ön-kayıtlı kriterle.
+        Üçü de yalnız SAM-ölçümlü metrikleri yükseltti; Mask2Former ve CDR'de kazanç yok. Yöntem iddiası düştü;
+        çerçeve analiz makalesine kaydı.
 \end{itemize}
 
 \paragraph{\hyperref[sec:durum]{§\ref{sec:durum} Bugünkü durum, limitasyonlar, açık işler.}}
@@ -145,7 +149,7 @@ loss işe yarıyor mu.
         ayakta durması gerekiyor.
   \item \hyperref[sec:yanlis]{§\ref{sec:yanlis} Neyi yanlış yapıyor olabiliriz.} Temel sorun: sepya MSE
         tabanında taşacak renk yok, metrik ölçtüğü şeyi ölçecek ortamda değil. İkincil: hakem seçimi, bilginin
-        loss yerine mimariye verilmesi, küçük rejim. Zemin Zhang'a taşınıyor.
+        loss yerine mimariye verilmesi, küçük rejim. Zemin Zhang'a taşındı; tablo değişmedi.
 \end{itemize}
 \clearpage
 
@@ -1480,8 +1484,79 @@ seri burada kapatıldı.
 \textbf{Sıradaki tek test:} renk basan bir modelde (Zhang ECCV16 fine-tune, GPU makinesi) aynı kontrol
 mantığıyla dört satır: kontrol / SAM rehber (bölge enjeksiyonu, gri-SAM haritası) / SAM hakem (v2 loss) /
 eğitimsiz medyan. Tez sorusu doğrudan orada cevaplanır: dondurulmuş SAM, renk basan bir modelde nesne
-tutarlılığını artırıyor mu ve en iyi nasıl kullanılıyor? Kazanç orada da medyanın altında kalırsa yöntem
-iddiası düşer.
+tutarlılığını artırıyor mu ve en iyi nasıl kullanılıyor? Bu test 13--14.12'de yapıldı (Bölüm~\ref{sec:k1}).
+
+\subsection{K1: Zhang tabanında dört satır (13--14.12.2026)}
+\label{sec:k1}
+
+\paragraph{Neden ve ne.}
+Bölüm~\ref{sec:seriJ}'nin kararı: sepya basan küçük U-Net'te taşacak renk olmadığından, SAM'in katkısı ancak
+gerçekten renk basan bir modelde ölçülebilir. Zhang ECCV16 (Zhang vd.\ 2016; 32M parametre, 313 ab kutusu
+üzerinde sınıflandırma, renkli çıktı) önceden eğitilmiş ağırlığından aynı 5000 görüntüde kısa fine-tune edildi
+(5 epoch, batch 8, seed 42, lr $10^{-5}$, BN istatistikleri donuk, Zhang'ın kendi sınıflandırma loss'u). Dört
+satır, hepsi aynı reçeteyle:
+\begin{enumerate}
+  \item \textbf{Kontrol:} SAM yok.
+  \item \textbf{SAM rehber:} bölge enjeksiyonu, Seri~J'deki mekanizma Zhang'ın son katmanından önceki 256
+        kanallı özelliğe ($F' = F + W\cdot\mathrm{ortalama}_R(F)$, $W$ sıfır-init); harita gri görüntüden LoRA'lı
+        SAM ile.
+  \item \textbf{SAM hakem:} v2 SC loss'u (orijinal SAM @ çıktı vs.\ orijinal SAM @ GT, BCE+Dice), Zhang loss'u
+        $\approx 4{,}5$ ve SC $\approx 0{,}7$ olduğundan $\lambda \in \{1, 5\}$.
+  \item \textbf{Eğitimsiz medyan:} kontrolün çıktısında her SAM bölgesinin ab rengi bölge medyanına eşitlenir
+        (Bölüm~\ref{sec:seriJ} K5'in Zhang sürümü).
+\end{enumerate}
+Ölçüm Seri~J ile aynı (300 val, COCO insan maskesi, Mask2Former, CDR, PSNR/LPIPS) artı \emph{renklilik}
+(Hasler--Süsstrunk): çıktının gerçekten renkli olduğunu sayıyla göstermek için. Ön-kayıtlı kriter, koşudan önce
+yazıldı: rehber $-$ kontrol COCO çözülebilir $\ge +0{,}02$ ve GA sıfırı dışlasın; M2F aynı yönde; rehber
+medyanı geçsin; renklilik kontrolün $\ge \%90$'ı; PSNR $\ge -0{,}3$ dB. Koşular RunPod'da (RTX 4090,
+$\sim$3,5 saat, $\sim$4 \$). Bir sapma kaydedildi: ilk koşuda (K1) enjeksiyon modülü lr $10^{-5}$ ile hiç
+hareket etmedi (ağırlık normu 0,18, çıktı kontrolle birebir aynı); rehber satırı modüle ayrı lr ($10^{-3}$)
+ile tekrarlandı (K1b, norm 6,8). Tabloda K1b verilmiştir; kriter değişmedi.
+
+\paragraph{Sonuç.}
+\begin{table}[H]\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+satır $-$ kontrol (300 val) & COCO tümü & COCO çözülebilir & M2F-mIoU & CDR & pGT SAM-mIoU & renklilik \\
+\midrule
+kontrol $-$ Zhang orijinal (fine-tune etkisi) & +0.001 & +0.010 & +0.008 & 0.000 & \textbf{+0.008} & $-$3 \\
+SAM hakem $\lambda{=}1$   & $-$0.002 & +0.005 & 0.000 & 0.000 & \textbf{+0.010} & $-$2 \\
+SAM hakem $\lambda{=}5$   & \textbf{$-$0.008} & +0.006 & +0.005 & +0.001 & \textbf{+0.015} & $-$4 \\
+SAM rehber (K1b)          & \textbf{+0.007} & \textbf{+0.011} & $-$0.007 & \textbf{$-$0.001} & \textbf{+0.013} & $-$1 \\
+eğitimsiz medyan          & +0.011 & \textbf{+0.036} & 0.000 & \textbf{$-$0.008} & \textbf{+0.057} & 0 \\
+\bottomrule
+\end{tabular}
+\caption{K1/K1b. Kalın: \%95 GA sıfırı dışlıyor. Düzeyler: Zhang kontrol COCO 0,441 / çözülebilir 0,648 /
+M2F 0,774 / PSNR 22,6 / renklilik 37; maskesiz MSE U-Net 0,440 / 0,651 / 0,781 / 23,6 / 16; GT renklilik 33.
+Tam tablo \texttt{experiments/08\_local\_series/summary\_zhang.md}.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig/cikti_zhangK1.jpg}
+\caption{K1 çıktıları, aynı sabit 5 val görüntüsü. Sütunlar: gri, GT, Zhang orijinal, kontrol (fine-tune),
+rehber (K1b), hakem $\lambda{=}1$, hakem $\lambda{=}5$, medyan. Zhang gerçekten renk basıyor (gökyüzü, çimen);
+U-Net panellerindeki sepya yok. Satırlar arasındaki fark gözle küçük.}
+\end{figure}
+\begin{itemize}
+  \item \textbf{Zemin doğru:} renklilik Zhang 37, U-Net 16, GT 33; ``taşacak renk yok'' itirazı kapandı.
+  \item \textbf{Hakem yolu Zhang'da da SAM'e özgü:} pGT SAM-mIoU artıyor, insan maskesi ve M2F sıfır;
+        $\lambda{=}5$'te insan maskesinde zarar. U-Net'teki v1/v2/v3 bulgusu gerçek renklendiricide tekrarlandı
+        (dördüncü kurulum).
+  \item \textbf{Rehber yolu kriteri sağlamadı:} insan maskesinde küçük artı ($+0{,}011$, eşik $+0{,}02$), M2F
+        \emph{eksi}, CDR eksi, medyanın üçte biri. Modül öğrendi ama öğrendiği şey ``SAM bölgesi içinde rengi
+        düzleştir''.
+  \item \textbf{Üç kullanım biçiminin imzası aynı:} hakem, rehber ve eğitimsiz medyan, SAM'in ölçtüğü her şeyi
+        (pGT, insan maskesi) yükseltiyor; SAM'siz hakem (M2F) ve kenar metriği (CDR) yükselmiyor ya da
+        düşüyor. İnsan-maskesi metriği de SAM'i ölçüm aracı olarak kullandığından bu etkiye açık; eğitimsiz
+        medyanın eğitilmiş mekanizmaların 3 katı ``kazanç'' vermesi bunu doğruluyor.
+\end{itemize}
+
+\paragraph{Karar (14.12).}
+Ön-kayıtlı kural uyarınca yöntem makalesi iddiası düştü: dondurulmuş SAM, renk basan bir renklendiricide
+hakem, rehber ya da son-işlem olarak kullanıldığında bağımsız hakemlerde nesne tutarlılığını artırmıyor.
+Elde kalan, dört kurulumda (U-Net v1--v3, Seri~J, Zhang K1) ön-kayıtlı kriterle gösterilmiş tutarlı bir
+analiz sonucu: \emph{SAM-tabanlı critic/rehber ile SAM-tabanlı değerlendirme birbirini besler; bağımsız
+segmentör ve kenar metrikleri bunu doğrulamaz}. Makale çerçevesi buna göre analiz/değerlendirme makalesine
+kayar (Bölüm~\ref{sec:katki}); hocayla görüşülecek.
 
 \section{Bugünkü durum, limitasyonlar ve açık işler}
 \label{sec:durum}
@@ -1516,6 +1591,9 @@ iddiası düşer.
   \item \textbf{SAM'i rehber olarak kullanmak çalışıyor ama bu tabanda küçük} (Bölüm~\ref{sec:seriJ}):
         bölge enjeksiyonu insan maskesinde üç seed havuzunda $+0{,}006$ [+0{,}002, +0{,}010], gri-SAM
         haritasıyla da kalıyor; ama eğitimsiz bölge medyanı onu geçiyor. Sepya MSE tabanında tavan.
+  \item \textbf{Renk basan tabanda da sonuç değişmedi} (Bölüm~\ref{sec:k1}): Zhang'da hakem, rehber ve
+        eğitimsiz medyan yalnız SAM-ölçümlü metrikleri yükseltti; M2F ve CDR'de kazanç yok. Ön-kayıtlı kriter
+        sağlanmadı; yöntem iddiası düştü.
 \end{enumerate}
 \subsection{Ana iddianın bugünkü hali}
 \label{sec:iddia}
@@ -1529,10 +1607,10 @@ Bölüm~\ref{sec:yontem}'deki hedef iddianın üç parçası, iki kullanım biç
         rehber kullanımında SAM döngüde olmadığı için soru farklı: kazanç insan maskesinde var ama
         eğitimsiz medyanın altında.
 \end{itemize}
-Bugünkü dürüst cümle: \emph{``Dondurulmuş SAM'i loss hakemi yapmak bağımsız hakemlere taşınmayan
-kazanç verir; bölge yapısını rehber olarak vermek küçük ve seed'e dayanıklı kazanç verir, ama
-sepya basan küçük tabanda bu kazanç eğitimsiz bir bölge medyanını geçmez. Yöntem iddiası renk basan
-bir tabanda sınanmadan yazılamaz.''}
+Bugünkü dürüst cümle (14.12): \emph{``Dondurulmuş SAM, renklendirmede hakem (loss), rehber (mimari) ya da
+son-işlem olarak kullanıldığında SAM ile ölçülen tutarlılığı artırır; bağımsız segmentör (Mask2Former) ve kenar
+metriği (CDR) bunu doğrulamaz. Bu, küçük U-Net'te üç sürümde ve gerçek bir renklendiricide (Zhang) ön-kayıtlı
+kriterle gösterildi.''} Yöntem iddiası yazılamaz; değerlendirme iddiası yazılabilir.
 
 \paragraph{FastSAM ve Mask2Former neden ayrışıyor?}
 İki hakem farklı şey ölçüyor. Mask2Former sınıf eğitimli, bütün-nesne düzeyinde ve SAM'den bağımsız
@@ -1605,14 +1683,12 @@ gerçek bir modelde tekrar.
   \item \textbf{Literatür baseline'ı yok.} DDColor / ColTran / DeOldify ile kıyas yapılmadı.
 \end{enumerate}
 \paragraph{Değerlendirme.}
-Bugünkü haliyle makale ``sağlam problem analizi $+$ metrik karakterizasyonu $+$ `hakem kullanımı
-taşınmıyor, rehber kullanımı küçük' bulgusu'' seviyesinde. (a)~maddesi denendi ve kapandı: v3 etkiyi
-büyütmedi (09.12). Geriye tek şey kaldı: (b)~renk basan bir tabanda (Zhang ECCV16 fine-tune) aynı
-kontrol mantığıyla dört satır: kontrol / SAM rehber / SAM hakem / eğitimsiz medyan. Bu 2 haftalık iş
-(GPU makinesi gerekiyor). Rehber satırı medyanı ve kontrolü insan maskesinde ve M2F'te güven aralığıyla
-geçerse yöntem makalesi; geçmezse makale ``negatif ama öğretici'' karakterizasyon çalışmasına döner:
-\emph{``dondurulmuş segmentör critic'i SAM skorunu artırır ama bağımsız segmentörlere taşınmaz; bölge
-rehberi küçük kazanç verir ama basit bir son-işlemi geçmez''}. Bu da yayınlanabilir, ama daha zor satılır.
+(a)~v3 etkiyi büyütmedi (09.12); (b)~Zhang'da dört satır koşuldu ve kriter sağlanmadı (14.12,
+Bölüm~\ref{sec:k1}). İki yol da kapandı; makale ``negatif ama öğretici'' karakterizasyon çalışmasıdır:
+\emph{``dondurulmuş segmentör critic'i/rehberi SAM skorunu artırır ama bağımsız segmentörlere ve kenar
+metriğine taşınmaz; basit bir son-işlem aynı SAM artışını daha fazla verir; SAM-tabanlı değerlendirme bu
+yüzden yanıltıcıdır''}. Güçlü yanları: dört kurulum, ön-kayıtlı kriterler, gerçek renklendirici, eşleşmiş
+istatistik. Zayıf yanı: yöntem önermiyor; hedef dergi/çalıştay buna göre seçilmeli.
 
 \subsection{Açık işler}
 \label{sec:acik}
@@ -1620,17 +1696,16 @@ rehberi küçük kazanç verir ama basit bir son-işlemi geçmez''}. Bu da yayı
   \item \textbf{Tamamlananlar:} 300 val ölçümü (05.12); giriş kılavuzu ablasyonu (07.12, kılavuz
         gereksiz); v3 (09.12, loss yolu kapandı); Seri~J, J5 gri harita, J6 üç seed, K5 medyan baseline
         (09--11.12). Lokal sepya serisi kapatıldı.
-  \item \textbf{GPU makinesi (K0):} RunPod (RTX 4090 sınıfı, saniye bazlı ücret, kalıcı disk); kurulum ve
-        koşu script'leri \texttt{cloud/}. Zhang hakem satırı lokalde (MPS) adım başına 7 dk, 4090'da $\sim$3 s.
-  \item \textbf{Zhang ECCV16 fine-tune, dört satır (K1):} kontrol / SAM rehber (bölge enjeksiyonu,
-        gri-SAM haritası) / SAM hakem (v2 loss) / eğitimsiz bölge medyanı. Ölçüm: COCO insan maskesi,
-        M2F, CDR, PSNR/LPIPS, renklilik. Kriter koşudan önce yazılacak: rehber, medyanı ve kontrolü insan
-        maskesinde GA ile geçmeli, renk kalitesi düşmemeli. Q2 kararını veren tek deney.
-  \item \textbf{K1 olumluysa:} 3 seed $+$ held-out val 300--999 (K3); harita ablasyonu oracle / LoRA'lı /
-        LoRA'sız (K4, ``LoRA şart mı''); maske-attention varyantı (K2); Hicsonmez tarzı adversarial
-        segmentasyon baseline'ı (K6); küçük insan çalışması (K8).
-  \item \textbf{Hocayla toplantı:} Zhang sonucundan önce; makine maliyeti, hedef dergi ve çerçeve
-        (yöntem mi, analiz mi) onun da kararı.
+  \item \textbf{Tamamlandı (14.12):} RunPod ortamı (K0, \texttt{cloud/}); Zhang dört satır K1 ve rehber
+        tekrarı K1b (Bölüm~\ref{sec:k1}). Kriter sağlanmadı.
+  \item \textbf{Hocayla toplantı (öncelik):} çerçeve kararı. Öneri: analiz/değerlendirme makalesi;
+        hedef dergi/çalıştay buna göre.
+  \item \textbf{Analiz makalesini güçlendirecek işler:} Hicsonmez tarzı yayınlanmış segmentör-critic'in
+        aynı protokolde ölçümü (K6; ``tuzak başkalarının yönteminde de var mı''); Zhang'ın COCO insan
+        maskesiyle tam ölçümü; K1 için 3 seed $+$ held-out val 300--999 (K3); küçük insan çalışması (K8).
+  \item \textbf{Yöntem yolunda kalan tek açık soru:} SAM'den bağımsız bir harita kaynağıyla (ör.\ Mask2Former
+        ya da insan maskesi, oracle) rehber satırı; SAM'siz hakemde kazanç çıkarsa sorun harita kaynağıdır,
+        çıkmazsa mekanizma. Küçük iş, K1 altyapısıyla 1 saat.
   \item \textbf{Doküman:} README pipeline'ı v2 hedefine ve rehber kullanımına göre güncellenecek.
   \item \textbf{Yazım:} metrik bölümü karakterizasyon olarak; related work emsal tablosu (critic türü /
         modalite uyarlaması / GT gereksinimi / sınıf bağımlılığı / rehber-hakem ayrımı).
@@ -1670,6 +1745,9 @@ Bütün çalışma tek bir zincir olarak okunabilir; her adım bir öncekinin a�
   \item \textbf{Seri J ve devamı (09--13.12):} SAM rehber olarak, bölge enjeksiyonu. İnsan maskesinde
         küçük, seed'e dayanıklı, gri haritayla kalan kazanç; ama eğitimsiz bölge medyanı onu geçti.
         Teşhis: sepya tabanda taşacak renk yok. Lokal seri kapatıldı; test Zhang'da.
+  \item \textbf{K1, Zhang tabanı (13--14.12):} renk basan modelde dört satır, ön-kayıtlı kriter. Hakem,
+        rehber ve eğitimsiz medyan yalnız SAM-ölçümlü metrikleri yükseltti; M2F ve CDR'de kazanç yok.
+        Yöntem iddiası düştü.
 \end{enumerate}
 
 \paragraph{Bugün elimizde olan.}
@@ -1679,10 +1757,8 @@ bulgusu (üç sürümde) ve rehber kullanımında küçük, seed'e dayanıklı b
 
 \paragraph{Eksikler (önem sırasıyla).}
 \begin{enumerate}
-  \item \textbf{Renk basan tabanda test yok:} bütün sonuçlar sepya basan küçük U-Net'ten; Zhang
-        ECCV16 fine-tune (kontrol / rehber / hakem / medyan) Q2 için tek kritik eksik.
-  \item \textbf{Etki küçük ve bu tabanda büyümüyor:} loss yolu v3'te büyümedi; rehber yolu
-        eğitimsiz medyanın altında. Büyüyüp büyümeyeceği zeminle birlikte anlaşılacak.
+  \item \textbf{Yöntem yok:} renk basan tabanda da (Zhang) hiçbir kullanım biçimi bağımsız hakemlerde
+        kazanç vermedi. Makale yöntem değil, değerlendirme/analiz makalesi olarak yazılacak.
   \item \textbf{LoRA'nın yeri belirsiz:} giriş kanalı olarak gereksiz, rehber haritası olarak işe
         yarıyor; LoRA'sız haritayla kıyas (K4) yapılmadı.
   \item \textbf{SAM'in neyi gördüğü teşhis edilemedi:} dört hipotez elendi, mekanizma açık.
@@ -1735,13 +1811,12 @@ ama yöntem makalesinden çok ``yöntem $+$ protokol'' makalesi olur.
 \paragraph{Hedefe göre gereken.}
 \begin{itemize}
   \item 2.\ ve 3.\ maddeler tek başına Q3 ya da iyi bir workshop'a yeter.
-  \item Q2 için yöntem tarafı da ayakta durmalı: v3'te etki büyümedi (kapandı); kalan tek yol Zhang'da
-        rehber kullanımının (bölge enjeksiyonu) medyan baseline'ı ve kontrolü geçmesi. Olursa ``SAM'i
-        hakem değil rehber yapın, ve işte neden'' makalesi olur; basit yöntem o zaman artı sayılır.
-  \item Olmazsa çerçeve 2--3.\ maddelere kayar ve daha mütevazı hedef seçilir.
+  \item Yöntem tarafı kapandı (14.12): v3 büyütmedi, Zhang'da rehber de kriteri sağlamadı. Çerçeve 2--3.\
+        maddelere kaydı: ``foundation-model critic'leri renklendirmede işe yarıyor mu, nasıl ölçülmeli''
+        sorusuna dört kurulumlu, ön-kayıtlı, gerçek renklendiricili bir cevap.
 \end{itemize}
-\textbf{Hocaya soru:} hangi çerçeve, hangi dergi; karar Zhang sonucuyla birlikte verilebilir, ama
-makine maliyeti ve hedef için görüşme sonuçtan önce yapılmalı.
+\textbf{Hocaya soru:} bu çerçeveyle hangi dergi/çalıştay; K6 (yayınlanmış critic'in aynı protokolde
+ölçümü) ve küçük insan çalışması bu çerçeveyi ne kadar güçlendirir.
 
 \subsection{Neyi yanlış yapıyor olabiliriz? (09.12.2026)}
 \label{sec:yanlis}
@@ -1773,8 +1848,10 @@ biz bunu baştan kabul edip tabanı düşük tuttuk.
 \end{enumerate}
 Kısacası: yanlış olan fikirler değil, fikirlerin sınandığı zemin. J5/J6/K5 bu zeminde son testlerdi ve
 teşhisi doğruladı: kazanç var ama tavan o kadar alçak ki eğitimsiz bir düzleştirme bile ona ulaşıyor.
-Zemin değişiyor: renk basan hazır bir renklendirici (Zhang ECCV16) fine-tune edilecek, bölge mekanizması
-ona eklenecek ve aynı dört satır orada ölçülecek.
+Zemin değişti ve test yapıldı (Bölüm~\ref{sec:k1}): renk basan Zhang'da da aynı tablo çıktı. Yani
+yanlış olan zemin de değildi; SAM'in bölge bilgisi, bağımsız ölçülerde nesne tutarlılığına dönüşmüyor.
+Geriye kalan tek açık uç, harita kaynağının SAM olması: SAM'siz bir harita (Mask2Former ya da insan
+maskesi) ile rehber satırı, mekanizmanın mı kaynağın mı sorun olduğunu ayırır.
 
 \begin{thebibliography}{99}\small
 \bibitem{levin2004} A.~Levin, D.~Lischinski, Y.~Weiss. Colorization using optimization. \emph{ACM TOG (SIGGRAPH)}, 2004.
