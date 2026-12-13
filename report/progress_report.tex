@@ -307,7 +307,7 @@ $\approx$4 dB şişiriyor ve taşma/kontrol arasında 0{,}8 dB'lik sahte fark ü
         taşmasız hasardan güvenilir biçimde ayıramıyor. PSNR tanım gereği eşit.
 \end{itemize}
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{fig/deneyB_tasma_ornek.png}
+\includegraphics[width=\textwidth]{fig/deneyB_tasma_ornek.jpg}
 \caption{Deney~B üretecinden üç örnek (val görüntüleri; soldan sağa: orijinal, taşma $r{=}8/16/32$,
 eşit-PSNR kontrol). Bölgenin ortalama chroma'sı komşuya sabit basılıyor. Gerçek taşmada renk sınırdan
 uzaklaştıkça zayıflar; burada $r$ piksel boyunca aynı renk, sonra keskin kesim. Bu yüzden çok yapay:
@@ -349,7 +349,7 @@ ve aynı modele farklı mutlak değer verir (ör.\ baseline 0{,}620 / 0{,}634). 
 kıyaslanamaz; $\Delta$'lar tutarlıdır.}
 \end{table}
 \begin{figure}[H]\centering
-\includegraphics[width=0.95\textwidth]{fig/cikti_deneyC.png}
+\includegraphics[width=0.95\textwidth]{fig/cikti_deneyC.jpg}
 \caption{Deney~C çıktıları. Sütunlar: gri, GT, yalnız MSE, $+$SC pseudo-GT hedef, $+$SC kapalı döngü. Sabit rastgele 5 val görüntüsü (seed 7, ilk 300'den; val \#57, 66, 114, 150, 254), tüm çıktı panellerinde aynı; 256 px. Üç model gözle ayırt edilemiyor; hepsi düşük doygunluklu.}
 \end{figure}
 
@@ -684,7 +684,7 @@ kontrol & bant kaydırma & A$'$ ile aynı piksel kümesi ve ağırlık, komşunu
 \end{itemize}
 
 \begin{figure}[H]\centering
-\includegraphics[height=0.92\textheight]{fig/doz_uretec_ornekleri.png}
+\includegraphics[height=0.92\textheight]{fig/doz_uretec_ornekleri.jpg}
 \caption{Üreteç ve kontrol seti, beş val bölgesi (34 dB hedef, bölge$+$halka içinde yerel PSNR). Her blokta
 sol üst: GT ve seçili bölgenin sınırı (beyaz); üst sıra taşma üreteçleri (T1 color diffusion, T2 chroma
 alt-örnekleme, T3 A$'$ komşu sızıntısı); alt sıra kontroller (K1 global kayma, K2 ton döndürme, K3 iç-bölge
@@ -982,7 +982,7 @@ Zhang $-$ gri & $-$0.038 [$-$0.051, $-$0.026] & $-$0.032 [$-$0.052, $-$0.013] & 
 \end{tabular}
 \end{table}
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{fig/zhang_ornekleri.png}
+\includegraphics[width=\textwidth]{fig/zhang_ornekleri.jpg}
 \caption{Zhang ECCV16 çıktıları, beş val görüntüsü. Sütunlar: gri giriş, Zhang çıktısı, GT. Zhang'ın bilinen
 davranışı görülüyor: düşük doygunluk, sepya eğilimi ve nesne sınırını izlemeyen renk alanları (otobüs, kız
 çocuğunun eteği); segmentörlerin gri girişin altına indirdiği hatalar bunlar.}
@@ -1036,7 +1036,7 @@ giriş: full\_mse $-$ Deney C baseline   & 0.000 & $-$0.007 & $-$0.001 & +0.41 d
 sıfırı dışlıyor (M2F için Holm sonrası $p = 0{,}007$). M2F ve FastSAM SAM'siz zincir.}
 \end{table}
 \begin{figure}[H]\centering
-\includegraphics[width=0.8\textwidth]{fig/cikti_v1.png}
+\includegraphics[width=0.8\textwidth]{fig/cikti_v1.jpg}
 \caption{Tam tasarım v1 çıktıları. Sütunlar: gri, GT, \texttt{full\_mse}, \texttt{full\_sc}. Sabit rastgele 5 val görüntüsü (seed 7, ilk 300'den; val \#57, 66, 114, 150, 254), tüm çıktı panellerinde aynı; 256 px. Maske girişli iki model Deney~C'den de soluk.}
 \end{figure}
 
@@ -1224,14 +1224,14 @@ $+0{,}001$, M2F $+0{,}005$: 3 seed ile seed-düzeyi çıkarım zayıf.}
 \end{itemize}
 
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{fig/cikti_v2.png}
+\includegraphics[width=\textwidth]{fig/cikti_v2.jpg}
 \caption{Tam tasarım v2 çıktıları, üç seed. Sütunlar: gri, GT, yalnız MSE (seed 42), v2 seed 42 / 1 / 2. Sabit rastgele 5 val görüntüsü (seed 7, ilk 300'den; val \#57, 66, 114, 150, 254), tüm çıktı panellerinde aynı; 256 px. Seed'ler arası fark modeller arası farktan büyük değil.}
 \end{figure}
 
 \paragraph{Nitel örnekler (08.12).} Seçim elle değil: 300 val görüntüsü seed-42 v2 $-$ kontrol M2F SAM'siz
 görüntü farkına göre sıralandı; en iyi 2, medyana en yakın 2, en kötü 2 alındı.
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{fig/v2_nitel_panel.png}
+\includegraphics[width=\textwidth]{fig/v2_nitel_panel.jpg}
 \caption{Satır etiketinde M2F SAM'siz görüntü farkı (v2 $-$ yalnız MSE). Sütunlar: gri, GT, tam tasarım yalnız
 MSE, v2, maskesiz yalnız MSE, maskesiz v2 (hepsi seed 42, 256 px).}
 \end{figure}
@@ -1284,7 +1284,7 @@ farklı bir biçimde (bölge-ortalaması özellik enjeksiyonu, Seri~J, 09.12) ve
 kazanç görüldü; bu ayrıca raporlanacak.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.8\textwidth]{fig/cikti_nomask.png}
+\includegraphics[width=0.8\textwidth]{fig/cikti_nomask.jpg}
 \caption{Maskesiz ablasyon çıktıları. Sütunlar: gri, GT, maskesiz yalnız MSE, maskesiz v2. Sabit rastgele 5 val görüntüsü (seed 7, ilk 300'den; val \#57, 66, 114, 150, 254), tüm çıktı panellerinde aynı; 256 px.}
 \end{figure}
 
@@ -1355,7 +1355,7 @@ v3 bölge (tam batch)      & \textbf{+0.036} & \textbf{+0.012} & \textbf{+0.0025
 instance'lar. M2F SAM'siz zincir.}
 \end{table}
 \begin{figure}[H]\centering
-\includegraphics[width=0.95\textwidth]{fig/cikti_v3.png}
+\includegraphics[width=0.95\textwidth]{fig/cikti_v3.jpg}
 \caption{v3 çıktıları. Sütunlar: gri, GT, \texttt{full\_mse}, v3 ızgara, v3 bölge. Sabit rastgele 5 val
 görüntüsü (seed 7), diğer panellerle aynı. Gözle ayırt edilebilir fark yok.}
 \end{figure}
@@ -1440,7 +1440,7 @@ K5: eğitimsiz bölge medyanı (aynı harita)        & +0.005 & \textbf{+0.025} 
 J6'da her seed kendi seed'li kontrolüyle eşleşir). Kalın: \%95 güven aralığı sıfırı dışlıyor.}
 \end{table}
 \begin{figure}[H]\centering
-\includegraphics[width=\textwidth]{fig/cikti_seriJ.png}
+\includegraphics[width=\textwidth]{fig/cikti_seriJ.jpg}
 \caption{Seri J çıktıları. Sütunlar: gri, GT, maskesiz MSE, bölge loss $\lambda{=}1$, VGG, bölge enjeksiyonu
 (MSE), bölge enjeksiyonu $+$ bölge loss. Sabit rastgele 5 val görüntüsü (seed 7). Enjeksiyonlu çıktılar biraz
 daha renkli ama fark gözle küçük; hepsi düşük doygunluklu.}

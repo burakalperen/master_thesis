@@ -1,5 +1,5 @@
 """Egitilmis modellerin renklendirme ciktilari: sabit rastgele 5 val goruntusu (seed 7, ilk 300'den), her deney icin bir panel.
-Kullanim: python3 report/make_output_panels.py  -> report/fig/cikti_<deney>.png
+Kullanim: python3 report/make_output_panels.py  -> report/fig/cikti_<deney>.jpg
 Modeller olcum scriptinin (bagimsiz_segmentor_olcum.py) yukleyicisiyle yuklenir; cikti 256 px, padding kirpilir.
 """
 import os, sys, importlib.util, numpy as np, torch, torch.nn.functional as F
@@ -55,4 +55,4 @@ with torch.no_grad():
             for j, (lab, _) in enumerate(cols): d.text((8 + j * (T + 8), 8), lab, fill="black", font=font)
             for r, row in enumerate(rows):
                 for j, im in enumerate(row): canvas.paste(im, (8 + j * (T + 8), 30 + r * (T + 8)))
-            out = os.path.join(BASE, "report/fig", f"cikti_{key}.png"); canvas.save(out); print("yazıldı", out, canvas.size)
+            out = os.path.join(BASE, "report/fig", f"cikti_{key}.jpg"); canvas.convert("RGB").save(out, quality=85, optimize=True); print("yazıldı", out, canvas.size)
