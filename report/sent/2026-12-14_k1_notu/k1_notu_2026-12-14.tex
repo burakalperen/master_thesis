@@ -87,18 +87,28 @@ hakem $\lambda{=}1$, hakem $\lambda{=}5$, medyan. Zhang gerçekten renk basıyor
         mekanizmaların 3 katı ``kazanç'' vermesi bunu doğruluyor.
 \end{itemize}
 
-\section*{Karar ve sorular}
-Önceden yazılı kural uyarınca yöntem iddiası (``dondurulmuş SAM nesne düzeyinde tutarlılığı artırır'')
-düştü. Elde kalan, dört kurulumda (U-Net v1--v3, Seri~J, Zhang) ön-kayıtlı kriterle gösterilmiş tutarlı bir
-analiz sonucu: \emph{SAM-tabanlı critic/rehber ile SAM-tabanlı değerlendirme birbirini besler; bağımsız
-segmentör ve kenar metrikleri bunu doğrulamaz; basit bir son-işlem aynı SAM artışını daha fazla verir}.
-Makale çerçevesinin buna göre değerlendirme/analiz makalesine kaymalı mı?
-
+\section*{Değerlendirme ve sorular}
+Bu koşuda yöntem iddiası (``dondurulmuş SAM nesne düzeyinde tutarlılığı artırır'') önceden yazılı kriteri
+sağlamadı. Bunu kesin bir kapanış olarak değil, güçlü bir uyarı olarak okuyorum: dört kurulumda (U-Net
+v1--v3, Seri~J, Zhang) aynı desen çıktı --- SAM ile ölçülen metrikler artıyor, bağımsız segmentör ve kenar
+metrikleri artmıyor. Açık uç, bölge haritasının her denemede SAM'den gelmesi; harita kaynağı değiştirilince
+tablo değişirse yöntem yolu yeniden açılır. İki olası çerçeve:
+\begin{itemize}
+  \item \textbf{Yöntem makalesi:} SAM'siz haritayla rehber satırı (aşağıda 3.\ soru) bağımsız hakemde kazanç
+        verirse; ``SAM'i hakem değil rehber yapın, haritayı şuradan alın'' çizgisi kurulur.
+  \item \textbf{Değerlendirme/analiz makalesi:} vermezse. Elimizdeki tablo ana sonuç olur: \emph{SAM-tabanlı
+        critic/rehber ile SAM-tabanlı değerlendirme birbirini besler; bağımsız segmentör ve kenar metrikleri
+        bunu doğrulamaz; basit bir son-işlem aynı SAM artışını daha fazla verir.} Ön-kayıtlı kriterler, gerçek
+        renklendirici ve dört kurulum bu çerçeveyi savunulabilir kılıyor.
+\end{itemize}
+Hangi çerçevede ilerleyeceğimizi sizinle birlikte kararlaştırmak istiyorum. Sorularım:
+\begin{enumerate}
+  \item İki çerçeve için de hangi dergi ya da çalıştay uygun olur; karar için önce 3.\ soruyu mu bekleyelim?
   \item Çerçeveyi güçlendirmek için: yayınlanmış bir segmentör-critic'in (Hicsonmez vd.\ 2021/2023) aynı
         protokolde ölçümü, 3 seed + held-out, küçük bir insan çalışması. Hangileri öncelikli?
-  \item Yöntem yolunda kalan tek açık uç: harita kaynağının SAM olması. SAM'siz bir haritayla (Mask2Former
-        ya da insan maskesi) rehber satırını tekrar etmek 1 saatlik iş; mekanizmanın mı kaynağın mı sorun
-        olduğunu ayırır. Yapmaya değer mi?
+  \item Yöntem yolunda kalan açık uç: harita kaynağının SAM olması. SAM'siz bir haritayla (Mask2Former ya
+        da insan maskesi, oracle) rehber satırını tekrar etmek 1 saatlik iş; mekanizmanın mı kaynağın mı
+        sorun olduğunu ayırır. Önce bunu yapıp çerçeve kararını sonra vermeyi öneriyorum; uygun mu?
 \end{enumerate}
 
 \noindent Kod, loglar ve görüntü düzeyi sonuçlar: \url{https://github.com/burakalperen/master_thesis}
