@@ -24,5 +24,5 @@ Gözle eleme: **bekleniyor** (kullanıcı). Sonraki adım: seçilen üreteçlerl
 genişletilmiş 2AFC ölçüm script'i (N=300 pilot → 1000), eşleme ölçekleri
 PSNR (tüm hücreler) + LPIPS/CDR (çapraz sağlama, tek hücre) + mIoU (100'lük alt küme).
 
-Üreteç/yardımcı kodlar `../experiments/04_metric_case_study/` modüllerinden yüklenir
+Üreteç/yardımcı kodlar `../04_metric_case_study/` modüllerinden yüklenir
 (`sentetik_bleeding_gorseli_uret.py`, `cdr_ve_coklu_kontrol_degerlendirme.py`).

@@ -75,7 +75,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   olması — kapalı-döngü soft-vs-soft varyant tam yöntemde ablasyon adayı.
 
 ### Toplantı 2 (16.10.2026) — hocanın 3 sorusu (`docs/meetings/meeting2_2026-10-16.md`, `experiments/`)
-- [x] Soru 1a/1b — gri SAM'i ne kadar bozuyor: 20 epoch taraması, 1000 val × 4 metrik, kritik vaka / 8-region / IoU-düşüş şeritleri → ep7 resmî, hasar kuyrukta (`experiments/01_modality_gap/`, `soru1b_gorseller/`)
+- [x] Soru 1a/1b — gri SAM'i ne kadar bozuyor: 20 epoch taraması, 1000 val × 4 metrik, kritik vaka / 8-region / IoU-düşüş şeritleri → ep7 resmî, hasar kuyrukta (`experiments/01_modality_gap/`, `experiments/01b_modality_gap_figures/`)
 - [x] Soru 2a — loss differentiable mı: 4 kanıt (birim test 64/64 + gradcheck, gradyan ısı haritası, pürüzsüzlük kesiti, detach'li negatif kontrol bit-bit ≡ baseline) — 19.10.2026 (`experiments/02_loss_gradient/`)
 - [x] Soru 2b — loss stabil mi: 500 adımlık öğrenme eğrisi, +3.1 puan ve açılıyor; loss eğrileri düzgün (`experiments/03_loss_stability/`)
 - [x] Soru 3 — vaka incelemesi: 100 görüntüde 3 U-Net çıktısı, kriterle seçilmiş 6 bölge; IoU 0.02–0.20 → 0.86–0.97, PSNR/LPIPS yönsüz (`experiments/04_metric_case_study/vaka_incelemesi*`)
@@ -488,7 +488,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   loss'tan; LoRA-gri-SAM giriş kılavuzu gereksiz → yöntem sadeleşti (giriş Y, critic orijinal SAM, hedef GT). LoRA Aşama 0 analiz
   bölümünde kalır. `tam_tasarim_ozet.md` (maskesiz satırları), `loss_tabani_ozet.md`, EXPERIMENT_LOG 07.12 nomask.
 - **08.12.2026 — İlerleme raporu düzeltmeleri ve doğrulama ekleri (`report/corrections/`):** ana rapor değiştirilmedi;
-  düzeltmeler `report/corrections/corrections.tex/.pdf`, script'ler `analiz/`, çıktılar `cikti/` (yazıcı dosya varsa hata verir).
+  düzeltmeler `report/corrections/corrections.tex/.pdf`, script'ler `report/corrections/analysis/`, çıktılar `report/corrections/output/` (yazıcı dosya varsa hata verir).
   Özet: (1) Seed havuzu GA'sı bağımsız sayılmıştı; görüntü-küme GA ile 300 görüntüde M2F +0.015 [+0.008,+0.023], Holm p=1.8e-5
   (ayakta); 100 görüntüde M2F GA [−0.002,+0.021] → 04.12 kararı düzgün GA ile karşılanmıyordu. (2) v1 (gri hedef) 300 görüntüde
   M2F'de de anlamlı (+0.014); v2 − v1 anlamsız → "kusur düzeltmesi" anlatısı TERSİNE; SAM dışı kazancı büyük olasılıkla ızgara
