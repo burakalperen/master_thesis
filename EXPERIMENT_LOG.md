@@ -681,6 +681,26 @@ Okuma:
 - Fine-tune'un kendisi: PSNR +0.7, renklilik −3 (COCO'ya uyum, hafif solma), SAM +0.008.
 - Ön-kayıtlı kriter (rehber ≥ +0.02 çözülebilir, medyanı geçsin): bu koşuda sağlanmadı; rehber K1b'de yeniden ölçülecek, kriter aynı.
 
+## K1b — rehber satırı, enjeksiyon lr düzeltmesi (14.12.2026, RunPod 4090, 22 dk, `cloud/run_k1b.sh`)
+
+Tek fark: enjeksiyon modülü lr 1e-3 (param grubu), omurga 1e-5. Modül bu sefer öğrendi: |W| 6.79, maks 0.23 (K1: 0.18 / 0.004).
+
+| model − Zhang kontrol (300 val, GA %95) | COCO tümü | COCO çözülebilir | M2F SAM'siz | CDR | SAM-IoU pGT | PSNR / LPIPS | renklilik Δ |
+|---|---|---|---|---|---|---|---|
+| rehber, inj lr 1e-3 (K1b) | **+0.0067** ✓ | **+0.0113** ✓ | −0.0067 (0 içerir) | **−0.0011** ✓ | **+0.0133** ✓ | +0.09 / −0.002 | −1.1 |
+| medyan (eğitimsiz, K1) | +0.0107 | **+0.0364** ✓ | −0.0002 | **−0.0079** ✓ | **+0.0566** ✓ | +0.07 / +0.001 | – |
+| hakem λ=1 (K1) | −0.0015 | +0.0048 | +0.0001 | −0.0003 | **+0.0099** ✓ | +0.15 / −0.001 | −2.0 |
+
+Ön-kayıtlı kriter: çözülebilir ≥ +0.02 ✗ (+0.011); M2F aynı yönde ✗ (−0.007); medyanı geçsin ✗ (0.011 < 0.036); renklilik ≥ %90 ✓; PSNR ✓. **Sağlanmadı.**
+
+Okuma:
+- Enjeksiyon öğrenince imza medyan ve hakemle aynı: SAM'in ölçtüğü her şey artıyor (pGT +0.013, insan maskesi +0.011), SAM'siz hakem (M2F) düşüyor,
+  kenar metriği (CDR) düşüyor. Yani mekanizma "SAM bölgesi içinde rengi düzleştir"i öğreniyor; bu, bağımsız ölçülerde nesne tutarlılığı değil.
+  SAM döngüde değilken bile harita SAM'den geldiği için kazanç SAM'e özgü kalıyor.
+- Eğitimsiz medyan hâlâ eğitilmiş enjeksiyonun 3 katı; öğrenilen şey basit düzleştirmeden az.
+- Sonuç: Zhang tabanında da SAM'i rehber olarak vermek bağımsız hakemlerde kazanç vermiyor. Üç kullanım biçimi (hakem, rehber, test-zamanı medyan)
+  aynı tabloda; hepsi SAM-ölçümlü metrikleri yükseltip SAM'siz metrikleri yükseltmiyor. Yöntem makalesi iddiası düşüyor; analiz makalesi çerçevesi.
+
 ## Yapılacaklar
 
 Güncel iş listesi ve takibi `TODO.md` dosyasında. Bu dosya yalnızca denemelerin kayıt ve sonuçlarını tutar.

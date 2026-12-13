@@ -15,7 +15,7 @@ PANELS = {
  "v2":      ("Tam tasarım v2, 3 seed", [("gri", None), ("GT", "gt"), ("MSE s42", "full_design/unet_full_mse.pth"), ("v2 s42", "full_design/unet_full_pgt.pth"), ("v2 s1", "full_design/unet_full_pgt_s1.pth"), ("v2 s2", "full_design/unet_full_pgt_s2.pth")]),
  "nomask":  ("Maskesiz ablasyon", [("gri", None), ("GT", "gt"), ("maskesiz MSE", "full_design/unet_nomask_mse.pth"), ("maskesiz v2", "full_design/unet_nomask_pgt.pth")]),
  "v3":      ("v3 (SC tam batch)", [("gri", None), ("GT", "gt"), ("full_mse", "full_design/unet_full_mse.pth"), ("v3 ızgara", "full_design/unet_full_v3grid.pth"), ("v3 bölge", "full_design/unet_full_v3region.pth")]),
- "zhangK1": ("K1: Zhang tabanı", [("gri", None), ("GT", "gt"), ("Zhang orijinal", "zhang/orig"), ("kontrol (fine-tune)", "zhang/zhang_kontrol.pth"), ("rehber", "zhang/zhang_rehber_gri.pth"), ("hakem λ=1", "zhang/zhang_hakem_l1.pth"), ("hakem λ=5", "zhang/zhang_hakem_l5.pth"), ("medyan", "post/zhang_median_1.0")]),
+ "zhangK1": ("K1: Zhang tabanı", [("gri", None), ("GT", "gt"), ("Zhang orijinal", "zhang/orig"), ("kontrol (fine-tune)", "zhang/zhang_kontrol.pth"), ("rehber (K1b)", "zhang/zhang_rehber_gri_injlr.pth"), ("hakem λ=1", "zhang/zhang_hakem_l1.pth"), ("hakem λ=5", "zhang/zhang_hakem_l5.pth"), ("medyan", "post/zhang_median_1.0")]),
  "seriJ":   ("Seri J", [("gri", None), ("GT", "gt"), ("maskesiz MSE", "full_design/unet_nomask_mse.pth"), ("bölge loss λ=1", "seri/unet_nomask_bolge_l1.pth"), ("VGG", "seri/unet_nomask_vgg_l002.pth"), ("region MSE", "seri/unet_region_mse.pth"), ("region+bölge", "seri/unet_region_bolge_l1.pth")]),
 }
 if SECILEN: PANELS = {k: v for k, v in PANELS.items() if k in SECILEN}
