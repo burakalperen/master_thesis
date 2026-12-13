@@ -49,8 +49,9 @@ kullanılır); yalnızca colorization modeli eğitilebilir.
 | `experiments/05_metric_validation_v2/` | Metrik doğrulaması v2: 2AFC, bozulma kataloğu, Zhang gerçek-taşma hasadı (README var) |
 | `experiments/06_independent_segmentors/` | Bağımsız segmentör testi ve TÜM model ölçümleri: `bagimsiz_segmentor_olcum.py` (`bo`: model kaydı, SAM/M2F), `coco_bolge_olcum.py`, `cdr_model_olcum.py`, `*_istatistik.py`; sonuç JSON/md'ler burada |
 | `experiments/07_dose_ladder/` | Doz merdiveni (yumuşak sentetik taşma, eşit-PSNR kontroller) |
-| `experiments/08_local_series/` | Lokal eğitim serisi: `train_unet.py` (Seri J U-Net), `region_unet.py`, `gray_sam_region_maps.py` (J5 haritaları), `summarize.py`→`summary.md`; Zhang K1: `train_zhang.py`, `zhang_region.py`, `summarize_zhang.py`; zincirler `run_*.sh`; `log/`, `backup/` git dışı |
-| `cloud/` | RunPod: `setup.sh` (pod kurulum), `run_k1.sh` (K1 zinciri), `upload.sh` / `download.sh` (S3 sync; anahtar `.runpod_env`, git dışı) |
+| `experiments/08_local_series/` | Lokal eğitim serisi (Seri J): `train_unet.py`, `region_unet.py`, `gray_sam_region_maps.py` (J5 haritaları), `summarize.py`→`summary.md`; zincirler `run_*.sh`; `log/`, `backup/` git dışı |
+| `experiments/09_zhang_k1/` | Zhang K1/K1b: deney kartı README, `train_zhang.py`, `zhang_region.py`, `summarize_zhang.py`→`summary_zhang.md`, `run_k1.sh`/`run_k1b.sh`, cfg/log/sonuç JSON/panel |
+| `cloud/` | RunPod: `setup.sh` (pod kurulum), `upload.sh` / `download.sh` (S3 sync; anahtar `.runpod_env`, git dışı); deney zincirleri ilgili deney klasöründe (`experiments/09_zhang_k1/run_k1*.sh`) |
 | `report/` | `progress_report.tex/pdf` (ilerleme raporu), `fig/`, `make_output_panels.py`, `corrections/` (düzeltme analizleri), `sent/<tarih>/` (hocaya gönderilen kopyalar, dokunma) |
 | `docs/` | `meetings/` (toplantı notları), `background/` (ön rapor/sunum PDF), `writeups/`, `literature/`, `publication_plan.md`, `lora_training_log.txt` |
 | `checkpoints/` (git dışı) | `sam_lora_gray_epoch*.pth`, `full_design/`, `seri/`, `zhang/` |

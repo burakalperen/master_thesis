@@ -1,10 +1,10 @@
 """K1 ozeti: Zhang tabaninda dort satir, kontrol farklari (goruntu duzeyi bootstrap %95 GA, Wilcoxon).
 Kontrol: "Zhang kontrol" (fine-tune, enjeksiyon yok). Satirlar: kontrol − Zhang orijinal (fine-tune ne yapti),
 rehber − kontrol, hakem − kontrol, medyan − kontrol; ayrica Maskesiz MSE ve Seri region_mse_gri − maskesiz MSE (eski taban, kiyas).
-Renklilik (Hasler-Susstrunk) pq[2]'den; eski kayitlarda yoksa "–". Kullanim: python3 experiments/08_local_series/summarize_zhang.py -> experiments/08_local_series/summary_zhang.md"""
+Renklilik (Hasler-Susstrunk) pq[2]'den; eski kayitlarda yoksa "–". Kullanim: python3 experiments/09_zhang_k1/summarize_zhang.py -> experiments/09_zhang_k1/summary_zhang.md"""
 import json, os, sys, numpy as np
-_here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _here)
-from summarize import B, D, EK, ci, img_means, paired
+_here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(_here), "08_local_series"))
+from summarize import B, D, EK, ci, img_means, paired   # Seri J ozet araclari
 
 KONTROL = "Zhang kontrol [kontrol]"; ORIG = "Zhang orijinal (fine-tune yok)"
 
@@ -41,7 +41,7 @@ def main():
                  f"{np.mean([q[0] for q in pq if np.isfinite(q[0])]):.2f} | {np.mean([q[1] for q in pq]):.4f} | {np.mean(cf):.1f} |" if cf else
                  f"| {n} | {np.mean(list(a.values())):.4f} | {np.mean(list(a5.values())):.4f} | {np.mean(list(m.values())):.4f} | {np.mean(c) if c else float('nan'):.4f} | {np.mean(list(s.values())):.4f} | "
                  f"{np.mean([q[0] for q in pq if np.isfinite(q[0])]):.2f} | {np.mean([q[1] for q in pq]):.4f} | – |")
-    open(os.path.join(B, "experiments", "08_local_series", f"summary_zhang{EK}.md"), "w").write("\n".join(L) + "\n"); print("\n".join(L))
+    open(os.path.join(_here, f"summary_zhang{EK}.md"), "w").write("\n".join(L) + "\n"); print("\n".join(L))
 
 
 if __name__ == "__main__":

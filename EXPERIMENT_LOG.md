@@ -652,11 +652,11 @@ Okuma:
 - Sonuç: sepya MSE tabanında tavan; held-out (COCO 528/700'de durduruldu, `*_heldout.json` kısmi) ve K4 LoRA'sız harita lokalde iptal.
   Tek test Zhang tabanında (K1): kontrol / SAM rehber / SAM hakem (v2) / medyan baseline, aynı tablo. Rapor §6 Seri J "Okuma ve karar (13.12)".
 
-## K1 — Zhang ECCV16 tabanında dört satır (13–14.12.2026, RunPod RTX 4090, `cloud/run_k1.sh`)
+## K1 — Zhang ECCV16 tabanında dört satır (13–14.12.2026, RunPod RTX 4090, `experiments/09_zhang_k1/run_k1.sh`)
 
 Reçete: Zhang önceden eğitilmiş ağırlıktan fine-tune, 5000 train, 5 epoch, batch 8, seed 42, lr 1e-5 (tüm parametreler), BN donuk, Zhang 313-kutu
 loss + yeniden dengeleme. Satırlar: kontrol / rehber (bölge enjeksiyonu, gri-SAM LoRA haritası) / hakem (v2 SC loss, λ=1 ve 5, n_sc=4) / eğitimsiz
-bölge medyanı (kontrol çıktısı). Süre: kontrol 14 dk, rehber 12 dk, hakem 94 dk ×2, ölçüm 300 val 37 dk. Özet `experiments/08_local_series/summary_zhang.md`.
+bölge medyanı (kontrol çıktısı). Süre: kontrol 14 dk, rehber 12 dk, hakem 94 dk ×2, ölçüm 300 val 37 dk. Özet `experiments/09_zhang_k1/summary_zhang.md`.
 
 | model − kontrol (300 val, GA %95) | COCO tümü | COCO çözülebilir | M2F SAM'siz | CDR | SAM-IoU pGT | PSNR / LPIPS | renklilik Δ |
 |---|---|---|---|---|---|---|---|
@@ -681,7 +681,7 @@ Okuma:
 - Fine-tune'un kendisi: PSNR +0.7, renklilik −3 (COCO'ya uyum, hafif solma), SAM +0.008.
 - Ön-kayıtlı kriter (rehber ≥ +0.02 çözülebilir, medyanı geçsin): bu koşuda sağlanmadı; rehber K1b'de yeniden ölçülecek, kriter aynı.
 
-## K1b — rehber satırı, enjeksiyon lr düzeltmesi (14.12.2026, RunPod 4090, 22 dk, `cloud/run_k1b.sh`)
+## K1b — rehber satırı, enjeksiyon lr düzeltmesi (14.12.2026, RunPod 4090, 22 dk, `experiments/09_zhang_k1/run_k1b.sh`)
 
 Tek fark: enjeksiyon modülü lr 1e-3 (param grubu), omurga 1e-5. Modül bu sefer öğrendi: |W| 6.79, maks 0.23 (K1: 0.18 / 0.004).
 

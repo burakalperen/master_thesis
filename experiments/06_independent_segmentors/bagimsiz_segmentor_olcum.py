@@ -128,7 +128,7 @@ def _zhang_mod():
     global _zm
     if _zm is None:
         import importlib.util as _iu
-        _sp = _iu.spec_from_file_location("zhang_model", os.path.join(ev.BASE_DIR, "experiments", "08_local_series", "zhang_region.py")); _zm = _iu.module_from_spec(_sp); _sp.loader.exec_module(_zm)
+        _sp = _iu.spec_from_file_location("zhang_model", os.path.join(ev.BASE_DIR, "experiments", "09_zhang_k1", "zhang_region.py")); _zm = _iu.module_from_spec(_sp); _sp.loader.exec_module(_zm)
     return _zm
 
 
@@ -317,7 +317,7 @@ def main():
             imgs[name] = img1024
             if name in need: rec["pq"][name] = [psnr(img256[0, :, :h256, :w256], rgb256[0, :, :h256, :w256]),
                                lpips_val(img256[0, :, :h256, :w256], rgb256[0, :, :h256, :w256]),
-                               _zhang_mod().colorfulness(img256[0, :, :h256, :w256].detach().cpu()) if os.path.exists(os.path.join(ev.BASE_DIR, "experiments", "08_local_series", "zhang_region.py")) else float("nan")]
+                               _zhang_mod().colorfulness(img256[0, :, :h256, :w256].detach().cpu()) if os.path.exists(os.path.join(ev.BASE_DIR, "experiments", "09_zhang_k1", "zhang_region.py")) else float("nan")]
 
         sam_m = {n: sam_region_masks(sam, imgs[n][None], coords) for n in imgs}
         seg = {n: m2f.segmap(imgs[n], h, w) for n in imgs}

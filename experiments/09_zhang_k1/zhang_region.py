@@ -12,7 +12,7 @@ _here = os.path.dirname(os.path.abspath(__file__))
 BASE = os.environ.get("TEZ_BASE", os.path.dirname(os.path.dirname(_here)))   # experiments/08_local_series -> kok
 import sys
 sys.path.insert(0, os.path.join(BASE, "src"))
-sys.path.insert(0, _here)
+sys.path.insert(0, os.path.join(os.path.dirname(_here), "08_local_series"))
 import colorizers                      # noqa: E402
 from region_unet import region_mean          # noqa: E402  (experiments/08_local_series/region_unet.py, MAX_REG=256)
 

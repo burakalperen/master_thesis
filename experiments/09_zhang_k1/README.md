@@ -1,7 +1,7 @@
 # K1 / K1b — Zhang ECCV16 tabanında dört satır (13–14.12.2026)
 
-Deney kartı. Ayrıntılı okuma: `EXPERIMENT_LOG.md` (K1, K1b), rapor §6.8. Kod: `experiments/08_local_series/train_zhang.py`,
-`zhang_region.py`, `summarize_zhang.py`; zincirler `cloud/run_k1.sh`, `cloud/run_k1b.sh`; ortam `cloud/setup.sh` (RunPod RTX 4090).
+Deney kartı. Ayrıntılı okuma: `EXPERIMENT_LOG.md` (K1, K1b), rapor §6.8. Kod (bu klasörde): `train_zhang.py` (eğitim, üç mod), `zhang_region.py` (model sarmalayıcı, Lab, loss, enjeksiyon), `summarize_zhang.py` (özet tablo), `run_k1.sh` / `run_k1b.sh` (pod zincirleri). Ortak altyapı: `../08_local_series/` (veri yükleyici, region_mean), `../06_independent_segmentors/` (ölçüm). Eski:
+`zhang_region.py`, `summarize_zhang.py`; zincirler `experiments/09_zhang_k1/run_k1.sh`, `experiments/09_zhang_k1/run_k1b.sh`; ortam `cloud/setup.sh` (RunPod RTX 4090).
 
 ## Satırlar
 | tag | mod | not |
@@ -34,8 +34,8 @@ Deney kartı. Ayrıntılı okuma: `EXPERIMENT_LOG.md` (K1, K1b), rapor §6.8. Ko
 # çıktı üretmek
 python3 report/make_output_panels.py 300 zhangK1
 # tabloyu yeniden kurmak (ölçüm JSON'ları experiments/06_independent_segmentors/ altında)
-python3 experiments/08_local_series/summarize_zhang.py
+python3 experiments/09_zhang_k1/summarize_zhang.py
 # tek görüntü için model çıktısı (örnek)
 python3 -c "import importlib.util,torch,torch.nn.functional as F; sp=importlib.util.spec_from_file_location('bo','experiments/06_independent_segmentors/bagimsiz_segmentor_olcum.py'); bo=importlib.util.module_from_spec(sp); sp.loader.exec_module(bo); ds=bo.ev.PairedCocoDataset(bo.ev.VAL_DIR, bo.ev.IMG_SIZE, mask_dir=bo.ev.VAL_MASK_DIR); s=ds[0]; g=F.interpolate(s['gray'][None],(256,256),mode='bilinear').to(bo.DEVICE); m=bo.load_unet('zhang/zhang_rehber_gri_injlr.pth'); out=bo.unet_forward(s['name'],'zhang/zhang_rehber_gri_injlr.pth',m,g); print(out.shape)"
 ```
-Yeniden eğitmek (GPU): `cloud/run_k1.sh` ve `cloud/run_k1b.sh` (idempotent; `SMOKE=1` ile 5 dakikalık doğrulama).
+Yeniden eğitmek (GPU): `experiments/09_zhang_k1/run_k1.sh` ve `experiments/09_zhang_k1/run_k1b.sh` (idempotent; `SMOKE=1` ile 5 dakikalık doğrulama).

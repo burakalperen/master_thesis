@@ -534,9 +534,9 @@ gerekirse yanına kısa bir not / tarih eklenir.
   model→region_unet, gri_harita→gray_sam_region_maps, ozet→summarize, zhang_*→train_zhang/zhang_region/summarize_zhang, kos_*→run_*). Tüm kod/doküman
   atıfları güncellendi; smoke testler (summarize, train_unet, train_zhang, 3 ölçüm script'i, istatistik, rapor ve corrections derlemesi) geçti.
 - **13.12.2026 — K0/K1 hazırlık:** RunPod (EU-RO-1, volume `tez` 30 GB, S3 anahtarı `.runpod_env`) seçildi; Zhang tabanı kodu yazıldı ve
-  lokalde smoke edildi: `experiments/08_local_series/zhang_region.py` (Lab torch, 313-kutu loss + yeniden dengeleme, bölge enjeksiyonu model8 256-kanal, medyan,
-  renklilik), `experiments/08_local_series/train_zhang.py` (kontrol/rehber/hakem; hakem = v2 SC loss, SAM checkpointing), ölçüm script'inde `zhang/` ve
-  `post/zhang_median` dalı + pq[2] renklilik, `experiments/08_local_series/summarize_zhang.py`, `cloud/setup.sh`, `cloud/run_k1.sh` (SMOKE=1 modu), `cloud/upload.sh`,
+  lokalde smoke edildi: `experiments/09_zhang_k1/zhang_region.py` (Lab torch, 313-kutu loss + yeniden dengeleme, bölge enjeksiyonu model8 256-kanal, medyan,
+  renklilik), `experiments/09_zhang_k1/train_zhang.py` (kontrol/rehber/hakem; hakem = v2 SC loss, SAM checkpointing), ölçüm script'inde `zhang/` ve
+  `post/zhang_median` dalı + pq[2] renklilik, `experiments/09_zhang_k1/summarize_zhang.py`, `cloud/setup.sh`, `experiments/09_zhang_k1/run_k1.sh` (SMOKE=1 modu), `cloud/upload.sh`,
   `cloud/download.sh`; yollar `TEZ_BASE` ortam değişkeninde. Loss ölçeği: Zhang ≈4,5, SC ≈0,66 → hakem λ=1 ve 5. Hakem adımı MPS'te 7 dk
   (lokalde koşulmaz). Renklilik: GT 40–60, maskesiz MSE 15–17, Zhang 26–35 (sepya teşhisi sayıyla). Ön-kayıtlı kriter TODO K1'de.
 - **10–13.12.2026 — J6 3 seed + K5 test-zamanı baseline:** enjeksiyon (gri-SAM harita) 3 seed havuzunda COCO +0.0056 [+0.0022,+0.0095],

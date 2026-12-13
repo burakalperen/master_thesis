@@ -5,9 +5,9 @@ batch 8, seed 42, 256 px; onceden egitilmis Zhang agirligindan baslar (BN istati
   --mode hakem     + v2 SC loss: orijinal SAM @ cikti vs orijinal SAM @ GT (yumusak hedef), 8x8 izgara prompt, BCE+Dice,
                    her adimda --n_sc goruntu (bellek), agirlik --lam. SAM donuk, gradyan uzerinden gecer (checkpointing).
 Cikti: checkpoints/zhang/zhang_<tag>.pth, cfg_<tag>.json, hist_<tag>.json; devam: zhang_<tag>_last.pt.
-Kullanim: python3 experiments/08_local_series/train_zhang.py --tag kontrol --mode kontrol
-          python3 experiments/08_local_series/train_zhang.py --tag rehber_gri --mode rehber --mask_dir masks_gray_lora
-          python3 experiments/08_local_series/train_zhang.py --tag hakem_l005 --mode hakem --lam 0.05 --n_sc 2
+Kullanim: python3 experiments/09_zhang_k1/train_zhang.py --tag kontrol --mode kontrol
+          python3 experiments/09_zhang_k1/train_zhang.py --tag rehber_gri --mode rehber --mask_dir masks_gray_lora
+          python3 experiments/09_zhang_k1/train_zhang.py --tag hakem_l005 --mode hakem --lam 0.05 --n_sc 2
 """
 import argparse, json, os, sys, time, importlib.util
 os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
@@ -15,6 +15,7 @@ import numpy as np, torch, torch.nn.functional as F
 from torch.utils.data import DataLoader
 from torch.utils.checkpoint import checkpoint
 _here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _here)
+sys.path.insert(0, os.path.join(os.path.dirname(_here), "08_local_series"))   # DS, BASE, DEVICE: Seri J egitim altyapisi
 import zhang_region as Z
 from train_unet import DS, BASE, DEVICE, BATCH, EPOCHS, SEED
 
