@@ -1,10 +1,10 @@
 #!/bin/bash
-# RunPod network volume'a (EU-RO-1, bucket w1gmo6dodh) proje verisini S3 API ile yukler. Anahtar: .runpod_env (ekrana yazilmaz).
+# RunPod network volume'a proje verisini S3 API ile yukler. Anahtar: .runpod_env (ekrana yazilmaz).
 # Kullanim: bash cloud/upload.sh   (idempotent: aws s3 sync yalniz degisenleri gonderir)
 set -o pipefail
 cd /Users/burak.ayaz/Desktop/burak_ws/master
 set -a; source .runpod_env; set +a
-EP="--region eu-ro-1 --endpoint-url https://s3api-eu-ro-1.runpod.io"; B="s3://w1gmo6dodh/master"
+EP="--region ${RUNPOD_REGION:?} --endpoint-url ${RUNPOD_S3_ENDPOINT:?}"; B="s3://${RUNPOD_BUCKET:?}/master"   # degerler .runpod_env icinde
 sync() { echo "=== $1 $(date +%H:%M:%S)"; aws s3 sync $EP "$1" "$B/$1" --only-show-errors "${@:2}"; }
 sync dataset --exclude "*/sam_gray_edges/*"
 sync checkpoints --exclude "sam_lora_gray_epoch*" --include "sam_lora_gray_epoch7.pth" --exclude "zhang/*smoke*" --exclude "*_last.pt"
