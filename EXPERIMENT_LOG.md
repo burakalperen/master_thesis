@@ -652,6 +652,35 @@ Okuma:
 - Sonuç: sepya MSE tabanında tavan; held-out (COCO 528/700'de durduruldu, `*_heldout.json` kısmi) ve K4 LoRA'sız harita lokalde iptal.
   Tek test Zhang tabanında (K1): kontrol / SAM rehber / SAM hakem (v2) / medyan baseline, aynı tablo. Rapor §6 Seri J "Okuma ve karar (13.12)".
 
+## K1 — Zhang ECCV16 tabanında dört satır (13–14.12.2026, RunPod RTX 4090, `cloud/run_k1.sh`)
+
+Reçete: Zhang önceden eğitilmiş ağırlıktan fine-tune, 5000 train, 5 epoch, batch 8, seed 42, lr 1e-5 (tüm parametreler), BN donuk, Zhang 313-kutu
+loss + yeniden dengeleme. Satırlar: kontrol / rehber (bölge enjeksiyonu, gri-SAM LoRA haritası) / hakem (v2 SC loss, λ=1 ve 5, n_sc=4) / eğitimsiz
+bölge medyanı (kontrol çıktısı). Süre: kontrol 14 dk, rehber 12 dk, hakem 94 dk ×2, ölçüm 300 val 37 dk. Özet `experiments/08_local_series/summary_zhang.md`.
+
+| model − kontrol (300 val, GA %95) | COCO tümü | COCO çözülebilir | M2F SAM'siz | CDR | SAM-IoU pGT | PSNR / LPIPS | renklilik Δ |
+|---|---|---|---|---|---|---|---|
+| kontrol − Zhang orijinal (fine-tune etkisi) | +0.0006 | +0.0100 | +0.0084 | +0.0001 | **+0.0082** ✓ | +0.70 dB / −0.009 | −3.0 |
+| rehber (enjeksiyon) | +0.0003 | +0.0022 | −0.0016 | −0.0001 | +0.0016 | +0.00 / −0.000 | 0.0 |
+| hakem λ=1 | −0.0015 | +0.0048 | +0.0001 | −0.0003 | **+0.0099** ✓ | +0.15 / −0.001 | −2.0 |
+| hakem λ=5 | **−0.0078** ✓ | +0.0055 | +0.0046 | +0.0005 | **+0.0146** ✓ | +0.45 / −0.002 | −4.3 |
+| medyan (eğitimsiz) | +0.0107 | **+0.0364** ✓ | −0.0002 | **−0.0079** ✓ | **+0.0566** ✓ | +0.07 / +0.001 | – |
+| medyan ½ | **+0.0104** ✓ | **+0.0281** ✓ | +0.0012 | +0.0002 | **+0.0363** ✓ | +0.11 / −0.001 | – |
+
+Düzeyler: Zhang kontrol COCO 0.441 / çözülebilir 0.648 / M2F 0.774 / PSNR 22.6 / renklilik 37 (maskesiz MSE U-Net: 0.440 / 0.651 / 0.781 / 23.6 / ~16).
+
+Okuma:
+- **Hakem (SC loss) yolu Zhang'da da SAM'e özgü:** SAM-IoU pGT ↑ (+0.010/+0.015), insan maskesi ve M2F sıfır; λ=5'te insan maskesinde zarar (−0.008 ✓).
+  U-Net'teki v1/v2/v3 bulgusu gerçek bir renklendiricide tekrarlandı.
+- **Rehber satırı test edilemedi:** enjeksiyon ağırlıkları eğitim sonunda hâlâ ~0 (norm 0.18, maks |w| 0.004; omurga conv ~0.23). lr 1e-5 ile 3125
+  adımda sıfır-init modül hareket edemedi; kontrolle çıktı birebir aynı (PSNR/LPIPS/renklilik özdeş). Bu bir null sonuç değil, protokol hatası:
+  yeni modüle ayrı lr gerekir (U-Net'te 2e-4 ile çalışmıştı). → K1b: param grubu (inj lr 1e-3, omurga 1e-5), tek koşu ~12 dk.
+- **Medyan baseline Zhang'da da SAM-ölçümlü metrikleri yükseltiyor** (insan maskesi +0.036, pGT +0.057) ama M2F sıfır ve CDR düşüyor (−0.008 ✓):
+  düzleştirme SAM'in maske çıkarmasını kolaylaştırıyor, SAM'siz hakem ve kenar metriği bunu kazanç saymıyor. "İnsan maskesi" metriği de SAM'i ölçüm
+  aracı olarak kullandığından bu etkiye açık; makalede M2F ve CDR ile birlikte okunmalı.
+- Fine-tune'un kendisi: PSNR +0.7, renklilik −3 (COCO'ya uyum, hafif solma), SAM +0.008.
+- Ön-kayıtlı kriter (rehber ≥ +0.02 çözülebilir, medyanı geçsin): bu koşuda sağlanmadı; rehber K1b'de yeniden ölçülecek, kriter aynı.
+
 ## Yapılacaklar
 
 Güncel iş listesi ve takibi `TODO.md` dosyasında. Bu dosya yalnızca denemelerin kayıt ve sonuçlarını tutar.

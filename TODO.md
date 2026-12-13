@@ -147,7 +147,8 @@ Kontrol = aynı mimari/veri/seed/init/epoch, yalnız MSE. Geçen varyant → 3 s
 Gerekçe: rapor §7 "Neyi yanlış yapıyor olabiliriz": sepya tabanda taşma yok, kazanç alanı dar. Hepsi aynı kontrol mantığıyla.
 - [~] K0. (13.12: RunPod seçildi — Secure Cloud EU-RO-1, network volume `tez` 30 GB, S3 anahtarı `.runpod_env`; pod: RTX 4090 ya da RTX PRO 4000,
       PyTorch şablonu. Kurulum `cloud/setup.sh`; yükleme `cloud/upload.sh` (onayla); indirme `cloud/download.sh`. Pod yalnız GPU işleri için.)
-- [ ] K1. **Zhang ECCV16 fine-tune, dört satır** (`experiments/08_local_series/train_zhang.py`, `experiments/08_local_series/zhang_region.py`, zincir `cloud/run_k1.sh`, özet `experiments/08_local_series/summarize_zhang.py`):
+- [x] K1. (14.12: koşuldu; hakem SAM'e özgü, medyan SAM-metriklerini şişiriyor/M2F 0/CDR ↓, rehber geçersiz — enjeksiyon lr 1e-5'te hareket etmedi.
+      EXPERIMENT_LOG K1.) **Zhang ECCV16 fine-tune, dört satır** (`experiments/08_local_series/train_zhang.py`, `experiments/08_local_series/zhang_region.py`, zincir `cloud/run_k1.sh`, özet `experiments/08_local_series/summarize_zhang.py`):
       kontrol / rehber (bölge enjeksiyonu `model8` 256-kanal özelliğe, sıfır-init 1×1, harita `masks_gray_lora`) / hakem (v2 SC loss, λ=1 ve λ=5,
       n_sc=4) / eğitimsiz medyan (kontrol çıktısında, ölçümde `post/zhang_median`). Reçete: 5000 train, 5 epoch, batch 8, seed 42, lr 1e-5, BN donuk,
       Zhang 313-kutu loss + yeniden dengeleme (prior train setinden). Ölçüm 300 val: COCO insan maskesi (tümü/çözülebilir), M2F, CDR, PSNR/LPIPS,
@@ -155,6 +156,8 @@ Gerekçe: rapor §7 "Neyi yanlış yapıyor olabiliriz": sepya tabanda taşma yo
       **Ön-kayıtlı kriter (13.12, koşudan önce):** rehber − kontrol COCO çözülebilir ≥ +0.02 ve GA sıfırı dışlasın; M2F aynı yönde (GA ≥ 0);
       rehber − medyan COCO çözülebilir GA sıfırı dışlasın (eğitilmiş mekanizma eğitimsiz düzleştirmeyi geçmeli); renklilik kontrolün ≥ %90'ı;
       PSNR ≥ −0,3 dB. Üçü de sağlanırsa yöntem makalesi yolu açık; sağlanmazsa analiz makalesi çerçevesi.
+- [ ] K1b. **Rehber tekrar, param grubu:** enjeksiyon lr 1e-3 (`--inj_lr`), omurga 1e-5; aynı kriter; ~12 dk + ölçüm. Enjeksiyon ağırlık normu
+      eğitim sonunda raporlanacak (hareket etti mi). `cloud/run_k1b.sh`.
 - [ ] K2. Zhang + maske-attention (aynı yere bölge-içi self-attention bloğu): enjeksiyon yetiyor mu, attention gerekli mi.
 - [ ] K3. K1 olumluysa 3 seed + held-out val 300–999 (700 görüntü harita ~10 dk L4).
 - [ ] K4. (lokal sepya tabanında iptal, 13.12; Zhang tabanında yapılacak) Harita ablasyonu: pGT (oracle) / gri-SAM LoRA / gri-SAM LoRA'sız → "LoRA gerekli mi" (Aşama 0'ın makaledeki yeri).

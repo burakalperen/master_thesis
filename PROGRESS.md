@@ -522,6 +522,9 @@ gerekirse yanına kısa bir not / tarih eklenir.
   [+0.0020,+0.0137], çözülebilir +0.0089, CDR +0.0010 GA>0, PSNR −0.11 dB; oracle (+0.0066) ile aynı düzey, harita darboğaz değil.
   +bölge loss gri haritada ek pay yok (COCO +0.0006; yalnız pGT SAM-IoU +0.0127). Haritalar `dataset/*/masks_gray_lora/` kalıcı,
   Zhang (K1) için kullanılacak. `experiments/08_local_series/summary.md`, EXPERIMENT_LOG 10.12 J5.
+- **13–14.12.2026 — K1 Zhang dört satır (RunPod 4090, ~3 sa, ~3 $):** hakem (SC loss) Zhang'da da SAM'e özgü (pGT ↑, insan maskesi/M2F 0, λ=5'te
+  insan maskesinde −0.008 ✓); medyan baseline SAM-ölçümlü metrikleri yükseltiyor (çözülebilir +0.036) ama M2F 0, CDR −0.008; rehber satırı geçersiz:
+  sıfır-init enjeksiyon lr 1e-5 ile hiç hareket etmedi (ağırlık ~0, çıktı kontrolle özdeş) → K1b param-grup lr ile tekrar. EXPERIMENT_LOG K1.
 - **13.12.2026 — Depo yeniden düzenlendi (GitHub `burakalperen/master_thesis`):** toplantı-numaralı klasörler `experiments/01..08_*`,
   notebook'lar `notebooks/01..13_*`, Zhang portu `src/colorizers`, bulut `cloud/`, rapor `report/` (hocaya gönderilen kopya `report/sent/2026-12-13_v1/`
   birebir), belgeler `docs/`; `to-do.md`→`TODO.md`, `general_plan.md`→`EXPERIMENT_LOG.md`, `seri/`→`experiments/08_local_series/` (egit→train_unet,

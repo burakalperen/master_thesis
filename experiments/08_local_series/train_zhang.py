@@ -69,10 +69,11 @@ def main():
     ap.add_argument("--lam", type=float, default=0.0); ap.add_argument("--n_sc", type=int, default=2); ap.add_argument("--lr", type=float, default=LR)
     ap.add_argument("--epochs", type=int, default=EPOCHS); ap.add_argument("--limit", type=int, default=None); ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--mask_dir", default="masks_gray_lora"); ap.add_argument("--no_pretrained", action="store_true")
+    ap.add_argument("--inj_lr", type=float, default=None, help="K1b: enjeksiyon modulune ayri lr (sifir-init modul 1e-5 ile hareket etmiyor); None = tek lr")
     a = ap.parse_args()
     out = os.path.join(CKPT, f"zhang_{a.tag}.pth"); hp = os.path.join(CKPT, f"hist_{a.tag}.json"); last = os.path.join(CKPT, f"zhang_{a.tag}_last.pt")
     cfg = {"tag": a.tag, "arch": "zhang", "mode": a.mode, "lam": a.lam, "n_sc": a.n_sc, "lr": a.lr, "epochs": a.epochs, "seed": a.seed, "batch": BATCH,
-           "region_dir": a.mask_dir if a.mode == "rehber" else None, "pretrained": not a.no_pretrained, "bn": "frozen", "loss": "zhang313+" + ("sc" if a.mode == "hakem" else "none"),
+           "region_dir": a.mask_dir if a.mode == "rehber" else None, "inj_lr": a.inj_lr, "pretrained": not a.no_pretrained, "bn": "frozen", "loss": "zhang313+" + ("sc" if a.mode == "hakem" else "none"),
            "date": time.strftime("%Y-%m-%d %H:%M")}
     json.dump(cfg, open(os.path.join(CKPT, f"cfg_{a.tag}.json"), "w"), indent=1)
     if os.path.exists(out) and os.path.exists(hp) and not os.path.exists(last):
@@ -85,7 +86,11 @@ def main():
         print("[prior] train setinden kutu onceligi hesaplaniyor...", flush=True); t = time.time()
         np.save(PRIOR, Z.ab_prior(ds, model.centers.cpu(), n_max=a.limit)); print(f"[prior] {time.time()-t:.0f} s")
     weights = Z.rebalance_weights(np.load(PRIOR)).to(DEVICE)
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr)
+    if a.inj_lr is not None and model.inj is not None:
+        inj_p = list(model.inj.parameters()); inj_ids = {id(q) for q in inj_p}
+        opt = torch.optim.AdamW([{"params": [q for q in model.parameters() if id(q) not in inj_ids], "lr": a.lr}, {"params": inj_p, "lr": a.inj_lr}])
+    else:
+        opt = torch.optim.AdamW(model.parameters(), lr=a.lr)
     dl = DataLoader(ds, batch_size=BATCH, shuffle=True, num_workers=0, generator=torch.Generator().manual_seed(a.seed))
     hakem = Hakem() if a.mode == "hakem" else None
     hist = {"zhang": [], "ek": []}; step = 0; e0 = 1
@@ -112,6 +117,9 @@ def main():
         torch.save(model.state_dict(), out)
         torch.save({"model": model.state_dict(), "optimizer": opt.state_dict(), "history": hist, "step": step, "epoch": ep}, last)
         print(f"[{a.tag}] epoch {ep}/{a.epochs} kaydedildi ({(time.time()-t0)/60:.1f} dk)", flush=True)
+    if model.inj is not None:
+        hist["inj_weight_norm"] = float(model.inj.weight.norm()); hist["inj_weight_absmax"] = float(model.inj.weight.abs().max())
+        print(f"[{a.tag}] enjeksiyon |W|={hist['inj_weight_norm']:.4f} maks={hist['inj_weight_absmax']:.4f}")
     json.dump(hist, open(hp, "w")); os.remove(last); print(f"[{a.tag}] DONE")
 
 
