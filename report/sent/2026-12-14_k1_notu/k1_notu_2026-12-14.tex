@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+
+\title{Ek not: Zhang tabanında dört satırlı test (K1/K1b)\\
+\large İlerleme raporunun (13.12.2026) devamı --- 13--14.12.2026'da yapılanlar ve sonuç}
+\author{Burak Ayaz}
+\date{14 Aralık 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Neden bu test}
+Gönderdiğim raporun son bölümlerindeki teşhis şuydu: bütün deneyler sepya basan küçük bir MSE U-Net'inde
+yapıldı; renk basmayan bir modelde taşacak renk olmadığından ``semantik tutarlılık'' kazancının tavanı küçük
+kalıyor ve eğitimsiz bir bölge medyanı bile eğitilmiş mekanizmayı geçiyordu. Raporda ``sıradaki tek test''
+olarak yazdığım şeyi yaptım: gerçekten renk basan bir renklendiricide (Zhang vd.\ ECCV 2016, 32M parametre,
+313 ab kutusu üzerinde sınıflandırma) aynı kontrol mantığıyla dört satır.
+
+\section*{Ne yapıldı}
+Zhang'ın önceden eğitilmiş ağırlığı, raporla aynı 5000 COCO görüntüsünde kısa fine-tune edildi (5 epoch,
+batch 8, seed 42, lr $10^{-5}$, BN istatistikleri donuk, Zhang'ın kendi sınıflandırma loss'u). Dört satır:
+\begin{enumerate}
+  \item \textbf{Kontrol:} SAM yok.
+  \item \textbf{SAM hakem:} rapordaki v2 tutarlılık loss'u (orijinal SAM @ çıktı vs.\ orijinal SAM @ GT,
+        BCE+Dice); Zhang loss'u $\approx 4{,}5$, SC $\approx 0{,}7$ olduğundan $\lambda \in \{1, 5\}$.
+  \item \textbf{SAM rehber:} rapordaki bölge enjeksiyonu (Seri~J), Zhang'ın son katmanından önceki
+        256 kanallı özelliğe: $F' = F + W\cdot\mathrm{ortalama}_R(F)$, $W$ sıfır-init; bölge haritası gri
+        görüntüden LoRA'lı SAM ile (oracle değil).
+  \item \textbf{Eğitimsiz medyan:} kontrolün çıktısında her SAM bölgesinin rengi bölge medyanına eşitlenir
+        (turnusol: eğitilmiş mekanizma basit düzleştirmeden fazlasını yapıyor mu).
+\end{enumerate}
+Ölçüm raporla aynı: 300 val görüntüsü; COCO insan maskesi (SAM yalnız ölçüm aracı; \emph{çözülebilir} =
+256 px'te ayırt edilebilen nesneler), Mask2Former (SAM'siz hakem), CDR (kenar metriği), PSNR/LPIPS; artı
+\emph{renklilik} (Hasler--Süsstrunk), çıktının gerçekten renkli olduğunu sayıyla göstermek için.
+Başarı kriteri koşudan önce yazıldı: rehber $-$ kontrol, COCO çözülebilir $\ge +0{,}02$ ve \%95 GA sıfırı
+dışlasın; Mask2Former aynı yönde; rehber medyanı geçsin; renklilik kontrolün $\ge \%90$'ı; PSNR $\ge -0{,}3$ dB.
+
+Koşular kiralık bir RTX 4090'da yapıldı ($\sim$3,5 saat). Bir sapma kaydedildi: ilk koşuda (K1) sıfırdan
+başlayan enjeksiyon modülü lr $10^{-5}$ ile hiç hareket etmedi (ağırlık normu 0,18; çıktı kontrolle birebir
+aynı). Rehber satırı modüle ayrı lr ($10^{-3}$) ile tekrarlandı (K1b; norm 6,8). Kriter değişmedi; tabloda
+K1b verilmiştir.
+
+\section*{Sonuç}
+\begin{table}[H]\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+satır $-$ kontrol (300 val) & COCO tümü & COCO çözülebilir & Mask2Former & CDR & SAM (pGT) & renklilik \\
+\midrule
+kontrol $-$ Zhang orijinal (fine-tune etkisi) & +0.001 & +0.010 & +0.008 & 0.000 & \textbf{+0.008} & $-$3 \\
+SAM hakem $\lambda{=}1$   & $-$0.002 & +0.005 & 0.000 & 0.000 & \textbf{+0.010} & $-$2 \\
+SAM hakem $\lambda{=}5$   & \textbf{$-$0.008} & +0.006 & +0.005 & +0.001 & \textbf{+0.015} & $-$4 \\
+SAM rehber (K1b)          & \textbf{+0.007} & \textbf{+0.011} & $-$0.007 & \textbf{$-$0.001} & \textbf{+0.013} & $-$1 \\
+eğitimsiz medyan          & +0.011 & \textbf{+0.036} & 0.000 & \textbf{$-$0.008} & \textbf{+0.057} & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Kontrol farkları; kalın: \%95 güven aralığı sıfırı dışlıyor. Düzeyler: Zhang kontrol COCO 0,441 /
+çözülebilir 0,648 / Mask2Former 0,774 / PSNR 22,6 / renklilik 37; rapordaki maskesiz MSE U-Net 0,440 /
+0,651 / 0,781 / 23,6 / 16; GT renklilik 33.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig/cikti_zhangK1.jpg}
+\caption{Aynı sabit 5 val görüntüsü. Sütunlar: gri, GT, Zhang orijinal, kontrol, rehber (K1b),
+hakem $\lambda{=}1$, hakem $\lambda{=}5$, medyan. Zhang gerçekten renk basıyor; satırlar arası fark gözle küçük.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Zemin doğru:} renklilik Zhang 37, U-Net 16, GT 33. ``Taşacak renk yok'' itirazı kapandı.
+  \item \textbf{Hakem (loss) yolu Zhang'da da SAM'e özgü:} SAM'in kendi puanı artıyor, insan maskesi ve
+        Mask2Former sıfır; $\lambda{=}5$'te insan maskesinde zarar. Rapordaki v1/v2/v3 bulgusunun gerçek bir
+        renklendiricide tekrarı.
+  \item \textbf{Rehber (mimari) yolu kriteri sağlamadı:} insan maskesinde küçük artı ($+0{,}011$, eşik
+        $+0{,}02$), Mask2Former eksi, CDR eksi, medyanın üçte biri.
+  \item \textbf{Üç kullanım biçiminin imzası aynı:} hakem, rehber ve eğitimsiz medyan, SAM'in ölçtüğü her
+        şeyi yükseltiyor; SAM'siz hakem ve kenar metriği yükselmiyor ya da düşüyor. İnsan-maskesi
+        metriğimiz de SAM'i ölçüm aracı olarak kullandığından bu etkiye açık; eğitimsiz medyanın eğitilmiş
+        mekanizmaların 3 katı ``kazanç'' vermesi bunu doğruluyor.
+\end{itemize}
+
+\section*{Karar ve sorular}
+Önceden yazılı kural uyarınca yöntem iddiası (``dondurulmuş SAM nesne düzeyinde tutarlılığı artırır'')
+düştü. Elde kalan, dört kurulumda (U-Net v1--v3, Seri~J, Zhang) ön-kayıtlı kriterle gösterilmiş tutarlı bir
+analiz sonucu: \emph{SAM-tabanlı critic/rehber ile SAM-tabanlı değerlendirme birbirini besler; bağımsız
+segmentör ve kenar metrikleri bunu doğrulamaz; basit bir son-işlem aynı SAM artışını daha fazla verir}.
+Makale çerçevesinin buna göre değerlendirme/analiz makalesine kaymasını öneriyorum.
+
+Görüşmek istediğim sorular:
+\begin{enumerate}
+  \item Bu çerçeveyle hangi dergi ya da çalıştay hedeflenmeli?
+  \item Çerçeveyi güçlendirmek için: yayınlanmış bir segmentör-critic'in (Hicsonmez vd.\ 2021/2023) aynı
+        protokolde ölçümü, 3 seed + held-out, küçük bir insan çalışması. Hangileri öncelikli?
+  \item Yöntem yolunda kalan tek açık uç: harita kaynağının SAM olması. SAM'siz bir haritayla (Mask2Former
+        ya da insan maskesi) rehber satırını tekrar etmek 1 saatlik iş; mekanizmanın mı kaynağın mı sorun
+        olduğunu ayırır. Yapmaya değer mi?
+\end{enumerate}
+
+\noindent Kod, loglar ve görüntü düzeyi sonuçlar: \url{https://github.com/burakalperen/master_thesis}
+(\texttt{experiments/09\_zhang\_k1/}); raporun güncel sürümü aynı depoda (\texttt{report/progress\_report.pdf},
+yeni Bölüm~6.8).
+\end{document}
