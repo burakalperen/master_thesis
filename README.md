@@ -4,6 +4,25 @@ SAM'i (Segment Anything Model) pasif bir segmentasyon aracı olarak değil, eği
 **dondurulmuş bir semantik gözlemci (frozen semantic observer)** olarak kullanan, yapı-farkındalıklı
 ve semantik olarak tutarlı bir görüntü renklendirme (image colorization) yaklaşımı.
 
+## Depo haritası
+
+Depo bir araştırma günlüğüdür; sonuçlar için önce `report/progress_report.pdf` (ilerleme raporu, başında bölüm bölüm kısa özet),
+sonra `PROGRESS.md` (tarihli kayıt) ve `EXPERIMENT_LOG.md` (deney okumaları) okunmalı. Yapı:
+
+| Klasör | İçerik |
+|---|---|
+| `notebooks/` | Colab eğitim/değerlendirme notebook'ları, kronolojik numaralı (01 veri hazırlama … 13 tam tasarım v3) |
+| `experiments/01_modality_gap/` … `07_dose_ladder/` | Toplantı sorularının ve metrik doğrulamasının script, JSON ve özet (md) çıktıları; her klasörde README |
+| `experiments/06_independent_segmentors/` | Bağımsız segmentör (Mask2Former, FastSAM), COCO insan maskesi ve CDR ölçümleri; bütün modellerin ortak sonuç dosyaları |
+| `experiments/08_local_series/` | Lokal eğitim serisi (Seri J, bölge enjeksiyonu) ve Zhang tabanlı K1 deneyi |
+| `src/colorizers/` | Zhang ECCV16 PyTorch portu |
+| `cloud/` | RunPod kurulum, koşu ve S3 aktarım script'leri |
+| `report/` | İlerleme raporu (tex/pdf), figürler, düzeltme analizleri, hocaya gönderilen kopyalar (`sent/`) |
+| `docs/` | Toplantı notları, arka plan belgeleri, literatür, yayın planı |
+| `dataset/`, `raw_dataset/`, `checkpoints/` | Git dışı: veri, COCO ham verisi, model ağırlıkları |
+
+Kök dosyalar: `PROGRESS.md` (yapılanlar), `TODO.md` (iş listesi), `EXPERIMENT_LOG.md` (deney kayıtları), `CLAUDE.md` (çalışma kuralları).
+
 ## Yaklaşımın Özeti
 
 ### Girdiler
@@ -16,7 +35,7 @@ SAM, RGB görüntülerle eğitildiği için gri tonlamalı görüntülerde perfo
 
 1. RGB görüntülerden gri tonlamalı kopyalar üretilir (luminance dönüşümü).
 2. `x_rgb` üzerinden SAM ile pseudo-ground-truth maskeler çıkarılır
-   (bkz. `sam_pseudo_gt_mask_extraction.ipynb`).
+   (bkz. `notebooks/02_sam_pseudo_gt_masks.ipynb`).
 3. SAM'in image encoder'ına LoRA adaptörleri eklenir; geri kalan tüm ağırlıklar donuk kalır.
 4. `SAM(x_gray) ≈ SAM(x_rgb)` olacak şekilde hizalama kaybı (CE / Dice / KL) ile eğitilir.
 5. Fine-tune edilmiş SAM **dondurulur** ve sonraki aşamada sabit olarak kullanılır.
@@ -58,18 +77,18 @@ x_gray → SAM(frozen) → mask1
   olarak concatenate edilir).
 - **Veri:** COCO 2017 (`raw_dataset/train2017/`, `raw_dataset/val2017/`); RGB → gri
   dönüşümüyle çiftler üretilip `dataset/{train,val}/{rgb,gray}/` altına yazılır
-  (bkz. `data.ipynb`).
+  (bkz. `notebooks/01_prepare_dataset.ipynb`).
 
 ## Depo İçeriği
 | Yol | Açıklama |
 |---|---|
-| `utils/data.ipynb` | Veri hazırlama (RGB → gri çiftleri, `raw_dataset/` → `dataset/`) |
-| `utils/sam_pseudo_gt_mask_extraction.ipynb` | SAM ile pseudo-GT maske çıkarımı (`dataset/{train,val}/masks/` üretir) |
-| `train.ipynb` | Aşama 0 — SAM LoRA fine-tuning eğitimi |
+| `notebooks/01_prepare_dataset.ipynb` | Veri hazırlama (RGB → gri çiftleri, `raw_dataset/` → `dataset/`) |
+| `notebooks/02_sam_pseudo_gt_masks.ipynb` | SAM ile pseudo-GT maske çıkarımı (`dataset/{train,val}/masks/` üretir) |
+| `notebooks/03_sam_lora_finetune.ipynb` | Aşama 0 — SAM LoRA fine-tuning eğitimi |
 | `sam_vit_b_01ec64.pth` | SAM ViT-B checkpoint |
 | `raw_dataset/` | Ham COCO 2017 verisi (`train2017/`, `val2017/`, zip arşivleri) |
 | `dataset/` | Hazırlanan veri: `{train,val}/{rgb,gray}/` (+ maske çıkarımı sonrası `masks/`) |
-| `documents/` | Araştırma raporu ve sunum PDF'leri |
+| `docs/background/` | Araştırma raporu ve sunum PDF'leri |
 
 ## Yapılacaklar ve İlerleme
 

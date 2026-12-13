@@ -1,0 +1,1800 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+
+\title{Frozen Foundation Models for Semantic Consistency in Image Colorization\\
+\large İlerleme raporu: ilk toplantıdan bugüne denemeler, sonuçlar ve kararlar}
+\author{Burak Ayaz}
+\date{Aralık 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Kısa özet: bölüm bölüm}
+\addcontentsline{toc}{section}{Kısa özet: bölüm bölüm}
+Rapor kronolojik ve ayrıntılıdır. Bu bölüm her başlık için üç soruya kısa cevap verir: ne yapıldı,
+neden yapıldı, ne çıktı. Başlıklar tıklanabilir; ayrıntı için ilgili bölüme gidilir.
+
+\paragraph{\hyperref[sec:yontem]{§\ref{sec:yontem} Yöntem ve amaç.}}
+Dondurulmuş SAM'in renklendirme eğitiminde ``semantik hakem'' olarak kullanılması fikri ve
+başlangıç pipeline'ı anlatılır: tek bir LoRA'lı SAM hem kılavuzu hem loss hedefini
+üretir (kapalı döngü). Tasarımın nerede değiştiği (ölçüm Toplantı~2'de, loss hedefi v2'de orijinal SAM'e) burada özetlenir. Ana iddia: nesne düzeyinde
+tutarlılık artar, piksel kalitesi bozulmaz, kazanç critic'e özgü değildir.
+
+\paragraph{\hyperref[sec:toplanti1]{§\ref{sec:toplanti1} İlk geri bildirim (29.08): üç ön doğrulama.}}
+Hoca, tam eğitime geçmeden üç ön doğrulama sorusu sordu: SAM gride ne kaybediyor, metrik taşmaya duyarlı mı,
+loss işe yarıyor mu.
+\begin{itemize}
+  \item \hyperref[sec:deneyA]{§\ref{sec:deneyA} Deney A.} 500 val görüntüsünde SAM RGB/gri/LoRA'lı
+        gri karşılaştırıldı. Gride mIoU $0{,}819\!\to\!0{,}766$; LoRA açığın \%67'sini kapattı.
+        Karar: LoRA yöntemde kalır.
+  \item \hyperref[sec:deneyB]{§\ref{sec:deneyB} Deney B.} Sentetik halka taşmasıyla metriğin
+        duyarlılığı ve eşit-PSNR kontrolle seçiciliği ölçüldü. Monoton düşüş ve $13\times$ seçicilik.
+        Karar: metrik ana metrik olur (sınırları Kasım'da çıktı).
+  \item \hyperref[sec:deneyC]{§\ref{sec:deneyC} Deney C.} Üç ikiz U-Net (yalnız MSE / $+$SC pseudo-GT /
+        $+$SC kapalı döngü), 100 val. SC mIoU $+4$ puan, PSNR aynı, LPIPS $+0{,}02$. Yan bulgu: yalnız-MSE
+        model grinin altında.
+  \item \hyperref[sec:karar1]{§\ref{sec:karar1} Kararlar.} LoRA kalır; loss soft BCE+Dice; kapalı
+        döngü ana aday (sonradan tersine döndü); sıradaki iş tam tasarım.
+\end{itemize}
+
+\paragraph{\hyperref[sec:toplanti2]{§\ref{sec:toplanti2} Toplantı 2 (16.10): derinleştirme.}}
+\begin{itemize}
+  \item \hyperref[sec:epoch]{§\ref{sec:epoch} LoRA kaç epoch?} 20 checkpoint val eğrisiyle
+        değerlendirildi, seçilen ep7 1000 görüntüde dört metrikle doğrulandı. Doyum 5--7 epoch, açığın
+        \%70--75'i kapanıyor. Karar: resmi checkpoint ep7; val 300--999 dokunulmamış test seti ilan edildi.
+  \item \hyperref[sec:loss]{§\ref{sec:loss} Loss differentiable mi?} Birim test, gradyan haritası, pürüzsüzlük
+        kesiti ve \texttt{detach}'li negatif kontrol. Terim koparılınca model baseline'la bit-bit aynı:
+        kazanç gradyandan geliyor. Eğitim stabil; tek yan etki hafif chroma benekleri.
+  \item \hyperref[sec:vaka]{§\ref{sec:vaka} Vaka incelemesi.} Baseline'ın kaybedip SC'nin kurtardığı 6
+        bölgede IoU 0{,}7--0{,}9 sıçrarken PSNR/LPIPS yönsüz. Sonradan not: hem öğretmen hem hakem SAM
+        olduğu için bu tablo yalnız ``farklı bir şey ölçüyor'' der, ``nesne düzeldi'' demez.
+  \item \hyperref[sec:top2ozet]{§\ref{sec:top2ozet} Özet.} Üç soru da olumlu kapandı; metrik üstünlüğü
+        iddiası Kasım'da geri alındı.
+\end{itemize}
+
+\paragraph{\hyperref[sec:metrik]{§\ref{sec:metrik} Metrik ne ölçüyor? (Kasım, Toplantı 4--5).}}
+\begin{itemize}
+  \item \hyperref[sec:nedendevam]{§\ref{sec:nedendevam} Neden devam ettik.} Deney B'nin uyaranı kendi
+        tasarımımızdı; rakip metrik (CDR), literatür üreteçleri ve gerçek taşma itirazları açıktı.
+  \item \hyperref[sec:lit]{§\ref{sec:lit} Literatür.} Taşmanın tanımı, sentetik bozulma aileleri,
+        bleeding metrikleri (CDR) ve metrik doğrulama kalıbı derlendi; kontrol setinin ilkesi buradan geldi.
+  \item \hyperref[sec:2afc]{§\ref{sec:2afc} Eşlenmiş-doz ayırt etme testi.} mIoU, CDR, PSNR, LPIPS aynı
+        bozulma çiftlerinde kıyaslandı. mIoU güçlü ama tek başına üstün değil; halka üreteci gerçekçi
+        olmadığı için iptal edildi.
+  \item \hyperref[sec:uretec]{§\ref{sec:uretec} Üreteç ve kontrol seti.} Bozulma kataloğu gözle elendi,
+        literatür dayanaklı taşma üreteçleri ve eşit-PSNR kontroller seçildi, protokol sonuçtan önce yazıldı.
+  \item \hyperref[sec:doz]{§\ref{sec:doz} Doz merdiveni.} 50 bölge $\times$ 7 varyant $\times$ 5 doz.
+        Yumuşak krom taşmasına metrik 26 dB'ye kadar tepki vermedi; bant kaydırma kontrolü skoru
+        \emph{yükseltti}; LPIPS doza monoton.
+  \item \hyperref[sec:celiski]{§\ref{sec:celiski} Deney B ile çelişki.} Fark uyaranın sertliğinden:
+        halka yeni bir renk kenarı üretir, yumuşak taşma üretmez. Bölge seçimi yanlılığı kontrol edildi.
+  \item \hyperref[sec:cerceve]{§\ref{sec:cerceve} Karar.} Metrik ``bleeding'' değil ``segmente
+        edilebilirlik'' ölçer: yapısal hataları görür, ince taşmayı görmez, sınır kontrastıyla şişirilebilir.
+\end{itemize}
+
+\paragraph{\hyperref[sec:bagimsiz]{§\ref{sec:bagimsiz} Kazanç SAM'e özgü mü? (23.11).}}
+\begin{itemize}
+  \item \hyperref[sec:bagsoru]{§\ref{sec:bagsoru} Soru} ve \hyperref[sec:bagprotokol]{§\ref{sec:bagprotokol}
+        protokol.} Hakem de critic de SAM olduğundan, eğitimde kullanılmayan Mask2Former ve FastSAM ile
+        SAM'siz zincirler kuruldu; görüntü düzeyi eşleşmiş bootstrap GA.
+  \item \hyperref[sec:bagsonuc]{§\ref{sec:bagsonuc} Sonuç.} Deney C kazancı yalnız SAM'de; Mask2Former ve
+        FastSAM fark görmüyor. Sağlam yan bulgu: yalnız-MSE model üç puanlayıcıda da grinin altında.
+  \item \hyperref[sec:hipotez]{§\ref{sec:hipotez} Hipotez eleme.} Benek, sınır kontrastı, solma ve LoRA
+        hipotezleri test edildi; dördü de red. SAM'in neyi gördüğü teşhis edilemedi.
+  \item \hyperref[sec:gri256]{§\ref{sec:gri256} Gri referans çözünürlüğü.} Modeller 256'da üretirken gri
+        referans tam çözünürlüktü; gri-256 / GT-256 referansları eklendi, kıyas adil hale getirildi.
+  \item \hyperref[sec:zhang]{§\ref{sec:zhang} Zhang ECCV16.} Yayınlanmış bir model de pseudo-GT protokolünde
+        grinin altına düşüyor: problem tanımı SAM'e özgü değil. Şerh: insan maskesinde bu düşüş görülmüyor.
+  \item \hyperref[sec:bagkarar]{§\ref{sec:bagkarar} Karar.} ``Loss işe yarıyor'' iddiası ``loss SAM skorunu
+        artırıyor''a indi. Geçer/kalır kriteri yazıldı: SAM dışı zincirde GA $>0$.
+\end{itemize}
+
+\paragraph{\hyperref[sec:tamtasarim]{§\ref{sec:tamtasarim} Tam tasarım: v1, kusur, v2, üç seed (25.11--09.12).}}
+\begin{itemize}
+  \item \hyperref[sec:v1]{§\ref{sec:v1} v1.} Gerçek mimari (giriş $[Y, m_1]$, kapalı döngü loss), Colab.
+        Loss SAM ve Mask2Former'da artış verdi, FastSAM'de yok; maske girişi çıktıyı soluklaştırdı; SC loss
+        düşmedi.
+  \item \hyperref[sec:kusur]{§\ref{sec:kusur} Yapısal kusur.} Hedef gri görüntüden gelince loss'un optimumu
+        ``renklendirme'' oluyor: gri giriş GT'den düşük loss alıyor. Düzeltme v2: hedef orijinal SAM @ GT-RGB.
+  \item \hyperref[sec:v2tek]{§\ref{sec:v2tek} v2 tek seed.} İlk kez SAM dışı zincirde GA sıfırın üstünde
+        (FastSAM $+0{,}025$); doygunluk kısayolu kapandı. ``Sınırda olumlu'', üç seed gerekli.
+  \item \hyperref[sec:ucseed]{§\ref{sec:ucseed} Üç seed.} SAM kazancı sağlam, Mask2Former üç seed'de
+        pozitif, FastSAM seed'e bağlı; PSNR $\approx 0$, LPIPS $+0{,}016$.
+  \item \hyperref[sec:ucseed300]{§\ref{sec:ucseed300} Üç seed $\times$ 300 görüntü.} Mask2Former
+        $+0{,}015$ [+0{,}010, +0{,}021]; maske girişi gereksiz (maskesiz ablasyon); kazanç sınırda değil bölge
+        içinde; insan maskesiyle (COCO) ölçümde v2 küçük ama gerçek, eski loss'lar sıfır.
+  \item \hyperref[sec:v3]{§\ref{sec:v3} v3.} SC sinyali 8 kat büyütüldü (tam batch). SAM'in kendi puanı
+        büyüdü, bağımsız hakemlerde büyümedi, insan maskesinde kötüleşti. Karar: loss yolu kapatıldı.
+  \item \hyperref[sec:seriJ]{§\ref{sec:seriJ} Seri J ve devamı (09--13.12).} SAM'i hakem yerine rehber
+        olarak kullanmak: bölge bilgisi loss'a değil mimariye (bölge enjeksiyonlu U-Net); iki loss varyantı
+        yalnız teşhis kontrolü. Enjeksiyon insan maskesinde küçük, seed'e dayanıklı, gri-SAM haritasıyla da
+        kalan bir kazanç verdi; ama eğitimsiz bölge medyanı onu geçti. Sebep ortam: sepya MSE tabanında taşacak
+        renk yok. Lokal seri kapatıldı; test renk basan modelde (Zhang) yapılacak.
+\end{itemize}
+
+\paragraph{\hyperref[sec:durum]{§\ref{sec:durum} Bugünkü durum, limitasyonlar, açık işler.}}
+\begin{itemize}
+  \item \hyperref[sec:gosterdik]{§\ref{sec:gosterdik} Neyi gösterdik.} Modalite açığı gerçek ve LoRA
+        kapatıyor; loss bir eğitim sinyali; metrik segmente edilebilirlik ölçüyor; gri-hedefli loss kusurlu;
+        v2 kazancı SAM dışına taşıyor ama küçük; hakem yolu v3'te kapandı; rehber yolu küçük kazanç veriyor.
+  \item \hyperref[sec:iddia]{§\ref{sec:iddia} Ana iddianın hali.} Hakem kullanımında kazanç büyük ölçüde SAM'e
+        özgü; rehber kullanımında küçük ve seed'e dayanıklı ama medyan baseline'ın altında. Yöntem iddiası renk
+        basan tabanda sınanmadan yazılamaz.
+  \item \hyperref[sec:limit]{§\ref{sec:limit} Limitasyonlar.} Küçük rejim, renk basmayan sınama zemini, tek critic
+        ailesi, sentetik metrik doğrulaması, ayrı test seti yok, üç seed ile zayıf çıkarım, çoklu karşılaştırma.
+  \item \hyperref[sec:gidisat]{§\ref{sec:gidisat} Gidişat.} Güçlü yanlar rigor ve dürüst karakterizasyon;
+        riskler ana etkinin küçüklüğü, küçük ölçek, insan yargısı ve literatür baseline'ı eksikliği.
+  \item \hyperref[sec:acik]{§\ref{sec:acik} Açık işler} ve \hyperref[sec:ozet]{§\ref{sec:ozet} akış özeti.}
+        GPU makinesi, Zhang'da dört satırlı test (kontrol / rehber / hakem / medyan), sonrası seed, held-out,
+        LoRA ablasyonu, insan çalışması; hocayla toplantı sonuçtan önce.
+  \item \hyperref[sec:katki]{§\ref{sec:katki} Katkı.} Yeni olan: sınıf-bağımsız dondurulmuş critic, bağımsız
+        segmentör protokolü, metrik karakterizasyonu, modalite açığı ölçümü. Q2 için yöntem tarafının
+        ayakta durması gerekiyor.
+  \item \hyperref[sec:yanlis]{§\ref{sec:yanlis} Neyi yanlış yapıyor olabiliriz.} Temel sorun: sepya MSE
+        tabanında taşacak renk yok, metrik ölçtüğü şeyi ölçecek ortamda değil. İkincil: hakem seçimi, bilginin
+        loss yerine mimariye verilmesi, küçük rejim. Zemin Zhang'a taşınıyor.
+\end{itemize}
+\clearpage
+
+\section{Yöntem ve amaç}\label{sec:yontem}
+
+\paragraph{Problem.}
+Renklendirme modelleri piksel hatasını (MSE) düşürürken nesne sınırlarını bozabilir: renk komşu
+nesneye taşar, bir bölge komşusuyla kaynaşır. PSNR ve LPIPS bu tür hatalara büyük ölçüde kördür;
+sınır yapısını bozan bir çıktı, bozmayan bir çıktıyla aynı PSNR'ı alabilir.
+
+\paragraph{Fikir.}
+Dondurulmuş bir segmentasyon modelini (SAM) eğitim sırasında ``semantik hakem'' olarak kullanmak.
+Renklendirme modelinin çıktısı SAM'den geçirilir; SAM'in bulduğu maske, hedef maskeyle
+karşılaştırılır ve fark loss'a eklenir. Gradyan SAM üzerinden renklendirme modeline akar,
+ancak SAM'in ağırlıkları güncellenmez.
+
+\paragraph{Pipeline (başlangıç tasarımı).}
+Başlangıçta \textbf{tek bir SAM} vardı: Aşama~0'da LoRA ile gri görüntülere uyarlanıp dondurulan
+kopya. Aynı kopya hem gri girişten kılavuz maskeyi hem de renkli çıktıdan karşılaştırma maskesini
+üretiyordu:
+\begin{itemize}
+  \item \textbf{Aşama 0:} SAM, LoRA ile $\mathrm{SAM}_{LoRA}(x_{gray}) \approx \mathrm{SAM}(x_{rgb})$
+        hedefiyle gri görüntülere uyarlanır, sonra dondurulur.
+  \item \textbf{Giriş:} gri görüntü $x_{gray}$ ve $m_1 = \mathrm{SAM}_{LoRA}(x_{gray})$.
+  \item \textbf{Model:} U-Net ($Y \rightarrow C_bC_r$, $\approx$7{,}8M parametre), $256^2$ çözünürlük.
+  \item \textbf{Loss:} $\mathcal{L} = \mathrm{MSE}(x_{rgb}, \hat{x}_{rgb}) + \lambda \cdot
+        \mathrm{SC}$, \quad $\mathrm{SC} = \mathrm{BCE{+}Dice}\big(\mathrm{SAM}_{LoRA}(\hat{x}_{rgb}),\,
+        m_1\big)$ (``kapalı döngü'': hedef gri girişten gelir, GT renkli görüntü gerekmez).
+  \item \textbf{Ölçüm:} SAM ile bölge IoU (SAM-IoU; tablolardaki ortalaması SAM-mIoU), PSNR ve LPIPS.
+\end{itemize}
+
+\paragraph{Tasarım nerede değişti.}
+Bu tek-SAM kurulumu rapor boyunca iki yerde değişti; güncel pipeline (v2) şöyledir:
+\begin{itemize}
+  \item \textbf{Ölçüm, Toplantı~2 (Bölüm~\ref{sec:epoch}):} LoRA'lı kopyanın kendi puanı tarafsız
+        sayılamayacağından ölçüm her zaman \emph{orijinal} SAM'le (dokunulmamış Meta ağırlıkları) yapılır;
+        sonra eğitimde kullanılmayan bağımsız segmentörler (Mask2Former, FastSAM) ve COCO insan maskeleri
+        eklendi (Bölüm~\ref{sec:bagimsiz}, \ref{sec:ucseed300}).
+  \item \textbf{Loss hedefi, v2 (Bölüm~\ref{sec:kusur}):} gri girişten gelen hedefin yapısal kusuru
+        (optimumu renklendirmemek) bulununca hedef orijinal SAM @ GT-RGB'ye alındı:
+        $\mathrm{SC} = \mathrm{BCE{+}Dice}\big(\mathrm{SAM}(\hat{x}_{rgb}),\, \mathrm{SAM}(x_{rgb})\big)$,
+        $\lambda = 0{,}05$. Kapalı döngü ve GT'siz eğitim özelliği bırakıldı.
+\end{itemize}
+Böylece v2'de iki kopya vardır: \textbf{LoRA'lı SAM} yalnız gri girişe bakan kılavuzu $m_1$ üretir;
+\textbf{orijinal SAM} hem loss hedefinde hem bütün tablolarda hakemdir. Hakemin bizim eğittiğimiz bir
+model olmaması, kazancın ``hakemi memnun etme hilesi'' olup olmadığını ayırt edebilmek için gereklidir
+(Bölüm~\ref{sec:bagimsiz}). Daha sonra kılavuz girişinin de gereksiz olduğu görüldü (maskesiz ablasyon,
+Bölüm~\ref{sec:ucseed300}); Seri J'de LoRA'lı SAM'in haritası loss'a değil mimariye verildi
+(Bölüm~\ref{sec:seriJ}).
+
+\paragraph{Ana iddia (hedef).}
+Dondurulmuş bir segmentasyon modeli, renklendirmede nesne düzeyinde tutarlılığı artıran bir
+critic olarak kullanılabilir; bu kazanç piksel kalitesini bozmadan gelir ve yalnızca critic'in
+kendisine özgü değildir. Son koşulun kanıt durumu Bölüm~\ref{sec:durum}'de tartışılmaktadır.
+
+
+\section{İlk geri bildirim (29.08.2026): üç ön doğrulama sorusu}
+\label{sec:toplanti1}
+
+Hoca, Aşama~1'e (renklendirme eğitimi) geçmeden önce üç ön doğrulama deneyi istedi.
+Soruları olduğu gibi aktarıyoruz:
+\begin{quote}\small
+\begin{enumerate}[label=(\Alph*)]
+  \item \emph{SAM'in gri tonlamalı görüntülerde gerçekten ne kadar performans kaybettiğini ölç.
+  500--1000 COCO görüntüsü üzerinde RGB-SAM maskelerini referans kabul ederek, aynı point
+  prompt'lar için RGB ve grayscale-replicated görüntülerdeki SAM çıktılarının IoU değerlerini
+  karşılaştır. Eğer RGB--grayscale farkı küçükse LoRA'yı çıkarmayı ve yöntemi sadeleştirmeyi
+  masaya yatırırız. Ancak fark belirginse ve LoRA bu kaybı anlamlı ölçüde azaltıyorsa buna da bakarız.}
+  \item \emph{Semantic consistency skoru gerçekten color bleeding'e duyarlı mı? Önce bunu kontrol et.
+  Kontrollü biçimde sentetik color bleeding üretip, bleeding miktarı arttıkça skorun tutarlı/monoton
+  biçimde düşüp düşmediğine bak. Böylece metriğin gerçekten ölçmek istediğimiz problemi yakaladığını
+  göstermiş olursun.}
+  \item \emph{Loss gerçekten işe yarıyor mu? 2--5 bin görüntü, küçük bir U-Net ve kısa bir eğitimle
+  baseline ile baseline + semantic consistency loss modellerini karşılaştır. PSNR/LPIPS ciddi
+  biçimde kötüleşmeden semantic consistency metriğinde belirgin bir iyileşme görüyorsan güzel,
+  o zaman doğru yoldayız.}
+\end{enumerate}
+\end{quote}
+Ek olarak loss'un ayrık maske üzerinden CE yerine SAM decoder'ın \emph{soft logit'leri} üzerinden
+BCE+Dice olarak kurulması ve hedef maskenin girişten geldiği bir ``kapalı döngü'' varyantının
+denenmesi istendi. Üç deney Deney~A/B/C olarak adlandırıldı; sonuçları Toplantı~1'de
+(10.09.2026) sunuldu.
+
+\subsection{Deney A: SAM gri görüntüde ne kadar kaybediyor, LoRA düzeltiyor mu?}
+\label{sec:deneyA}
+
+\paragraph{Ne yaptık.}
+500 COCO val görüntüsü; her görüntüde $K{=}8$ bölge, aynı nokta prompt'ları üç konfigürasyona
+verildi; referans = orijinal SAM'in RGB görüntüde AMG moduyla ürettiği pseudo-GT bölgeleri
+(AMG, \emph{Automatic Mask Generator}: görüntüye $16{\times}16$ ızgarada 256 nokta atılır, her
+noktadan maske çıkarılır, düşük kaliteli ve tekrar eden maskeler elenir, kalanlar tüm görüntüyü
+bölgelere ayıran tek bir harita olarak birleştirilir; \texttt{dataset/*/masks/}). Ölçülen şey ise
+\emph{tek nokta} prompt'undan çıkan maske; bu yüzden orijinal SAM RGB'de bile 1{,}0 değil 0{,}819
+alır. LoRA: 5000 train görüntüsünde hedef
+$\mathrm{SAM}_{LoRA}(x_{gray}) \approx \mathrm{SAM}(x_{rgb})$, encoder q/v projeksiyonlarında
+rank~4 ($\approx$147K parametre, modelin \%0{,}16'sı), BCE+Dice, 5 epoch.
+
+\paragraph{Sonuç.}
+\begin{table}[h]\centering
+\begin{tabular}{llc}
+\toprule
+Model & Giriş & mIoU \\
+\midrule
+SAM (orijinal) & RGB & \textbf{0.819} (tavan) \\
+SAM (orijinal) & gri & 0.766 \\
+SAM + LoRA (2 epoch) & gri & 0.796 \\
+SAM + LoRA (5 epoch) & gri & \textbf{0.801} \\
+\bottomrule
+\end{tabular}
+\caption{Modalite açığı (500 val görüntüsü, nokta-prompt'lu mIoU).}
+\end{table}
+\begin{itemize}
+  \item \textbf{Fark belirgin:} $0{,}819 \rightarrow 0{,}766$. $1-\mathrm{mIoU}$ cinsinden: renkli
+        görüntüde 0{,}18, gride 0{,}23 (hatada \%29 artış). Bu bir ``kaçırılan bölge oranı'' değil,
+        tek-nokta maskesinin AMG bölgesiyle örtüşmeme payıdır.
+  \item \textbf{LoRA açığın \%67'sini kapatıyor} (2 epoch'ta \%57: kazanç eğitimle büyüyor,
+        gürültü değil). Kalan fark $+0{,}018$.
+\end{itemize}
+\paragraph{Karar.} Hocanın iki şartı da sağlandı (fark belirgin, LoRA anlamlı azaltıyor);
+LoRA yöntemde kalabilir. ``Kaç epoch'' sorusu Toplantı~2'ye kaldı (Bölüm~\ref{sec:epoch}).
+
+\subsection{Deney B: metrik color bleeding'e duyarlı mı?}
+\label{sec:deneyB}
+
+\paragraph{Ne yaptık.}
+500 val görüntüsünde sentetik taşma: YCbCr'da $Y$ sabit, her bölgenin ortalama chroma'sı
+sınırdan $r$ piksel komşuya taşırıldı ($r = 2 \ldots 32$). Hocanın sorusunun ötesinde bir
+\textbf{eşit-PSNR kontrol} eklendi: taşma yapmayan ama görüntü başına birebir aynı MSE hasarını
+veren global chroma kayması. Amaç ``metrik her bozulmaya mı, özellikle taşmaya mı düşüyor''
+itirazını kapatmak.
+
+\paragraph{Sonuç.}
+\begin{table}[h]\centering
+\begin{tabular}{c|ccc|ccc}
+\toprule
+ & \multicolumn{3}{c|}{taşma} & \multicolumn{3}{c}{kontrol: taşmasız, PSNR'a göre eşitlenmiş hasar} \\
+$r$ (px) & mIoU & PSNR & LPIPS & mIoU & PSNR & LPIPS \\
+\midrule
+0  & 0.819 & $\infty$ & 0.000 & --    & --   & --    \\
+2  & 0.805 & 40.7 & 0.009 & 0.817 & 40.7 & 0.010 \\
+4  & 0.765 & 36.7 & 0.024 & 0.816 & 36.7 & 0.022 \\
+8  & 0.725 & 33.0 & 0.045 & 0.815 & 33.0 & 0.041 \\
+16 & 0.696 & 29.8 & 0.084 & 0.812 & 29.8 & 0.068 \\
+32 & 0.691 & 27.1 & 0.143 & 0.809 & 27.1 & 0.100 \\
+\bottomrule
+\end{tabular}
+\caption{Sentetik taşma ve kontrol (500 val görüntüsü). Kontrolde PSNR eşitleme ölçüsüdür (tasarım gereği sola eşit);
+mIoU ve LPIPS ölçülen tepkilerdir. PSNR sütunu 08.12'de düzeltildi: 17 görüntüde (\%3{,}4) bölge haritasında komşusu olan
+bölge bulunmadığından taşma operatörü hiçbir pikseli değiştirmiyor (PSNR $\sim$150 dB); bu aykırı değerler ortalamayı
+$\approx$4 dB şişiriyor ve taşma/kontrol arasında 0{,}8 dB'lik sahte fark üretiyordu. PSNR ortalaması kalan 483 görüntü
+üzerinden; orada taşma ve kontrol birebir eşit (fark $\le 0{,}003$ dB). mIoU ve LPIPS sütunları 500 görüntü.}
+\end{table}
+\begin{itemize}
+  \item \textbf{Duyarlılık:} 5 geçişin 5'inde monoton düşüş ($0{,}819 \rightarrow 0{,}691$).
+        $r{=}8$'de PSNR hâlâ 33 dB iken mIoU 9{,}4 puan erimiş: PSNR'ın sorun görmediği yerde
+        metrik alarm veriyor.
+  \item \textbf{Seçicilik:} aynı hasarda ($r{=}32$) taşma mIoU'yu 0{,}128, kontrol 0{,}010 düşürdü
+        ($13\times$). LPIPS aynı çiftte 0{,}143 vs 0{,}100 ($1{,}4\times$): algısal metrik de taşmayı
+        taşmasız hasardan güvenilir biçimde ayıramıyor. PSNR tanım gereği eşit.
+\end{itemize}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig/deneyB_tasma_ornek.png}
+\caption{Deney~B üretecinden üç örnek (val görüntüleri; soldan sağa: orijinal, taşma $r{=}8/16/32$,
+eşit-PSNR kontrol). Bölgenin ortalama chroma'sı komşuya sabit basılıyor. Gerçek taşmada renk sınırdan
+uzaklaştıkça zayıflar; burada $r$ piksel boyunca aynı renk, sonra keskin kesim. Bu yüzden çok yapay:
+ceketin ve tenin çevresindeki renkli hale yeni bir renk kenarı oluşturuyor ve SAM'in düşüşü büyük
+ölçüde bu kenardan geliyor (Bölüm~\ref{sec:metrik}).}
+\end{figure}
+\paragraph{Karar.} Metrik ölçmek istediğimiz problemi yakalıyor; ana metrik olarak kullanılabilir.
+(Bu sonucun sınırları Kasım'da ortaya çıktı: Bölüm~\ref{sec:metrik}.)
+
+\subsection{Deney C: loss gerçekten işe yarıyor mu?}
+\label{sec:deneyC}
+
+\paragraph{Ne yaptık.}
+Üç ikiz model: aynı U-Net ($Y \rightarrow C_bC_r$, $\approx$7{,}8M parametre, giriş yalnız gri
+görüntü), aynı 5000 COCO görüntüsü, aynı init ve veri sırası, 5 epoch, Colab T4. Tek fark loss:
+(a) yalnız MSE; (b) MSE $+ 0{,}05\cdot$SC, hedef pseudo-GT ($\mathrm{SAM}(x_{rgb})$);
+(c) MSE $+ 0{,}05\cdot$SC, hedef kapalı döngü ($\mathrm{SAM}_{LoRA}(x_{gray})$, hocanın önerisi;
+GT renkli görüntü gerektirmez). Ölçüm: 100 val görüntüsünde orijinal SAM ile mIoU, PSNR, LPIPS.
+
+\paragraph{Sonuç.}
+\begin{table}[h]\centering
+\begin{tabular}{lccc}
+\toprule
+ & mIoU & PSNR & LPIPS \\
+\midrule
+GT-256 (tavan)                  & 0.720 & $\infty$ & -- \\
+Gri-256 (renklendirmesiz)       & 0.647 & 27.52 & 0.222 \\
+Baseline U-Net (yalnız MSE)     & 0.620 & 23.11 & 0.195 \\
++ SC (pseudo-GT hedef)          & \textbf{0.664} & 23.00 & 0.214 \\
++ SC (kapalı döngü)             & \textbf{0.661} & 23.09 & 0.216 \\
+\midrule
+$\Delta$ (pseudo-GT $-$ baseline) & $+0{,}044$ & $-0{,}11$ dB & $+0{,}019$ \\
+$\Delta$ (kapalı döngü $-$ baseline) & $+0{,}041$ & $-0{,}03$ dB & $+0{,}021$ \\
+\bottomrule
+\end{tabular}
+\caption{Mini ablasyon (Deney C), 100 val görüntüsü. Değerler Colab notebook'unun kendi değerlendirmesinden
+(\texttt{notebooks/08\_colorization\_ablation.ipynb}); Bölüm~\ref{sec:bagimsiz} ve sonrası lokal ölçüm scriptiyle hesaplandı
+ve aynı modele farklı mutlak değer verir (ör.\ baseline 0{,}620 / 0{,}634). Mutlak değerler tablolar arasında doğrudan
+kıyaslanamaz; $\Delta$'lar tutarlıdır.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{fig/cikti_deneyC.png}
+\caption{Deney~C çıktıları. Sütunlar: gri, GT, yalnız MSE, $+$SC pseudo-GT hedef, $+$SC kapalı döngü. Sabit rastgele 5 val görüntüsü (seed 7, ilk 300'den; val \#57, 66, 114, 150, 254), tüm çıktı panellerinde aynı; 256 px. Üç model gözle ayırt edilemiyor; hepsi düşük doygunluklu.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Hocanın kriteri sağlandı:} mIoU $+4{,}4$ / $+4{,}1$ puan, PSNR fiilen değişmedi;
+        LPIPS $+0{,}02$ kötüleşti (küçük ama sıfır değil).
+        Baseline ile tavan arasındaki boşluğun \%44'ü tek loss terimiyle kapandı.
+  \item \textbf{Yan bulgu:} baseline (0{,}620) hiç renklendirilmemiş grinin (0{,}647) altında.
+        Yalnız-MSE model renk basarken bölge yapısını aktif bozuyor; iki SC modeli grinin üstünde.
+  \item \textbf{Kapalı döngü $\approx$ pseudo-GT:} loss GT renkli görüntüye bağımlı değil.
+  \item \textbf{Bedel:} LPIPS $+0{,}02$, kaynağı hafif chroma benekleri ($\lambda$ taraması planlandı).
+  \item Grinin PSNR'ının modellerden yüksek olması renklendirmede PSNR'ın bilinen yanıltıcılığı:
+        ``hiç renk basma'' MSE'nin en güvenli çözümü. Tablodaki PSNR'ın görevi SC'nin renk
+        doğruluğunu bozmadığını göstermek.
+\end{itemize}
+
+\subsection{Toplantı 1 kararları}
+\label{sec:karar1}
+\begin{itemize}
+  \item LoRA yöntemde kalıyor (Deney~A).
+  \item Loss: soft logit üzerinden BCE+Dice; threshold yalnızca metrikte. Eski ``CE(mask$_1$, mask$_2$)''
+        ifadesi dokümanlardan kaldırıldı.
+  \item Kapalı döngü hedefi ana formülasyon adayı olarak öne çıktı (GT'siz eğitilebilir);
+        pseudo-GT ``oracle üst sınırı'' olarak ablasyonda kalacak. (Bu tercih Bölüm~\ref{sec:tamtasarim}'de
+        tersine döndü.)
+  \item Sıradaki iş: tam yönteme geçiş (gri SAM maskesi giriş kanalı olarak) ve 4 modelli ablasyon
+        (yalnız MSE / + maske girişi / + SC / ikisi birden); sonra literatür karşılaştırması.
+\end{itemize}
+
+\section{Toplantı 2 (16.10.2026): derinleştirme soruları}
+\label{sec:toplanti2}
+
+Toplantı~1 sonuçlarının ardından üç yeni soru geldi: (1) LoRA ne kadar eğitilmeli, kazanç
+tek metriğe mi özgü? (2) Loss gerçekten differentiable ve stabil mi? (3) Metrik, gerçek
+model çıktılarındaki taşmayı PSNR/LPIPS'ten iyi ayırt ediyor mu?
+
+\subsection{LoRA ne kadar eğitilmeli?}
+\label{sec:epoch}
+\paragraph{Ne yaptık.} LoRA 20 epoch eğitildi; 20 checkpoint'in tamamı aynı bölge/prompt
+çiftleriyle değerlendirildi (karar eğitim loss'una değil validation eğrisine bağlandı). Sonra
+seçilen epoch 1000 val görüntüsü / 7861 bölge üzerinde dört metrikle doğrulandı. Kasım'da
+ayrıca dört iyileştirme varyantı eğitildi (LR 2e-4 + warmup/cosine; daha fazla prompt;
+rank~8; hflip + gri gamma/kontrast augmentasyonu).
+\paragraph{Sonuç.}
+\begin{table}[h]\centering
+\begin{tabular}{lcccc}
+\toprule
+ & mIoU & mDice & Boundary IoU & AP@[.50:.95] \\
+\midrule
+SAM @ RGB (tavan)        & 0.818 & 0.866 & 0.790 & 0.689 \\
+SAM @ gri                & 0.762 & 0.822 & 0.730 & 0.588 \\
+SAM + LoRA (ep7) @ gri   & \textbf{0.801} & \textbf{0.854} & \textbf{0.772} & \textbf{0.664} \\
+\midrule
+Açığın kapanan kısmı     & \%70 & \%71 & \%71 & \%75 \\
+\bottomrule
+\end{tabular}
+\caption{Dört metrikle doğrulama (1000 val görüntüsü).}
+\end{table}
+\begin{itemize}
+  \item Doyum 5--7 epoch'ta: ep7 zirve, ep8--20 plato (ep20 $-$ ep7 $= +0{,}002$, gürültü).
+  \item Kazanç dört metrikte de \%70--75; kayıp dağılımın kuyruğunda (bazı bölgeler gride tamamen
+        kayboluyor, IoU $\approx 0$), LoRA kütleyi oradan geri taşıyor.
+  \item İyileştirme serisi: mini val'de (60 görüntü, yalnız yön gösterir) varyantlar resmi ep7'den
+        ayrışmadı (0{,}800--0{,}803; rank~8'de train loss düşerken val yükselmedi, hafif ezber işareti).
+        1000 görüntülük resmi protokolle henüz ölçülmediler; ep7 kararı değişmedi.
+\end{itemize}
+\paragraph{Karar.} Resmi checkpoint \textbf{ep7}. LoRA'lı SAM yalnızca gri dalda (giriş
+kılavuzu ve kapalı döngü hedefi) kullanılır; ölçüm her zaman orijinal SAM ile yapılır
+(tarafsızlık kuralı). Loss hedefinde kullanılıp kullanılmayacağı Bölüm~\ref{sec:tamtasarim}'de
+yeniden ele alındı.
+
+\paragraph{Sızıntı kontrolü (08.12).} \texttt{dataset/train/rgb} (5000) ile \texttt{dataset/val/rgb}
+(1000) kesişimi 0; val görüntülerinin tamamı COCO val2017'den, train'in hiçbiri val2017'den değil.
+Deney~A ve modalite açığı sayıları veri sızıntısından etkilenmiyor. Ancak \emph{model seçimi} sızıntısı
+var: ep7 kararı, sonraki tasarım kararları ve başarı kriterleri aynı val görüntülerinde verildi.
+Bu yüzden val 300--999 dokunulmamış test seti ilan edildi; final tablolar yalnız oradan verilecek.
+\subsection{Loss differentiable ve stabil mi?}
+\label{sec:loss}
+
+\paragraph{Soru.}
+Loss Toplantı~1 kararıyla soft logit üzerinden BCE+Dice olarak kurulmuştu. Hocanın ikinci
+sorusu: gradyan gerçekten donuk SAM üzerinden renklendirme modeline ulaşıyor mu, eğitim bu
+terimle kararlı kalıyor mu?
+
+\paragraph{Ne yaptık.}
+Loss, nokta-prompt'lu BCE-with-logits + soft Dice olarak kuruldu; threshold yalnızca ölçüm
+metriğinde. Dört test (\texttt{experiments/02\_loss\_gradient/}):
+\begin{enumerate}
+  \item \textbf{Birim test:} yalnız SC teriminden backward $\rightarrow$ U-Net'in 64/64
+        parametre grubu gradyan aldı, iki donuk SAM'de 0; float64 \texttt{gradcheck} geçti.
+  \item \textbf{Gradyan haritası:} $|\partial \mathcal{L}/\partial \hat{x}|$ enerjisi bölge
+        sınırlarında yoğunlaşıyor; belirsiz bölge içlerinde de bir miktar var (sınır-ağırlıklı,
+        sınır-münhasır değil).
+  \item \textbf{Pürüzsüzlük kesiti:} çıktıya kademeli taşma karıştırılınca loss eğrisi sürekli;
+        threshold'lu sürümü basamaklı.
+  \item \textbf{Negatif kontrollü eğitim (en kesin):} aynı seed'le 400 adım, üç koşu: baseline /
+        gerçek loss / \texttt{detach} ile kasıtlı koparılmış loss.
+\end{enumerate}
+Stabilite için aynı seed'le 500 adımlık öğrenme eğrisi ve 5 epoch'luk tam eğitimler izlendi.
+
+\paragraph{Sonuç.}
+\begin{table}[h]\centering
+\begin{tabular}{lccc}
+\toprule
+Negatif kontrol (400 adım) & ağırlık farkı vs.\ baseline & SC loss & \\
+\midrule
+Gerçek loss                & 0.0415 & 0.40 $\rightarrow$ 0.28 & öğreniyor \\
+Koparılmış (\texttt{detach}) & \textbf{0.0 (bit-bit özdeş)} & 0.40 $\rightarrow$ 0.38 & plato \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]\centering
+\begin{tabular}{lcccccc}
+\toprule
+val mIoU, adım & 0 & 100 & 200 & 300 & 400 & 500 \\
+\midrule
+Baseline (yalnız MSE) & 0.564 & 0.622 & 0.626 & 0.631 & 0.629 & 0.638 \\
++ SC                  & 0.564 & \textbf{0.645} & 0.649 & 0.657 & 0.665 & \textbf{0.669} \\
+\bottomrule
+\end{tabular}
+\caption{Aynı init ve veri sırası; tek değişken SC terimi. 500 adımda fark $+3{,}1$ puan.}
+\end{table}
+
+\begin{itemize}
+  \item Gradyan yolu nedensel olarak doğrulandı: terim koparılınca model baseline'la bit-bit aynı
+        kalıyor; yani Deney~C'deki kazanç (Bölüm~\ref{sec:deneyC}) loss'un değerinden değil
+        gradyanından geliyor.
+  \item 5 epoch'luk tam eğitimde SC loss $0{,}52 \rightarrow 0{,}39$ düzgün indi; NaN/ıraksama yok;
+        chroma MSE sabit kaldı (ceza renk öğrenimini bozmuyor).
+  \item Bilinen tek yan etki: $\lambda{=}0{,}05$'te hafif yüksek frekanslı chroma benekleri
+        (LPIPS $+0{,}02$). Kaynağı 1024'e büyütme üzerinden gelen gürültülü gradyan.
+\end{itemize}
+
+\paragraph{Ne ispatlandı, ne ispatlanmadı.}
+SC terimi hesaplanan bir sayı değil, modeli gerçekten değiştiren bir eğitim sinyalidir;
+Deney~C'deki kazanç bu gradyan yolundan gelir. İspatlanmayan şey kazancın \emph{anlamlı}
+olduğudur: ``SAM'i memnun etmek iyi bir şey mi'' sorusu Bölüm~\ref{sec:metrik} ve
+\ref{sec:bagimsiz}'nın konusudur.
+
+
+\subsection{Metrik gerçek vakalarda PSNR/LPIPS'ten iyi mi ayırt ediyor?}
+\label{sec:vaka}
+\paragraph{Ne yaptık.} Deney~C'nin 100 val çıktısında, baseline'ın kaybedip $+$SC'nin kurtardığı
+en belirgin 6 bölge kriterle seçildi (elle değil); bölge bazında IoU, PSNR, LPIPS karşılaştırıldı.
+\paragraph{Sonuç.}
+\begin{table}[h]\centering
+\begin{tabular}{lccc}
+\toprule
+vaka & IoU: baseline $\rightarrow$ +SC & PSNR & LPIPS \\
+\midrule
+\#9 örtü      & 0.03 $\rightarrow$ \textbf{0.94} & 24.4 $\rightarrow$ 26.1 & 0.085 $\rightarrow$ 0.080 \\
+\#47 kaya     & 0.02 $\rightarrow$ \textbf{0.92} & 16.2 $\rightarrow$ 17.1 & 0.326 $\rightarrow$ 0.294 \\
+\#88 yapraklar & 0.11 $\rightarrow$ \textbf{0.95} & 22.0 $\rightarrow$ 21.7 & 0.305 $\rightarrow$ 0.338 \\
+\#94 yaprak   & 0.02 $\rightarrow$ \textbf{0.86} & 19.3 $\rightarrow$ 18.5 & 0.247 $\rightarrow$ 0.290 \\
+\#54 zemin    & 0.10 $\rightarrow$ \textbf{0.90} & 24.3 $\rightarrow$ 22.7 & 0.131 $\rightarrow$ 0.183 \\
+\#18 duvar    & 0.20 $\rightarrow$ \textbf{0.97} & 26.3 $\rightarrow$ 29.3 & 0.109 $\rightarrow$ 0.050 \\
+\bottomrule
+\end{tabular}
+\end{table}
+IoU vaka başına 0{,}7--0{,}9 puan sıçrarken PSNR/LPIPS küçük ve yönsüz değişiyor; \#54, \#88 ve
+\#94'te piksel/algısal metrikler taşmalı çıktıyı (baseline) tercih bile ediyor. Dürüst not: vakalar pseudo-GT
+varyantının kazancına göre seçildi; kapalı döngü 6 vakanın 3'ünde iyi, 3'ünde zayıf.
+
+\paragraph{Sonradan not (09.12).} Bu tabloda hem loss hem puan aynı modelden geliyor: model eğitimde
+SAM'i memnun etmeyi öğreniyor, sınavı da SAM yapıyor. 0{,}7--0{,}9'luk IoU sıçraması bu yüzden
+``nesne gerçekten düzeldi'' ile ``SAM'in beklediği dokuya yaklaşıldı''yı ayırt etmez; her ikisi aynı
+puanı üretir. Ayrıca vakalar SAM-IoU sıçramasına göre seçildiği için PSNR/LPIPS'in bu vakalarda yönsüz
+kalması kısmen seçimin sonucudur. Tablonun savunduğu tek şey, SAM-IoU'nun piksel/algısal metriklerden
+farklı bir şey ölçtüğüdür; yöntemin nesne tutarlılığını artırdığı bu tablodan çıkmaz. Bu ayrım
+Bölüm~\ref{sec:bagimsiz}'deki bağımsız segmentör testiyle (Mask2Former, COCO insan maskeleri) sınandı:
+SAM'in puanını en çok artıran varyantlar insan maskelerinde kazanç vermedi.
+
+\subsection{Toplantı 2 özeti}
+\label{sec:top2ozet}
+Bozulma gerçek ve ölçülü, LoRA ep7'de doyuyor; loss differentiable ve stabil; metriğin
+üstünlüğü küme düzeyinde (Deney~B) ve vaka düzeyinde gösterildi. Sonraki adım: metrik
+iddiasını rakip metriklerle (CDR) ve gerçek model çıktılarıyla sınamak. (Bu özet Kasım'da revize
+edildi: ``üstünlük'' iddiası Bölüm~\ref{sec:metrik}'te geri alındı, metrik ``segmente edilebilirlik''
+ölçüsü olarak yeniden tanımlandı.)
+
+\section{Metrik ne ölçüyor? Metrik doğrulaması v2 (Kasım 2026, Toplantı 4--5)}
+\label{sec:metrik}
+
+\subsection{Neden devam ettik}
+\label{sec:nedendevam}
+Toplantı~2 sonunda metrik iki kanıtla ayaktaydı: sentetik halka taşmasında monoton düşüş ve
+$13\times$ seçicilik (Deney~B) ve 6 gerçek vaka (Bölüm~\ref{sec:vaka}). Makale için üç itiraz
+açıktı:
+\begin{enumerate}
+  \item \textbf{Rakip metrikler:} bleeding için önerilmiş özel metrikler var (CDR). Bizim skor
+        onlara karşı üstün mü, yoksa sadece PSNR'a karşı mı?
+  \item \textbf{Üreteç geçerliliği:} halka üreteci (sınır dışına sert düz renk dolgusu) bizim
+        tasarımımız; literatürde karşılığı yok ve gerçekçi değil. Literatürdeki bozulma
+        türlerinde de çalışıyor mu?
+  \item \textbf{Gerçek taşma:} sentetik değil, gerçek bir renklendirme modelinin gerçek taşmasını
+        yakalıyor mu?
+\end{enumerate}
+Deney~B'nin zayıf noktası kanıtın gücü değil, cinsiydi: monoton düşüş ve $13\times$ seçicilik
+güçlü sayılar, ama uyaran bizim tasarladığımız sert halkaydı. ``Kendi ürettiğiniz bozulmaya kendi
+metriğiniz tepki veriyor'' itirazı tek cümleyle metriği düşürür; hakemin tanıdığı bir bozulma
+ailesinde sınanmamış metrik doğrulanmış sayılmaz. Deney~B ile dursaydık makalede ``bleeding
+metriği'' yazacaktık; bu bölümdeki testler bunun aşırı iddia olduğunu gösterdi. Yani Deney~B'nin
+bulgusu yanlış değildi, genellemesi yanlıştı. Bunu hakem değil biz bulduk. Geriye bakınca üç
+itirazdan ikisi (üreteç geçerliliği, gerçek taşma) zorunluydu ve ikisi de iddiayı küçülttü;
+birincisi tartışmalı: CDR'a üstünlük hiç iddia edilmemişti, baştan ``tamamlayıcı metrik'' denseydi
+bu itiraz açılmazdı. Yine de CDR'ı aynı doz merdivenine koymak ucuzdu ve ``CDR de kesin-monoton
+değil'' bulgusu işe yaradı.
+
+\subsection{Literatür: taşma nasıl üretiliyor, metrik nasıl doğrulanıyor}
+\label{sec:lit}
+
+\paragraph{Taşmanın tanımı ve hata taksonomisi.}
+Levin vd.\ (2004) ve Kim vd.\ (2021) color bleeding'i ``rengin zayıf luminans kenarından komşuya
+sızması ve mesafeyle sönmesi'' olarak tanımlar. Renklendirme literatürü (Zhang vd.\ 2016, Kim vd.\
+2021, DDColor) iki hata modunu ayırır: \emph{taşma} (renk sınırı geçer) ve \emph{yanlış renk, doğru
+sınır} (bölge yanlış tonda ama sınır korunmuş). Bir ``taşma metriği'' ilkine tepki verip
+ikincisine vermemelidir; kontrol seti bu ayrımı test etmek için kurulur.
+
+\paragraph{Sentetik bozulma aileleri.}
+Görüntü kalitesi (IQA) veri kümeleri standart renk bozulmaları tanımlar: KADID-10k'da
+\#4 \emph{color diffusion} (chroma'ya Gauss yayılımı), \#5 \emph{color shift} (global chroma
+ofseti), \#7/\#8 doygunluk; TID2013'te \#18 kromatik aberasyon ve \#23 renk doygunluğu.
+Codec literatürü chroma alt-örneklemeyi (4:2:0) tanımlar; CNN decoder'ların düşük çözünürlüklü
+chroma üretip büyütmesi aynı mekanizmadır. Bunların hiçbiri ``renklendirme taşması'' olarak
+doğrulanmış değil; ama her biri gerçek bir mekanizmaya karşılık geliyor ve hakemin tanıdığı bir
+ad taşıyor.
+
+\paragraph{Bleeding'e özel metrikler.}
+CDR (Kim vd., ICCV 2021): SLIC süperpiksel sınırlarında chroma farkının korunma oranı.
+LogoRef Boundary Integrity (Sensors 2026): kenar bandı gradyanı, logo/anime eskizleri için.
+HI-FID (2025): ton-değişmez FID, ``color overflow''a odaklandığını söyler, 31 kişilik nitel
+çalışma var, korelasyon katsayısı yok. (Bu iki kaynak 08.12'de doğrulanamadı; makaleye girmeden
+önce künyeleri teyit edilecek, kaynakçada yer almıyorlar.) Hiçbiri fotoğrafik otomatik renklendirmede insan
+yargısıyla doğrulanmamış. Segmentör skorunun proxy metrik olarak kullanımı da var: Pixelated
+Semantic Colorization (2019) gri/renklendirilmiş/orijinal görüntüde VOC mIoU farkına bakar;
+SAM maske IoU'su görüntü düzenleme makalelerinde ad hoc kullanılır.
+
+\paragraph{Metrik doğrulama kalıbı.}
+Bir metriğin ``iddia ettiğini ölçtüğünü'' göstermenin standart yolu kontrollü bozulmalardır.
+Boundary IoU (Cheng vd., CVPR 2021) kendi metriğini sentetik sınır hatalarıyla ve rakip
+metriklerle kıyaslayarak doğruladı; IQA geleneği (TID2013, KADID-10k) metrikleri bozulma
+aileleri üzerinden sınar. Bizim testimiz aynı kalıbın \emph{bölge-yerel, eşlenmiş-kontrollü}
+halidir: her görüntüden tek bölge, taşma ve kontrol aynı PSNR hasarına eşlenir, skor o bölgede
+okunur. Protokolün adı bilerek ``2AFC'' değil \textbf{eşlenmiş-doz ayırt etme testi}: insan
+denek yok, karar metriğin.
+
+\subsection{Rakip metrikle kıyas: eşlenmiş-doz ayırt etme testi ve halka üretecinin iptali (Toplantı 4)}
+\label{sec:2afc}
+
+\paragraph{Ne yaptık.}
+CDR implemente edildi. 100 val görüntüsünde, her görüntü için bir ``bozuk'' ve bir ``kontrol''
+kopya üretildi; dört metrik (mIoU, PSNR, LPIPS, CDR) için ``bozuk kopyayı daha kötü puanlama''
+doğruluğu (/100) ölçüldü. Üç çift: halka $r{=}32$ vs eşit-PSNR kontrol; halka vs eşit-LPIPS
+kontrol (eşleme ölçeği değişince PSNR/LPIPS'in ne yaptığını görmek için); chroma alt-örnekleme
+$\times 16$ vs eşit-PSNR kontrol.
+
+\paragraph{Sonuç.}
+\begin{table}[h]\centering
+\begin{tabular}{lcccc}
+\toprule
+çift & mIoU & PSNR & LPIPS & CDR \\
+\midrule
+halka $r{=}32$ vs eşit-PSNR kontrol      & 86.5 & 47.5 & 86.5 & \textbf{90.0} \\
+halka $r{=}32$ vs eşit-LPIPS kontrol     & 85.0 & 11.0 & 50.0 & \textbf{88.0} \\
+alt-örnekleme $\times 16$ vs eşit-PSNR   & 86.5 & 48.0 & \textbf{96.5} & 93.5 \\
+\bottomrule
+\end{tabular}
+\caption{Eşlenmiş-doz ayırt etme doğruluğu /100 (100 val görüntüsü, orijinal SAM; insan denek yok, karar metriğin). Eşlendiği ölçekte PSNR ve LPIPS
+tanım gereği yazı-tura (\textasciitilde 50).}
+\end{table}
+\begin{itemize}
+  \item mIoU her çiftte güçlü (85--87) ve eşleme ölçeğinden bağımsız: PSNR'a ya da LPIPS'e göre
+        eşlense de aynı doğruluk. Bu, metriğin piksel/algısal hasardan bağımsız bir şey ölçtüğünün
+        kanıtı.
+  \item Ama \textbf{tek başına üstün değil}: halkada CDR mIoU'yu geçiyor (90 vs 86), alt-örneklemede
+        LPIPS ve CDR ikisi de geçiyor (96.5 / 93.5 vs 86.5).
+\end{itemize}
+
+\paragraph{Karar.}
+Halka literatürde karşılığı olmayan sert bir uyaran; metriği yalnız ona dayandırmak genellenemez
+(halkada CDR da mIoU'yu geçiyor, yani ``üstünlük'' zaten bu tabloda yok). Bu yüzden
+\textbf{literatür üreteçlerine geçildi}; halka, pozitif kontrol olarak kaldı
+(Bölüm~\ref{sec:celiski}). Yeni plan: literatürden alınmış birden fazla taşma üreteci ve birden
+fazla kontrolle, bölge-bazlı ve doz merdivenli bir doğrulama (Bölüm~\ref{sec:uretec}).
+
+\subsection{Sentetik taşma üretimi ve kontrol setinin kurulması (20.11.2026)}
+\label{sec:uretec}
+
+\paragraph{Adım 1: bozulma kataloğu ve gözle eleme.}
+5 val görüntüsü $\times$ 8 panel üretildi; her görüntüde referans doz chroma alt-örnekleme
+$\times 16$'nın MSE'si, diğer varyantlar ikili aramayla aynı PSNR'a eşlendi. Adaylar: taşma için
+color diffusion, chroma alt-örnekleme, kromatik aberasyon; kontrol için iç-bölge kayması, global
+kayma, ton döndürme, doygunluk artırma. Paneller skor görülmeden, yalnız uyaran geçerliliğine
+(bölge geçerli mi, taşma görünür mü) göre elendi.
+
+\paragraph{Adım 2: seçim ilkesi.}
+Her taşma üretecinin literatürde \emph{gerçek bir mekanizma karşılığı} olmalı ve üçü birlikte iki
+ekseni kapatmalı: operatör $\{$ortalama alıcı, renk aktarıcı$\}$ $\times$ destek $\{$global,
+sınır-yerel$\}$. Kontrolün meşruiyeti literatürden değil deney mantığından gelir: hipotezin karşıt
+önermesini (``metrik eşit PSNR'da sınır-yerel olmayan bozulmaya tepki vermez'') izole eden,
+taşma yapmayan eşit-PSNR hasar; her kontrol bir taşma üretecinin desteğini taşmasız kaplar.
+
+\paragraph{Adım 3: nihai set.}
+\begin{table}[h]\centering\small
+\begin{tabular}{llp{5.2cm}p{4.2cm}}
+\toprule
+ & üreteç & ne yapar & dayanak \\
+\midrule
+taşma & color diffusion & chroma'ya Gauss yayılımı, global & KADID-10k \#4 \\
+taşma & chroma alt-örnekleme & chroma $1/s$ çözünürlükte üretilip büyütülür, global & codec 4:2:0; CNN decoder mekanizması \\
+taşma & A$'$ komşu-renk sızıntısı & komşunun ortalama chroma'sı sınırın öbür yanına $e^{-d/s}$ ağırlığıyla karışır; yalnız sınır bandı & Levin 2004 / Kim 2021 tanımı; halkanın yumuşatılmış hali \\
+\midrule
+kontrol & global chroma kayması & tüm görüntüye sabit Cb/Cr ofseti & KADID-10k \#5; Deney~B ile süreklilik \\
+kontrol & ton döndürme & Cb/Cr düzleminde açı & KADID \#7/\#8 akrabası \\
+kontrol & iç-bölge kayması & bölge çekirdeği (erode + feather), sınıra dokunmaz & ``yanlış renk, doğru sınır'' hata modu \\
+kontrol & bant kaydırma & A$'$ ile aynı piksel kümesi ve ağırlık, komşunun rengi yerine sabit ofset & bizim tasarım; ``hasarı başka yere koydunuz'' itirazını kapatan en güçlü kontrol \\
+\bottomrule
+\end{tabular}
+\caption{Nihai üreteç (3) ve kontrol (3+1) seti.}
+\end{table}
+
+\paragraph{Elenenler ve nedeni.}
+\begin{itemize}
+  \item \emph{Halka (Deney~B):} sert dolgu gerçekçi değil; A$'$ yerini aldı.
+  \item \emph{Sınır-bandı alt-örnekleme:} literatürde yok, $2\times2$'de fazlalık, büyük faktörde
+        bant içi ortalamaya dönüşüp 35 dB tavanına takılıyor.
+  \item \emph{Kromatik aberasyon:} taşma değil kanal kayması; hata modumuzla ilgisi zayıf.
+  \item \emph{Doygunluk:} düşük chroma'lı görüntülerde eşit PSNR'a ulaşamıyor (tavan); yerine ton döndürme.
+  \item \emph{Guided-filter sızıntı:} bant içi bulanıklaştırma yerel ortalamaya çeker, 35--44 dB'de
+        tavana takıldı; renk \emph{taşıyan} A$'$ tercih edildi.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[height=0.92\textheight]{fig/doz_uretec_ornekleri.png}
+\caption{Üreteç ve kontrol seti, beş val bölgesi (34 dB hedef, bölge$+$halka içinde yerel PSNR). Her blokta
+sol üst: GT ve seçili bölgenin sınırı (beyaz); üst sıra taşma üreteçleri (T1 color diffusion, T2 chroma
+alt-örnekleme, T3 A$'$ komşu sızıntısı); alt sıra kontroller (K1 global kayma, K2 ton döndürme, K3 iç-bölge
+kayması, K4 bant kaydırma). Aynı yerel PSNR'da üreteçler arasındaki görsel fark küçüktür; metrik yalnız K4'e
+(bant kaydırma, sınır kontrastı) belirgin tepki vermiştir.}
+\end{figure}
+
+\paragraph{Adım 4: protokol.}
+Bölge-bazlı: görüntü başına 1 bölge, bozulma bölge+halka içinde \emph{yerel} PSNR'a eşlenir, skor
+yalnız o bölgede (orijinal SAM, IoU ve Boundary-IoU). Doz merdiveni $\{42, 38, 34, 30, 26\}$ dB;
+hedef PSNR'a ulaşamayan görüntü ``tavan'' olarak işaretlenir. Rakip metrikler aynı merdivende
+(PSNR, LPIPS, CDR). Geçer/kalır kriteri \textbf{sonuçtan önce} yazıldı: (1) taşmalı skor 5
+kademede monoton düşer; (2) her kademede taşmanın düşüşü, bant kaydırmanınkinin en az 3 katı;
+(3) Boundary-IoU mIoU'dan dik düşer; (4) gerçek hata yönünde interpolasyonda monoton düşüş.
+İlk koşu 34 dB tek dozda 458 bölge; sonuç belirsiz çıkınca (SC taşmalıyı \%62--68 oranında daha
+bozuk saydı ama eşleşmiş Cohen $d \approx 0$) 5 dozlu merdivene geçildi.
+
+\subsection{Doz merdiveni sonucu (22.11.2026)}
+\label{sec:doz}
+
+\paragraph{Ne yaptık.} 50 bölge $\times$ 7 varyant $\times$ 5 doz, orijinal SAM; her bölgede
+bölge IoU (SC), Boundary-IoU, yumuşak IoU, PSNR, LPIPS, CDR.
+
+\paragraph{Sonuç.}
+\begin{table}[h]\centering
+\begin{tabular}{llcccccc}
+\toprule
+ & varyant & orijinal & 42 dB & 38 dB & 34 dB & 30 dB & 26 dB \\
+\midrule
+SC   & color diffusion     & 0.800 & 0.809 & 0.809 & 0.806 & 0.842 & 0.823 \\
+SC   & chroma alt-örnekleme & 0.800 & 0.810 & 0.791 & 0.809 & 0.803 & 0.806 \\
+SC   & A$'$ sızıntı        & 0.800 & 0.808 & 0.807 & 0.804 & 0.803 & 0.813 \\
+SC   & bant kaydırma (kontrol) & 0.800 & 0.799 & 0.803 & 0.803 & 0.808 & 0.824 \\
+\midrule
+bIoU & chroma alt-örnekleme & 0.690 & 0.701 & 0.684 & 0.685 & 0.672 & 0.657 \\
+bIoU & bant kaydırma (kontrol) & 0.690 & 0.695 & 0.711 & 0.722 & 0.729 & \textbf{0.740} \\
+\bottomrule
+\end{tabular}
+\caption{Doz merdiveni, 50 bölge; SC = bölge SAM-IoU (raporun başka yerlerinde ``IoU'', ``mIoU'' ve
+``SAM-IoU'' diye geçen ölçümle aynı: tek prompt noktasından üretilen SAM maskesinin pseudo-GT
+maskeyle IoU'su; mIoU bunun ortalaması), bIoU = Boundary-IoU. Tam tablo
+\texttt{experiments/07\_dose\_ladder/monotonluk\_ozet.md}.}
+\end{table}
+\paragraph{Kısa sonuç.} Yumuşak sentetik taşma (literatür üreteçleri) metriği 26 dB'ye kadar
+ortalamada düşürmüyor; bölge düzeyinde zayıf ve doğru yönde bir eğilim var ama kontrollerden
+ayrılacak kadar değil. Metrik, sert halka gibi yeni bir renk kenarı yaratan bozulmaya ve gerçek
+model hatasının uç noktasına tepki veriyor; ince, kademeli bozulmaya vermiyor. Bant kaydırma
+kontrolü ise görevini yapmıyor: kontrol tanım gereği skoru değiştirmemeliydi, oysa sınır
+kontrastını artırdığı için skoru yükseltiyor; bu bir kontrol tasarımı zayıflığıdır ve skorun
+kontrastla şişirilebildiğini gösterir. Dolayısıyla SC ``taşma metriği'' değil, sınır yapısına
+duyarlı bir ``segmente edilebilirlik'' ölçüsüdür (Bölüm~\ref{sec:cerceve}). Ayrıntı ve sayılar:
+\begin{itemize}
+  \item \textbf{SC taşma üreteçlerinde ortalamada düşmüyor:} 26 dB'de bile (gözle belirgin
+        bozulma) 0{,}80 civarında; 26 dB $-$ orijinal farkı GA'da sıfırı içeriyor. Bölge düzeyinde
+        zayıf ve doğru yönde ilişki var: kesin-monoton düşüş bölgelerin \%20--32'sinde (kontrollerde
+        \%12--26; rastgele beklenti \%0{,}8), Spearman(dB, skor) $\approx +0{,}3$ (beklenen yön;
+        kontrollerde $\approx 0$), bölgelerin \%64--72'sinde düşüş. Yumuşak IoU ve eğitimdeki CE
+        karşılığı da aynı. (08.12 düzeltmesi: önceki metin ``rastgele düzey'' ve ``ters yön'' diyordu;
+        ikisi de yanlıştı.)
+  \item Boundary-IoU'da yalnız alt-örneklemede hafif düşüş (0{,}690 $\rightarrow$ 0{,}657).
+  \item \textbf{Bant kaydırma kontrolü skoru yükseltiyor:} SC 0{,}800 $\rightarrow$ 0{,}824 (GA sıfıra
+        değiyor), Boundary-IoU 0{,}690 $\rightarrow$ 0{,}740 (GA sıfırı dışlıyor). Sınırın iki yanını aynı
+        yöne kaydırmak chroma kontrastını artırıyor ve SAM maskesi sınıra daha iyi oturuyor. Yani skor
+        sınır kontrastıyla \emph{şişirilebilir}; kontrol de nötr değil.
+  \item LPIPS doza \%92--100 monoton tepki veriyor; CDR ortalamada düşüyor ama kesin-monoton
+        \%0--8. 26 dB eşlenmiş-doz testinde LPIPS \%80--100, CDR \%59--76, SC \%58--72 ama $d \approx 0$.
+  \item Önceden yazılmış kriterin (1)--(3) maddeleri \textbf{kalır}. Kriter (4) başta koşulmamıştı;
+        08.12'de koşuldu (458 bölge, krom $=(1-\alpha)\cdot\mathrm{GT} + \alpha\cdot$baseline U-Net,
+        $\alpha \in \{0, 0{,}25, 0{,}5, 0{,}75, 1\}$): SC uçta anlamlı düşüyor ($-0{,}031$
+        [$-0{,}051$, $-0{,}012$]), Boundary-IoU $-0{,}045$; bölgelerin \%29'unda kesin monoton (rastgele
+        \%0{,}8). Ama ortalama eğri $\alpha \le 0{,}75$'te düz (0{,}830 / 0{,}829 / 0{,}828 / 0{,}830 /
+        0{,}799); yerel PSNR 22 dB'ye, LPIPS 0{,}15'e inmişken SC değişmiyor. Kriter \emph{kısmen}
+        sağlanıyor: düşüş eşik biçiminde, loss olarak ince ayarda gradyan beklenmemeli.
+\end{itemize}
+
+\subsection{Deney B ile neden çelişti?}
+\label{sec:celiski}
+Deney~B'de 6 kademede monoton düşüş ve $13\times$ seçicilik vardı; burada hiç düşüş yok. Fark
+uyaranda. Halka, bölgenin ortalama chroma'sını sınırın hemen dışına \emph{tam şiddette düz bir
+bant} olarak kopyalar; bu bant SAM için yeni bir sınır oluşturur ve maske o banda kayar.
+Literatür üreteçleri (Gauss yayılımı, alt-örnekleme, $e^{-d/s}$ sönümlü sızıntı) chroma'yı
+yumuşakça bulandırır, luminansı bozmaz; SAM'in nokta-prompt'lu maskesi büyük ölçüde luminans
+ve yapıdan belirlendiği için 26 dB'ye kadar bu bozulmaya duyarsız kalıyor. Sonuç: metrik
+``krom taşmasını'' değil, \emph{sınır yapısını değiştiren} hataları görüyor.
+İroni şurada: metrik yalnız ``gerçekçi değil'' diye elediğimiz halkaya tepki verdi, literatür
+dayanaklı üreteçlere vermedi. Bu üreteçlerin kötü olduğunu değil, metriğin yumuşak krom
+bozulmasını görmediğini gösterir; üreteçleri iyileştirmenin bedeli metrik iddiasının küçülmesi
+oldu.
+
+\paragraph{Doğrulama (08.12).} Deney~B ile merdivenin zıt sonucu iki şekilde açıklanabilirdi: ya
+uyaran farklı (halka sert, literatür üreteçleri yumuşak), ya protokol farklı (Deney~B görüntü bazlı ve
+global PSNR, merdiven bölge bazlı ve yerel PSNR). Yukarıdaki açıklama birincisini varsayıyordu ama
+ikincisini dışlamamıştı. Ayırmak için halka, merdivenin aynı protokolüne sokuldu: aynı 50 bölge, aynı
+prompt noktası, aynı yerel-PSNR eşlemesi; tek fark bozulmanın halka olması. Sonuç: halka bu protokolde
+de metriği düşürüyor, 26 dB'de SC 0{,}800 $\rightarrow$ 0{,}695 ($-0{,}105$ [$-0{,}17$, $-0{,}04$]),
+Boundary-IoU $-0{,}118$; aynı protokolde aynı hasardaki yumuşak sızıntı ise $\approx 0$ (eşleşmiş fark
+$-0{,}119$, Wilcoxon $p = 7\times10^{-5}$). Demek ki protokol düşüşe engel değil; fark uyaranda.
+Halkanın yalnız seçili bölgeye uygulanan daha hafif biçiminde de yön aynı (Boundary-IoU $-0{,}053$
+anlamlı, SC $-0{,}024$, 50 bölgede anlamsız). Çıkarım: SC yeni bir renk kenarı oluşturan sert taşmaya
+tepki veriyor, kademeli ve yumuşak taşmaya vermiyor.
+
+\paragraph{Kontrol: bölge seçimi yanlı mıydı? (06.12)}
+Akla gelen bir açık: merdivendeki bölgeler SAM'in RGB'de iyi segmente ettiği, çoğu güçlü luminans
+kenarlı nesneler; taşma asıl eş-luminanslı sınırlarda (iki bölgeyi yalnız rengin ayırdığı) zarar
+verir ve belki metrik orada tepki verir. Mevcut kayıt üzerinde, SAM çalıştırmadan sınandı: her
+bölge için sınır bandında luminans ve chroma kontrastı hesaplandı, 458 bölge (34 dB) çeyreklere,
+50 bölge (5 doz) medyanla ikiye bölündü. Sonuç: bölge IoU'su en düşük luminans kontrastı
+çeyreğinde de hiçbir taşma üretecinde düşmüyor ($+0{,}014$ / $+0{,}014$ / $+0{,}016$, GA sıfırı
+içerir); bölge düzeyinde $\Delta$ ile kontrastın korelasyonu $|\rho| \le 0{,}15$. Buna karşılık
+bant kaydırma şişmesi bu çeyrekte beş kat büyük (Boundary-IoU $+0{,}099$ [+0{,}071, +0{,}128]):
+SAM zayıf luminans kenarında chroma'yı kullanıyor, ama yumuşak yayılım chroma kenarını silmiyor,
+bulandırıyor ve maske onu hâlâ buluyor. Tek zayıf istisna Boundary-IoU'da alt-örnekleme, en sert
+doz, düşük luminans yarısı ($-0{,}091$, $n{=}25$, monoton değil); dipnot değerinde. Çerçeve
+değişmedi.
+
+\subsection{Karar: ``bleeding metriği'' değil, ``segmente edilebilirlik metriği''}
+\label{sec:cerceve}
+\label{sec:metrikkarar}
+Kasım'daki dört test birlikte okunduğunda metriğin çalışma bölgesi netleşti:
+\begin{itemize}
+  \item \textbf{Gördüğü:} yapısal hatalar: bölgenin komşuyla kaynaşması, sınırın düz bir renk
+        bandıyla kayması, bölgenin kaybolması (Deney~B, vaka incelemesi, Deney~C'de baseline'ın
+        grinin altına düşmesi).
+  \item \textbf{Görmediği:} ince, yumuşak krom taşması (doz merdiveni).
+  \item \textbf{Sınanamadığı:} gerçek taşma (Zhang ECCV16 çıktılarında otomatik bölge etiketleme
+        denendi, güvenilmez çıktı; el etiketi gerekiyor).
+  \item \textbf{Nasıl şişirilebildiği:} sınırda chroma kontrastı artınca skor yükselir (bant
+        kaydırma). ``Yüksek skor = taşma yok'' denemez.
+\end{itemize}
+Makaledeki çerçeve buna göre değişti: metrik ``color bleeding metriği'' olarak değil,
+\textbf{segmente edilebilirlik / semantik tutarlılık metriği} olarak sunulacak. İddia: ``sınır
+yapısını bozan renk hatalarına duyarlı ve seçici olduğu kontrollü deneyle gösterilmiş; yumuşak krom
+bozulmasına duyarsız.'' Limitasyonlar açıkça: sentetik uyaran, insan çalışması yok, gerçek taşmada
+sınanamadı (otomatik etiketleme güvenilmez), tek critic ailesi. Rakip metriklere (CDR, LPIPS) üstünlük iddiası
+yok; tamamlayıcı metrik.
+
+Bu çerçeve, loss sonuçlarını da yeniden okumayı gerektirdi: Deney~C'de $+$SC modeli ``taşmayı
+siliyor'' değil, ``SAM'in sınır yapısını koruyan renkler üretiyor''. O zaman kritik soru şu oldu:
+\emph{hakem SAM, eğitimdeki critic de SAM; kazanç SAM'e özgü bir uyum olabilir mi?} Bu, Bölüm~\ref{sec:bagimsiz}'nın sorusudur.
+Metrik doğrulamasının asıl getirisi de burada: bant kaydırma bulgusu olmasaydı bu soru bu kadar
+erken sorulmazdı; o soru bağımsız segmentör testini, o test de loss'un yapısal kusurunu
+(Bölüm~\ref{sec:kusur}) buldurdu. Zincir buradan başlıyor.
+
+\section{Kazanç SAM'e özgü mü? Bağımsız segmentör testi (23.11.2026)}
+\label{sec:bagimsiz}
+
+\subsection{Soru}
+\label{sec:bagsoru}
+Deney~C'de eğitimdeki critic de, ölçümdeki hakem de orijinal SAM. Model, ``SAM'in sevdiği''
+türden çıktılar üretmeyi öğrenmiş olabilir; Bölüm~\ref{sec:doz}'deki bant kaydırma bulgusu
+skorun sınır kontrastıyla şişirilebildiğini göstermişti. Döngüsellik itirazı: aynı kazancı,
+eğitimde hiç görülmemiş bir segmentör de görüyor mu?
+
+\subsection{Protokol}
+\label{sec:bagprotokol}
+Aynı 100 val görüntüsü, aynı 786 bölge ve prompt noktası, aynı beş çıktı (gri giriş, GT-RGB,
+baseline, $+$SC pseudo-GT, $+$SC kapalı döngü); yalnızca puanlayıcı değişiyor:
+\begin{itemize}
+  \item \textbf{Mask2Former} (Swin-B, COCO panoptik): sınıf-eğitimli, nesne düzeyi, SAM'den
+        bağımsız mimari. Pseudo-GT bölgelerinin \%88'i M2F segmentleriyle $<0{,}5$ örtüşüyor
+        (bütün nesne vs parça); bu yüzden M2F ``kaba'' bir hakem.
+  \item \textbf{FastSAM-x} (YOLOv8 tabanlı): parça düzeyi, SAM benzeri çıktı, farklı mimari;
+        pseudo-GT ile medyan örtüşme 0{,}40. Parça düzeyinde en uygun hakem. \textbf{Bağımsızlığı
+        sınırlı:} FastSAM, SA-1B ile eğitildi ve SA-1B maskeleri SAM'in ürettiği maskelerdir; yani
+        FastSAM pratikte SAM'den damıtılmıştır. Mimari bağımsız, veri bağımsız değil. Gerçekten
+        bağımsız hakem Mask2Former'dır (COCO panoptic, insan etiketi). FastSAM ile M2F'nin sonraki
+        bölümlerde farklı davranmasının bir açıklaması bu olabilir (hipotez).
+  \item Her segmentör için iki okuma: \emph{pseudo-GT} (SAM'in GT maskesiyle kıyas) ve
+        \textbf{SAM'siz zincir} (hedef maske de o segmentörün GT-RGB çıktısından; zincirde hiç SAM
+        yok). Hakem = SAM'siz zincir.
+  \item İstatistik: görüntü düzeyi eşleşmiş fark, bootstrap \%95 GA, Wilcoxon, $\Delta{>}0$ görüntü
+        yüzdesi; bölge başına $\Delta$SAM ile Spearman korelasyonu.
+\end{itemize}
+
+\subsection{Sonuç}
+\label{sec:bagsonuc}
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}
+\toprule
+model & SAM-mIoU & M2F-mIoU (SAM'siz) & FastSAM-mIoU (SAM'siz) \\
+\midrule
+GT-RGB (tavan)            & 0.811 & 1.000 & 1.000 \\
+Gri-256 (renklendirmesiz) & 0.664 & 0.797 & 0.660 \\
+Baseline (yalnız MSE)     & 0.634 & 0.776 & 0.658 \\
+$+$SC (pseudo-GT)         & 0.675 & 0.782 & 0.639 \\
+$+$SC (kapalı döngü)      & 0.672 & 0.785 & 0.646 \\
+\midrule
+$\Delta$ pGT $-$ baseline & \textbf{+0.038} [+.023, +.054] & +0.006 [$-$.008, +.019] & $-$0.019 [$-$.040, +.004] \\
+$\Delta$ kd $-$ baseline  & \textbf{+0.037} [+.025, +.050] & +0.009 [$-$.005, +.022] & $-$0.010 [$-$.033, +.013] \\
+korelasyon ($\Delta$SAM ile) & -- & $\approx 0$ & $\approx 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Aynı çıktılar, üç puanlayıcı (100 val görüntüsü, 786 bölge). Satırlar bölge ortalaması, $\Delta$
+sütunu görüntü düzeyi eşleşmiş fark; ikisi aynı toplama düzeyinde değildir (satır farkı $+0{,}041$, $\Delta$ $+0{,}038$).
+Gri satırı 256 çözünürlüklü referans (bkz.\ \ref{sec:gri256}).}
+\end{table}
+\begin{itemize}
+  \item \textbf{Kazanç yalnız SAM'de.} Mask2Former ve FastSAM fark görmüyor; bölge bazında
+        $\Delta$SAM ile ilişki sıfır. Model, gradyan aldığı critic'e uyum sağlamış.
+  \item \textbf{Sağlam yan bulgu:} baseline üç puanlayıcıda da grinin altında (SAM $-0{,}030$,
+        M2F $-0{,}021$, FastSAM en-iyi $-0{,}028$). Yalnız-MSE renklendirmenin bölge yapısını
+        bozması SAM'e özgü değil.
+  \item SAM'de $+$SC grinin \emph{üstüne} çıkıyor (0{,}675 $>$ 0{,}664); bağımsız segmentörlerde
+        $+$SC griye bile ulaşamıyor.
+\end{itemize}
+
+\subsection{SAM neyi görüyor da diğerleri görmüyor? Hipotez eleme (23.11.2026)}
+\label{sec:hipotez}
+Soru: $+$SC modeli SAM'den $+0{,}038$ alıyor ama Mask2Former ve FastSAM fark görmüyor; PSNR aynı,
+LPIPS $+0{,}02$ kötü (Deney~C tablosu). Bu artış bir kazanç mı, yoksa SAM'e özgü bir uyum mu; SAM çıktıda
+neyi görüyor da diğerleri görmüyor? Dört tahmin yürütüldü. Her biri eğitim yapmadan, aynı 786 bölgede,
+çıktıyı değiştirip SAM'i yeniden puanlayarak sınandı.
+
+\begin{enumerate}
+  \item \textbf{Benek hilesi.} \emph{Tahmin:} model 256'da üretiyor, SAM 1024'te bakıyor; büyütmeden
+        gelen ince chroma beneği SAM'i kandırıyor olabilir. \emph{Test:} çıktının Cb/Cr kanallarına Gauss
+        bulanıklığı ($\sigma \in \{2, 6\}$) uygulanıp benek silindi, SAM yeniden puanladı.
+        \emph{Sonuç: red.} $\sigma{=}6$'da SAM artışının \%60'ı duruyor ($+0{,}023$, GA $>0$). Beneğin payı
+        var ama küçük ($\approx 0{,}012$); ana sebep değil.
+  \item \textbf{Kontrast hilesi.} \emph{Tahmin:} Bölüm~\ref{sec:doz}'deki şişirme mekanizması: sınırda
+        chroma kontrastı artınca SAM maskesi sınıra daha iyi oturur; belki $+$SC bunu yapıyor.
+        \emph{Test:} her bölgede sınırın $\pm 6$ px iç/dış şeritleri arasındaki chroma farkı ölçüldü.
+        \emph{Sonuç: ters yönde red.} $+$SC kontrastı baseline'ın üçte birine indiriyor
+        ($2{,}23 \rightarrow 0{,}71$); $\Delta$kontrast ile $\Delta$SAM korelasyonu $\approx 0$. SAM artışı
+        kontrasttan gelmiyor, kontrastı azaltarak geliyor.
+  \item \textbf{Solma hilesi.} \emph{Tahmin:} gri giriş SAM'de yüksek puan alıyor; belki $+$SC rengi
+        soldurarak griye yaklaşıyor ve puanı öyle alıyor. \emph{Test:} baseline çıktısının chroma'sı
+        elle ölçeklendi (baseline$\times\alpha$); ayrıca $+$SC çıktısının doygunluğu baseline düzeyine
+        çıkarıldı. \emph{Sonuç: red.} baseline$\times 0{,}85$ yalnız $+0{,}004$; rengi tamamen silmek
+        $+0{,}030$, $+$SC'nin $+0{,}038$'ine yetişmiyor; $+$SC'nin doygunluğu geri yükseltilince SAM artışı
+        aynen kalıyor. Solma sebep değil.
+  \item \textbf{LoRA etkisi.} \emph{Tahmin:} SAM artışı gri-SAM LoRA'sından geliyor olabilir.
+        \emph{Test:} LoRA'sız pseudo-GT varyantı. \emph{Sonuç: red.} Aynı artış.
+\end{enumerate}
+
+\paragraph{Ne öğrendik.} SAM artışı ne benekten, ne sınır kontrastından, ne solmadan, ne LoRA'dan geliyor.
+Geriye düşük frekanslı, SAM'in kendi pseudo-GT bölümlemesine uyan \emph{yapısal} bir chroma düzenlemesi
+kalıyor; mekanizma adlandırılamadı. Bugünkü bilgiyle (Bölüm~\ref{sec:tamtasarim}) bu, ``model gradyan
+aldığı critic'in beklediği dokuya uyum sağlıyor'' bulgusunun o günkü halidir: artış SAM'e özgüdür, bir kazanç değil;
+nesne bütünlüğüne karşılık gelmiyor.
+
+\subsection{Yan düzeltme: gri referansın çözünürlüğü}
+\label{sec:gri256}
+Desatürasyon testinde ``tam gri'' baseline ($\alpha{=}0$) 0{,}665 alırken ``gri giriş'' referansı
+0{,}768'di; fark çözünürlükten: U-Net çıktıları 256'dan 1024'e büyütülüyor, gri referans ise tam
+1024. Bağımsız segmentör tablolarındaki gri satırı 256 çözünürlüklü referansla yeniden ölçüldü
+(SAM 0{,}768 $\rightarrow$ 0{,}664; M2F 0{,}850 $\rightarrow$ 0{,}797; FastSAM 0{,}821 $\rightarrow$
+0{,}660). ``Baseline grinin altında'' bulgusu küçülerek kaldı ($-0{,}08\ldots-0{,}16$ yerine
+$-0{,}02\ldots-0{,}03$). Yukarıdaki tablo düzeltilmiş referansla verilmiştir.
+
+\paragraph{300 görüntüde (08.12).} Yukarıdaki gri-256 sayıları ilk 100 val görüntüsünden; ana sonuçlar
+(Bölüm~\ref{sec:tamtasarim}) 300 görüntüde. Gri-256 referansı 300 görüntüde tamamlandı (SAM ve M2F
+kayıtta vardı; FastSAM eksik 92 görüntüde aynı bölge/prompt/kodla koşuldu). Ham gri-256 ortalamaları:
+SAM 0{,}659, M2F SAM'siz 0{,}794, FastSAM SAM'siz 0{,}631. Model $-$ gri-256 farkları (görüntü düzeyi
+bootstrap \%95 GA; kalın: sıfırı dışlıyor):
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}
+\toprule
+model $-$ gri-256 (300 val) & SAM-mIoU & M2F-mIoU SAM'siz & FastSAM-mIoU SAM'siz \\
+\midrule
+Deney C baseline             & \textbf{$-$0.029} & \textbf{$-$0.014} & \textbf{$-$0.017} \\
+Deney C pGT                  & \textbf{+0.019} & \textbf{$-$0.010} & \textbf{$-$0.024} \\
+Deney C kapalı döngü         & \textbf{+0.009} & $-$0.006 & \textbf{$-$0.019} \\
+tam tasarım MSE, 3 seed ort. & \textbf{$-$0.030} & \textbf{$-$0.024} & \textbf{$-$0.017} \\
+v2, 3 seed ort.              & \textbf{$-$0.012} & \textbf{$-$0.009} & \textbf{$-$0.016} \\
+maskesiz MSE                 & \textbf{$-$0.031} & \textbf{$-$0.016} & \textbf{$-$0.016} \\
+maskesiz v2                  & \textbf{$-$0.006} & $-$0.002 & $-$0.012 \\
+\bottomrule
+\end{tabular}
+\caption{Model $-$ gri-256, 300 val görüntüsü. Tam aralıklar \texttt{report/corrections/output/c1\_gri256\_300.md}.}
+\end{table}
+Okuma: (1) bütün yalnız-MSE modelleri üç hakemde de anlamlı biçimde grinin altında; (2) v2 kaybı SAM'de
+ve M2F'de yaklaşık \%60 geri kazandırıyor ($-0{,}030 \rightarrow -0{,}012$; $-0{,}024 \rightarrow -0{,}009$)
+ama gri düzeyine ulaştırmıyor, FastSAM'de etkisiz; (3) grinin üstüne çıkan tek durum Deney~C'nin nokta
+prompt'lu modelleri ve yalnız SAM'de, yani eğitimde kullanılan critic'te. Doğru çerçeve ``kazanç'' değil
+``kaybın bir kısmını geri kazanma''. Bu tablo pseudo-GT hedefli protokoldür; insan maskesi hedefinde
+``gri'nin altında'' bulgusu görülmedi (Bölüm~\ref{sec:tamtasarim}).
+
+\subsection{Problem tanımı gerçek bir modelde: Zhang ECCV16}
+\label{sec:zhang}
+\paragraph{Amaç.} Bölüm~\ref{sec:bagimsiz}'in yan bulgusu, yalnız-MSE modelin hiç renklendirilmemiş
+gri görüntünün bile altına düşmesiydi. Bu bulguya iki itiraz gelebilir: ``sizin U-Net küçük ve zayıf''
+ve ``256'ya küçültme yüzünden''. Burada ikisi birden kapatılmak isteniyor: yayınlanmış, güçlü bir
+renklendirici (Zhang vd.\ 2016) alınıp aynı üç hakemle ölçülürse ve o da grinin altına düşerse,
+``otomatik renklendirme nesne yapısını bozar'' iddiası bizim modele bağlı olmaktan çıkar.
+\paragraph{Ne yaptık.} 200 val gri görüntüsü Zhang ile renklendirildi; Zhang tam çözünürlükte çıktı
+verdiği için küçültme yok, gri referans da 1024'te. Çıktı ve gri görüntü üç segmentörde puanlandı:
+\begin{table}[h]\centering
+\begin{tabular}{lccc}
+\toprule
+ & SAM-mIoU & M2F-mIoU SAM'siz & FastSAM-mIoU SAM'siz \\
+\midrule
+Zhang $-$ gri & $-$0.038 [$-$0.051, $-$0.026] & $-$0.032 [$-$0.052, $-$0.013] & $-$0.063 [$-$0.089, $-$0.037] \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig/zhang_ornekleri.png}
+\caption{Zhang ECCV16 çıktıları, beş val görüntüsü. Sütunlar: gri giriş, Zhang çıktısı, GT. Zhang'ın bilinen
+davranışı görülüyor: düşük doygunluk, sepya eğilimi ve nesne sınırını izlemeyen renk alanları (otobüs, kız
+çocuğunun eteği); segmentörlerin gri girişin altına indirdiği hatalar bunlar.}
+\end{figure}
+Yayınlanmış, güçlü bir renklendirici gri girişin altına düşüyor; üç segmentörde, bağımsız
+zincirlerde, anlamlı. Problem tanımı (``otomatik renklendirme nesne yapısını bozar, segmentörler
+bunu görür'') artık bizim küçük U-Net'e değil gerçek bir modele dayanıyor ve SAM'e özgü değil.
+Makaledeki yeri: giriş ve problem analizi.
+
+\paragraph{Şerh (08.12).} Bu sonuç pseudo-GT hedefli protokole bağlı. Aynı modeller COCO insan maskesi
+hedefiyle ölçüldüğünde (Bölüm~\ref{sec:tamtasarim}) yalnız-MSE U-Net grinin altına \emph{düşmüyor}; yani
+``model gri'den kötü'' cümlesi hakem SAM bölgesi olunca doğru, hakem insan maskesi olunca değil. Zhang
+henüz insan maskesiyle ölçülmedi. Makalede giriş bölümüne girmeden önce Zhang'ın insan maskesiyle
+tekrarı gerekir; o zamana kadar bu bulgu ``SAM bölümlemesine göre'' nitelemesiyle okunmalı.
+
+\subsection{Karar}
+\label{sec:bagkarar}
+Deney~C'nin ``loss işe yarıyor'' sonucu ``loss SAM skorunu artırıyor'' seviyesine indi.
+Makale için geçer/kalır kriteri koşudan önce yazıldı:
+\begin{quote}
+\textbf{Kriter:} SAM dışı bir zincirde (FastSAM ya da Mask2Former, SAM'siz) $\Delta$(varyant $-$
+baseline)'ın \%95 güven aralığı sıfırın üstünde olmalı.
+\end{quote}
+Deney~C tam tasarım değildi (giriş maskesi yok, 5 epoch, küçük U-Net); kriter önce gerçek
+mimaride sınanacak. Bu, Bölüm~\ref{sec:tamtasarim}'nin konusu.
+
+\section{Tam tasarım: v1, yapısal kusur, v2 ve üç seed (25.11--04.12.2026)}
+\label{sec:tamtasarim}
+
+\subsection{Tam tasarım v1: gerçek mimari, Colab koşusu (25.11)}
+\label{sec:v1}
+\paragraph{Ne yaptık.}
+Deney~C'den tek fark giriş: U-Net artık $[Y,\ m_1]$ alıyor; $m_1$, LoRA'lı gri SAM'in $8\times8$ ızgara
+prompt'larıyla ürettiği sınır haritası. Loss hedefi gri daldan (kapalı döngü):
+$\mathrm{SC} = \mathrm{BCE{+}Dice}\big(\mathrm{SAM}(\hat{x}_{rgb}),\ \mathrm{SAM}_{LoRA}(x_{gray})\big)$,
+aynı ızgara, SAM'in 256 low-res logit uzayında. 5000 train, 5 epoch, $\lambda{=}0{,}05$, Colab T4.
+İki model: \texttt{full\_mse} (yalnız MSE) ve \texttt{full\_sc} (MSE $+$ SC). Ölçüm 300 val
+görüntüsünde (ilk ölçüm 100 görüntüydü, aynı yönde; 09.12'de 300'e taşındı).
+
+\paragraph{Sonuç.} İki soru, iki satır: loss ne yapıyor, maske girişi ne yapıyor.
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}
+\toprule
+fark (300 val) & SAM-mIoU & M2F-mIoU & FastSAM-mIoU & PSNR / LPIPS \\
+\midrule
+loss: full\_sc $-$ full\_mse            & \textbf{+0.030} & \textbf{+0.014} & $-$0.001 & +0.04 dB / +0.025 \\
+giriş: full\_mse $-$ Deney C baseline   & 0.000 & $-$0.007 & $-$0.001 & +0.41 dB / 0.000 \\
+\bottomrule
+\end{tabular}
+\caption{Tam tasarım v1, eşleşmiş farklar, 300 val görüntüsü. Kalın: görüntü düzeyi bootstrap \%95 GA
+sıfırı dışlıyor (M2F için Holm sonrası $p = 0{,}007$). M2F ve FastSAM SAM'siz zincir.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{fig/cikti_v1.png}
+\caption{Tam tasarım v1 çıktıları. Sütunlar: gri, GT, \texttt{full\_mse}, \texttt{full\_sc}. Sabit rastgele 5 val görüntüsü (seed 7, ilk 300'den; val \#57, 66, 114, 150, 254), tüm çıktı panellerinde aynı; 256 px. Maske girişli iki model Deney~C'den de soluk.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Loss:} SAM'de ve Mask2Former'da anlamlı artış, FastSAM'de yok; LPIPS küçük bedel.
+        100 görüntüde M2F farkı sıfırı içeriyordu ve ``kriter karşılanmadı'' denmişti; 300'de aralık
+        daralınca kriter (bağımsız hakemde GA $>0$) v1'de de karşılanıyor. Bu, Bölüm~\ref{sec:kusur}'daki
+        ``v1 kusurlu, v2 düzeltti'' anlatısını değiştiriyor; orada ele alınıyor.
+  \item \textbf{Maske girişi:} hiçbir hakemde etki yok; PSNR $+0{,}4$ dB, ama çıktı soluk (doygunluk
+        0{,}23 $\rightarrow$ 0{,}18, GT 0{,}27).
+  \item SC loss eğitim boyunca neredeyse düşmedi (0{,}51 $\rightarrow$ 0{,}50).
+\end{itemize}
+Not: 08.12'de eklenen iki hakemde v1 loss'u COCO insan maskesinde kontrolden kötü ($-0{,}025$), CDR'de
+farksız; ayrıntı Bölüm~\ref{sec:ucseed300}.
+
+\subsection{Teşhis: loss'un yapısal kusuru}
+\label{sec:kusur}
+\paragraph{Soru.} v1'de SC loss eğitim boyunca neredeyse düşmedi (0{,}51 $\rightarrow$ 0{,}50). Loss
+``öğrenilemez'' mi, yoksa yanlış şeyi mi ödüllendiriyor?
+
+\paragraph{Taban testi.} Eğitim yapmadan, aynı loss iki hazır görüntü üzerinde hesaplandı: GT renkli
+görüntü ve gri girişin kendisi (30--40 val). Doğru tasarlanmış bir loss'un en düşük değeri GT'de olmalı;
+gride daha düşükse loss ``renklendirme'' diyor demektir.
+\begin{table}[h]\centering
+\begin{tabular}{lcc}
+\toprule
+hedef / ölçen & loss @ GT-RGB & loss @ gri giriş \\
+\midrule
+v1: LoRA@gri / orijinal, yumuşak       & 0.460 & \textbf{0.449} \\
+iki uçta LoRA, yumuşak                 & 0.289 & \textbf{0.201} \\
+iki uçta orijinal, yumuşak             & 0.543 & \textbf{0.481} \\
+\midrule
+hedef orijinal@GT-RGB (pseudo-GT), yumuşak & \textbf{$\approx$ entropi tabanı} & 0.525 \\
+hedef orijinal@GT-RGB, sert            & \textbf{$\approx$ 0.13} & 0.381 \\
+\bottomrule
+\end{tabular}
+\caption{Loss tabanı: hangi görüntü loss'u en küçük yapıyor? (30--40 val)}
+\end{table}
+
+\paragraph{Sonuç.} Hedef gri görüntüden geldiği her kurulumda \textbf{loss gri girişte GT'den düşük}.
+Mekanizma basit: hedef maske ``SAM gri görüntüde ne görüyor'' diyor; çıktı gri kalırsa SAM aynı şeyi
+görür ve loss sıfıra iner. Yani v1'in loss'u (README'deki orijinal $\mathrm{CE}(m_1, m_2)$ tasarımı ve
+Toplantı~1'de ana aday seçilen kapalı döngü) ``SAM'e gri görün'' kısayolunu ödüllendiriyor. Aynı SAM'i
+iki uca koymak bunu düzeltmiyor. Hedef orijinal SAM'in GT-RGB'deki maskesi olunca yön düzeliyor: taban
+GT'de, gride 0{,}53.
+
+\paragraph{Bu kusur pratikte ne kadar zarar verdi? (08.12 düzeltmesi.)} İlk yazımda bu kusurun iki
+gözlemi açıkladığı yazılmıştı: $+$SC modellerinin solması ve kazancın SAM'e özgü kalması. İkisi de
+verilerle desteklenmedi:
+\begin{itemize}
+  \item Solma loss'tan değil maske girişinden geliyor: yalnız-MSE \texttt{full\_mse} de aynı ölçüde
+        soluk (0{,}18), loss eklemek değiştirmiyor (Bölüm~\ref{sec:tamtasarim}, v1 tablosu).
+  \item v1, 300 görüntüde Mask2Former'da da anlamlı ($+0{,}014$). ``Kazanç SAM'e özgü'' sonucu 100
+        görüntünün gücüyle ilgiliydi.
+\end{itemize}
+Yani loss'un tabanı yanlış yerde, ama eğitilmiş model o kısayola gitmemiş; MSE terimi onu tutuyor. Kusur
+gerçek, pratik etkisi küçük.
+
+\paragraph{v2: hedefi GT'ye almak.} Hedef = orijinal SAM @ GT-RGB (pseudo-GT); GT eğitimde zaten var,
+inference'ta loss yok. LoRA'lı gri SAM giriş kılavuzu olarak kalıyor, yalnız loss hedefinden çıkıyor;
+$\lambda$, ızgara, giriş aynı, tek değişken hedef. Yumuşak hedefin entropi tabanı sabit, gradyana etkisi
+yok. Bu, Toplantı~1'deki ``kapalı döngü ana aday'' kararının tersine dönmesidir: GT'siz eğitim özelliği
+kaybedildi, karşılığında loss'un tabanı GT'ye taşındı.
+
+\paragraph{v2 ne değiştirdi?} Aynı protokolde (300 val, seed 42, görüntü düzeyi bootstrap \%95 GA):
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}
+\toprule
+$-$ kontrol (\texttt{full\_mse}) & SAM-mIoU & M2F-mIoU & FastSAM-mIoU \\
+\midrule
+v1, gri hedef   & \textbf{+0.030} [+.023, +.036] & \textbf{+0.014} [+.005, +.022] & $-$0.001 [$-$.015, +.012] \\
+v2, GT hedef    & \textbf{+0.022} [+.015, +.028] & \textbf{+0.019} [+.010, +.028] & +0.006 [$-$.007, +.020] \\
+\midrule
+v2 $-$ v1       & \textbf{$-$0.008} [$-$.014, $-$.002] & +0.005 [$-$.002, +.013] & +0.008 [$-$.003, +.018] \\
+\bottomrule
+\end{tabular}
+\caption{v1 ve v2 aynı protokolde. Kalın: GA sıfırı dışlıyor. M2F ve FastSAM SAM'siz zincir.}
+\end{table}
+Hedef değişikliği bağımsız hakemlerde ayırt edilebilir fark yaratmadı (v2 $-$ v1, M2F ve FastSAM'de GA
+sıfırı içeriyor), SAM'de biraz düşürdü. v2'nin gerekçesi ``loss doğru yönü göstersin'' olarak kalır;
+``v2 kusuru düzeltti, kazanç dışarı taştı'' cümlesi doğru değil.
+
+\subsection{v2 sonucu, tek seed (26.11)}
+\label{sec:v2tek}
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}
+\toprule
+full\_pgt $-$ full\_mse & $\Delta$ & \%95 GA & $\Delta{>}0$ \% \\
+\midrule
+SAM-mIoU               & +0.017 & [+0.007, +0.027] & 67 \\
+M2F-mIoU SAM'siz           & +0.012 & [$-$0.004, +0.029] p=0.11 & 66 \\
+FastSAM-mIoU SAM'siz       & \textbf{+0.025} & \textbf{[+0.003, +0.052]} p=0.07 & 57 \\
+FastSAM nokta / en-iyi & $-$0.014 / $-$0.010 & sıfırı içerir & 50 / 55 \\
+PSNR / LPIPS          & $-$0.16 dB / +0.019 & & \\
+doygunluk             & 0.18 $\rightarrow$ 0.23 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+İlk kez SAM dışı bir zincirde GA sıfırın üstünde; doygunluk Deney~C baseline düzeyine döndü
+(kısayol kapandı); SAM kazancı küçüldü (+0{,}025 $\rightarrow$ +0{,}017, daha az SAM'e özgü).
+Zayıf yanlar: Wilcoxon $p{=}0{,}07$, 100 görüntü, tek seed. Karar: ``sınırda olumlu, iddia
+değil''; üç seed gerekli.
+
+\subsection{Üç seed (seed 42 / 1 / 2, ölçüm 04.12)}
+\label{sec:ucseed}
+Aynı reçete; her seed'de kontrol ve v2 yeniden eğitildi, her seed kendi kontrolüyle eşleştirildi;
+havuz $n{=}300$ (100 görüntü $\times$ 3 seed). Eğitim günlükleri üç seed'de tutarlı.
+\begin{table}[h]\centering\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|cc}
+\toprule
+v2 $-$ kontrol & seed 42 & seed 1 & seed 2 & ort $\pm$ std & havuz $\Delta$ [\%95 GA] & $\Delta{>}0$ \% \\
+\midrule
+SAM-mIoU            & +0.017 & +0.003 & +0.022 & +0.014 $\pm$ 0.009 & \textbf{+0.014 [+0.004, +0.023]} & 64 \\
+M2F-mIoU SAM'siz        & +0.012 & +0.001 & +0.015 & +0.009 $\pm$ 0.007 & +0.009 [$-$0.002, +0.021] & 59 \\
+M2F-mIoU pseudo-GT      & +0.000 & +0.001 & $-$0.002 & $-$0.000 $\pm$ 0.001 & $-$0.000 [$-$0.004, +0.003] & 49 \\
+FastSAM-mIoU SAM'siz    & +0.025 & \textbf{$-$0.020} & +0.017 & +0.008 $\pm$ 0.024 & +0.008 [$-$0.007, +0.021] & 55 \\
+FastSAM nokta pGT  & $-$0.014 & $-$0.012 & $-$0.017 & $-$0.014 $\pm$ 0.003 & \textbf{$-$0.014 [$-$0.025, $-$0.004]} & 51 \\
+FastSAM en-iyi     & $-$0.010 & $-$0.018 & $-$0.004 & $-$0.011 $\pm$ 0.007 & \textbf{$-$0.011 [$-$0.020, $-$0.001]} & 47 \\
+$\Delta$PSNR (dB)  & $-$0.16 & +0.02 & $-$0.05 & $-$0.07 $\pm$ 0.09 & & \\
+$\Delta$LPIPS      & +0.019 & +0.015 & +0.014 & +0.016 $\pm$ 0.002 & & \\
+doygunluk kontrol $\rightarrow$ v2 & .18$\rightarrow$.23 & .14$\rightarrow$.18 & .16$\rightarrow$.25 & .16$\rightarrow$.22 & & \\
+\bottomrule
+\end{tabular}}
+\caption{Tam tasarım v2, üç seed; 100 val görüntüsü, $K{=}8$. Kalın: GA sıfırı dışlıyor. SAM ve M2F
+SAM'siz satırlarının GA'ları 08.12'de görüntü-küme bootstrap ile yeniden hesaplandı (eski havuz hesabı
+M2F'yi [+0{,}001, +0{,}019] veriyordu); diğer satırlar eski hesapla.}
+\end{table}
+\begin{itemize}
+  \item \textbf{SAM kazancı sağlam:} üç seed'de pozitif, havuzda net. Kısayol kapalı: doygunluk her
+        seed'de artıyor.
+  \item \textbf{SAM dışı kanıt Mask2Former'da:} üç seed'de pozitif; havuz GA'sı ilk hesapta sıfırın
+        üstündeydi (alt sınır $+0{,}001$), düzgün görüntü-küme hesabıyla sıfırı içeriyor
+        ($[-0{,}002, +0{,}021]$). 100 görüntüde karar verdirmiyor.
+  \item \textbf{FastSAM tek-seed bulgusu tutmadı:} seed~1'de $-0{,}020$. Bu metrik 100 görüntüde
+        gürültülü: yalnız-MSE kontrollerin kendi aralığı bile 0{,}629--0{,}654 ($\pm 0{,}012$);
+        $\sim$+0{,}01'lik bir etkiyi çözemiyor.
+  \item FastSAM nokta promptu küçük ama tutarlı negatif ($-0{,}01$): $8\times8$ ızgara noktalarına
+        uyum, FastSAM'in nokta promptuna taşınmıyor.
+  \item Piksel kalite: PSNR farkı $\approx 0$; LPIPS $+0{,}016$ tutarlı küçük bedel (v1'de $+0{,}024$).
+\end{itemize}
+
+\paragraph{Karar (04.12).}
+Kriter (``SAM dışı zincirde GA $>0$'') o gün Mask2Former için karşılanmış sayıldı (havuz alt sınırı
+$+0{,}001$) ve zayıf olduğu için ölçüm 300 val görüntüsüne çıkarıldı. Düzgün GA ile kriter 100 görüntüde
+aslında karşılanmıyordu; 300'e çıkma kararı doğru, gerekçesi yanlıştı.
+
+\subsection{Üç seed $\times$ 300 val görüntüsü (ölçüm 05.12)}
+\label{sec:ucseed300}
+Aynı altı model, aynı protokol; ilk 100 görüntünün kaydı değişmedi, 100--299 eklendi (2348 bölge).
+Hazırlık: val sınır haritası önbelleği yalnız ilk 100 için vardı, notebook hücreleriyle lokalde
+tamamlandı (Colab'da üretilen haritayla piksel farkı sıfır). Havuz $n{=}900$.
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc|cc}
+\toprule
+v2 $-$ kontrol & seed 42 & seed 1 & seed 2 & ort $\pm$ std & havuz $\Delta$ [\%95 GA] & $\Delta{>}0$ \% \\
+\midrule
+SAM-mIoU            & +0.022 & +0.010 & +0.022 & +0.018 $\pm$ 0.007 & \textbf{+0.018 [+0.012, +0.024]} & 66 \\
+M2F-mIoU SAM'siz        & +0.019 & +0.011 & +0.017 & +0.015 $\pm$ 0.004 & \textbf{+0.015 [+0.008, +0.023]} & 59 \\
+M2F-mIoU pseudo-GT      & +0.003 & +0.003 & $-$0.001 & +0.002 $\pm$ 0.002 & +0.002 [$-$0.000, +0.004] & 51 \\
+FastSAM-mIoU SAM'siz    & +0.007 & \textbf{$-$0.019} & +0.015 & +0.001 $\pm$ 0.018 & +0.001 [$-$0.009, +0.010] & 53 \\
+FastSAM nokta pGT  & $-$0.010 & $-$0.015 & $-$0.012 & $-$0.013 $\pm$ 0.002 & \textbf{$-$0.013 [$-$0.020, $-$0.005]} & 48 \\
+FastSAM en-iyi     & $-$0.009 & $-$0.024 & $-$0.005 & $-$0.013 $\pm$ 0.010 & \textbf{$-$0.013 [$-$0.018, $-$0.007]} & 46 \\
+$\Delta$PSNR (dB)  & $-$0.27 & $-$0.09 & $-$0.18 & $-$0.18 $\pm$ 0.09 & & \\
+$\Delta$LPIPS      & +0.021 & +0.016 & +0.017 & +0.018 $\pm$ 0.003 & & \\
+\bottomrule
+\end{tabular}
+\caption{Tam tasarım v2, üç seed, 300 val görüntüsü, $K{=}8$. Kalın: GA sıfırı dışlıyor. Havuz GA'ları
+08.12'de düzeltildi: ilk hesap 900 satırı (300 görüntü $\times$ 3 seed) bağımsız sayıyordu, aynı görüntü üç
+kez sayılıp seed'ler arası varyans yok sayıldığından aralıklar olduğundan dardı. Şimdiki aralıklar
+görüntü-küme bootstrap (her görüntüde 3 seed ortalaması, yeniden örnekleme görüntüler üzerinde); M2F
+pseudo-GT ve FastSAM en-iyi satırları eski hesapla. Holm düzeltmeli $p$ (üç ana zincir): SAM
+$3{,}5\cdot10^{-10}$, M2F $1{,}8\cdot10^{-5}$, FastSAM $0{,}66$. Seed-düzeyi $t$ (df$=2$) ile SAM alt sınırı
+$+0{,}001$, M2F $+0{,}005$: 3 seed ile seed-düzeyi çıkarım zayıf.}
+\end{table}
+\begin{itemize}
+  \item \textbf{Mask2Former kazancı güçlendi:} görüntü-küme GA alt sınırı 100 görüntüde $-0{,}002$ iken
+        300'de $+0{,}008$; üç seed'de $+0{,}011\ldots+0{,}019$. Kriter artık karşılanıyor. SAM kazancı da
+        büyüdü ($+0{,}018$).
+  \item \textbf{FastSAM SAM'siz zinciri gürültü değil, seed'e bağlı:} seed~1 300 görüntüde de
+        $-0{,}019$ (100'de $-0{,}020$), seed 42/2 pozitif. Havuz sıfırda. Sonuç ``nötr, seed'e bağlı''.
+        Nokta/en-iyi tutarlı küçük negatif sürüyor ($-0{,}013$).
+  \item Piksel bedeli 300'de biraz daha görünür: PSNR $-0{,}18$ dB, LPIPS $+0{,}018$; küçük, üç
+        seed'de aynı yönde.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig/cikti_v2.png}
+\caption{Tam tasarım v2 çıktıları, üç seed. Sütunlar: gri, GT, yalnız MSE (seed 42), v2 seed 42 / 1 / 2. Sabit rastgele 5 val görüntüsü (seed 7, ilk 300'den; val \#57, 66, 114, 150, 254), tüm çıktı panellerinde aynı; 256 px. Seed'ler arası fark modeller arası farktan büyük değil.}
+\end{figure}
+
+\paragraph{Nitel örnekler (08.12).} Seçim elle değil: 300 val görüntüsü seed-42 v2 $-$ kontrol M2F SAM'siz
+görüntü farkına göre sıralandı; en iyi 2, medyana en yakın 2, en kötü 2 alındı.
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig/v2_nitel_panel.png}
+\caption{Satır etiketinde M2F SAM'siz görüntü farkı (v2 $-$ yalnız MSE). Sütunlar: gri, GT, tam tasarım yalnız
+MSE, v2, maskesiz yalnız MSE, maskesiz v2 (hepsi seed 42, 256 px).}
+\end{figure}
+Gözlem: (1)~bütün modeller düşük doygunluklu, sepya eğilimli çıktı veriyor; GT'deki belirgin renkler
+(portakal, brokoli, mavi mont) hiçbir modelde yok. (2)~En iyi ve en kötü satırlarda ($\Delta$M2F $\pm 0{,}2$--$0{,}4$)
+modeller arasındaki fark gözle neredeyse seçilemiyor; görüntü başına büyük M2F farkları büyük olasılıkla
+Mask2Former'ın küçük renk değişikliklerine kararsız tepkisinden geliyor. Ortalama kazanç ($+0{,}015$) bu gürültünün
+üstünde istatistiksel olarak anlamlı, ama nitel olarak görünür bir iyileşmeye karşılık gelmiyor. Makalede ``küçük
+ve gözle seçilemeyen'' diye yazılmalı.
+
+\paragraph{Kazanç sınırda mı, bölge içinde mi? (Boundary-IoU, 07.12)}
+Soru: v2'nin SAM puanındaki $+0{,}018$ artışı nereden geliyor? İki olasılık var. (a)~\emph{Sınır
+keskinleşti:} maske doğru yerde ama kenarı birkaç piksel kaymıştı, v2 kenarı düzeltti; bu ``taşmayı
+azalttı'' anlamına gelirdi. (b)~\emph{Bölge kurtarıldı:} baseline'da SAM maskesi nesneyi bulamıyor ya da
+komşuya atlıyordu, v2'de nesne yeniden bulunur oldu; bu ``nesne bütünlüğü'' anlamına gelir.
+
+Ayırmak için aynı maskeler iki IoU ile puanlandı: \emph{bölge IoU} (bütün maske, standart) ve
+\emph{Boundary-IoU} (yalnız sınır şeridi, kenardan birkaç piksel içeri ve dışarı; sınır kaymasına çok
+duyarlı, iç alana duyarsız; doz merdiveniyle aynı tanım).
+
+Sonuç: v2 $-$ kontrol Boundary-IoU'da $+0{,}018$ [+0{,}014, +0{,}022], bölge IoU'da da $+0{,}018$; bölge
+düzeyinde iki farkın Spearman korelasyonu $+0{,}95$. Sınır yalnız kenarda düzelseydi Boundary-IoU bölge
+IoU'dan çok daha fazla artardı; ikisi birebir gittiği için hata türü (b): maskenin bütünüyle yanlış yere
+gitmesi. v2 bazı bölgelerde maskeyi tamamen kurtarıyor, çoğuna dokunmuyor; Bölüm~\ref{sec:vaka}'daki
+``ya var ya yok'' sıçramalarıyla uyumlu. Makalede ``daha keskin sınır'' iddia edilmez, ``nesne maskesinin
+korunması'' denir.
+
+\paragraph{Maske girişi gerekli mi? (maskesiz ablasyon, 07.12)}
+Soru: U-Net'e verilen ikinci giriş kanalı (LoRA'lı gri SAM'in ürettiği sınır haritası $m_1$) gerçekten
+işe yarıyor mu, yoksa kazancın tamamı loss'tan mı geliyor?
+
+Yapılan: v2 reçetesi aynen tekrarlandı, tek fark giriş. Sınır haritası çıkarıldı, U-Net yalnız $Y$
+kanalını aldı. İki model eğitildi: maskesiz yalnız MSE ve maskesiz MSE $+$ SC (seed 42, 300 val).
+Böylece $2\times2$ tablo tamamlandı: giriş var/yok $\times$ loss var/yok. İki karşılaştırma:
+\begin{itemize}
+  \item \textbf{Loss etkisi, maske yokken:} SAM $+0{,}025$ [+0{,}020, +0{,}030], Mask2Former SAM'siz
+        $+0{,}014$ [+0{,}006, +0{,}022], FastSAM SAM'siz $+0{,}004$ (nötr); PSNR $-0{,}12$ dB, LPIPS
+        $+0{,}025$. Maskeli tam tasarımla aynı sayılar: loss, maske olmadan da aynı işi yapıyor.
+  \item \textbf{Maske etkisi, loss sabitken:} yalnız MSE altında SAM $+0{,}001$, M2F $-0{,}006$; SC
+        altında SAM $-0{,}002$, M2F $-0{,}001$; hepsi GA'da sıfırı kapsıyor. Doygunlukta fark yok
+        (0{,}215 / 0{,}232).
+\end{itemize}
+Okuma: tek seed'de sınır haritası girişinin etkisi her metrikte sıfırı kapsıyor; kazanç büyük olasılıkla
+loss'tan geliyor. ``Etki yok'' demek için üç seed gerekir; bugünkü ifade ``ölçülebilir bir katkı
+görülmedi''dir. Bu doğruysa iki sonucu olur: (1)~yöntem sadeleşir, giriş yalnız $Y$, loss
+$\mathrm{MSE} + \lambda\,\mathrm{SC}$; LoRA'lı gri SAM yöntemden çıkar, Aşama~0 bir analiz adımına iner.
+(2)~Baştaki ``SAM maskesini girişe ver'' fikri bu biçimiyle (kenar haritası, kanal olarak) işe yaramamış
+görünüyor. Bunun ``maske bilgisi işe yaramaz'' anlamına gelmediğini not etmek gerekir: aynı bölge bilgisi
+farklı bir biçimde (bölge-ortalaması özellik enjeksiyonu, Seri~J, 09.12) verildiğinde insan maskesinde
+kazanç görüldü; bu ayrıca raporlanacak.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{fig/cikti_nomask.png}
+\caption{Maskesiz ablasyon çıktıları. Sütunlar: gri, GT, maskesiz yalnız MSE, maskesiz v2. Sabit rastgele 5 val görüntüsü (seed 7, ilk 300'den; val \#57, 66, 114, 150, 254), tüm çıktı panellerinde aynı; 256 px.}
+\end{figure}
+
+\paragraph{Çözünürlük referansı (I6, 08.12).} Soru: modellerimiz 256 çözünürlükte üretip 1024'e
+büyütülüyor; gri ve GT referansları ise tam 1024'te puanlanıyordu. Bu adil mi? Test: gri ve GT de 256'ya
+indirilip 1024'e büyütülerek puanlandı. Sonuç: yalnız bu küçültme-büyütme GT'yi $0{,}825 \rightarrow
+0{,}736$'ya, griyi $0{,}769 \rightarrow 0{,}661$'e düşürüyor. Yani modellerin gerçek tavanı 0{,}74,
+tabanı 0{,}66; kontrol (0{,}632) ve v2 (0{,}653) bu aralığın altında. Karar: bundan sonra referanslar
+gri-256 ve GT-256; eski tablolardaki gri-1024 satırı modellerle kıyas için yanıltıcıdır.
+
+\paragraph{İnsan maskesiyle ölçüm (I7, 08.12).}
+\emph{Sorun.} Bugüne kadar ``doğru maske'' olarak SAM'in GT renkli görüntüde ürettiği maskeyi kullandık
+(pseudo-GT). Puanlayan da SAM. Yani SAM, SAM'in cevabına ne kadar benzediğimizi ölçüyordu.
+
+\emph{Test.} ``Doğru maske'' olarak COCO'daki insan çizimi nesne maskelerini aldık. Her nesnenin içine bir
+nokta koyduk; SAM'in modelimizin çıktısında ürettiği maskeyi insan maskesiyle kıyasladık. 289 görüntü,
+1086 nesne, 16 girdi. SAM tek noktadan bazı nesneleri GT'de bile bulamıyor (örneğin kolu mu bütün insanı
+mı seçeceği belirsiz); GT'de doğru bulduğu nesneler (\%41, $\mathrm{IoU} \ge 0{,}5$) ``çözülebilir''
+diye ayrıca raporlandı.
+
+\emph{Sonuç} (görüntü düzeyi $\Delta$, çözülebilir katman):
+\begin{enumerate}
+  \item Eski loss'lar (hedefi gri ya da SAM'in kendi maskesi olanlar: Deney~C, v1) insan maskesinde
+        \textbf{zarar veriyor} ($-0{,}036$ [$-0{,}055$, $-0{,}018$] ve $-0{,}014$). SAM'in kendi
+        maskesinde kazanıyor görünüyorlardı ($+0{,}03\ldots+0{,}05$). Yani SAM'e benzemeyi öğrenmişler,
+        nesneye değil.
+  \item v2 (hedef GT) insan maskesinde küçük ama gerçek bir kazanç veriyor: çözülebilir nesnelerde
+        $+0{,}010$ [$+0{,}003$, $+0{,}017$] (üç seed havuzu, Holm $p = 0{,}001$), tüm nesnelerde sıfır.
+  \item ``Renklendirme gri görüntünün altına düşüyor'' bulgusu insan maskesinde görülmüyor (baseline $-$
+        gri-256 $= +0{,}020$); o bulgu SAM'in kendi maskesine özgüydü (Bölüm~\ref{sec:bagimsiz}). Zhang
+        için de yeniden ölçülecek.
+\end{enumerate}
+İki protokolün görüntü düzeyi korelasyonu sıfıra yakın: farklı şeyler ölçüyorlar.
+
+\emph{Karar.} Makalede ana metrik insan maskesi hedefli ölçüm olacak (COCO instance, çözülebilir katman
+önceden ilan edilerek); SAM'in kendi maskesiyle ölçüm ve Mask2Former/FastSAM zincirleri yardımcı.
+Yöntemin iddia edebileceği sayı $+0{,}010$.
+
+\paragraph{Karar.}
+Makale cümlesi bugün: \emph{``SAM-IoU ($+0{,}018$) ve Mask2Former SAM'siz zincirinde ($+0{,}015$)
+üç seed'de tutarlı kazanç; FastSAM'de nötr ve seed'e bağlı; PSNR $-0{,}2$ dB, LPIPS $+0{,}018$
+küçük bedel.''}
+
+\subsection{v3: SC loss tam batch'e (Colab eğitimi 07--08.12, ölçüm 09.12)}
+\label{sec:v3}
+\paragraph{Soru.} v2'nin kazancı küçük çıktı. Sebebi sinyalin azlığı olabilir mi? v2'de SAM tutarlılık
+loss'u, Colab T4 belleği yetmediği için her batch'te 8 görüntüden yalnız \emph{birine} uygulanıyordu; critic
+verinin 1/8'ini gördü.
+
+\paragraph{Ne yaptık.} Aynı reçete (giriş $[Y, m_1]$, hedef orijinal SAM @ GT-RGB, $\lambda{=}0{,}05$, 5000
+görüntü, 5 epoch, seed 42), SC loss'u batch'teki 8 görüntünün hepsine uygulanarak (encoder parça parça,
+parça başına backward; A100). İki prompt şeması: \emph{ızgara} (v2 ile aynı $8\times8$) ve \emph{bölge}
+(pseudo-GT bölgelerinden $K{=}8$ nokta, değerlendirmeyle aynı örnekleme). Kontrol \texttt{full\_mse}.
+Ölçüm 300 val, aynı zincir.
+
+\paragraph{Sonuç.}
+\begin{table}[H]\centering\small
+\begin{tabular}{lccccc}
+\toprule
+model $-$ kontrol (300 val) & SAM-mIoU & M2F-mIoU & CDR & COCO insan maskesi & PSNR / LPIPS \\
+\midrule
+v2 (SC batch'in 1/8'ine)  & \textbf{+0.022} & \textbf{+0.019} & \textbf{+0.0026} & \textbf{$-$0.011} & $-$0.27 dB / +0.021 \\
+v3 ızgara (tam batch)     & \textbf{+0.024} & \textbf{+0.010} & \textbf{+0.0025} & \textbf{$-$0.016} & $-$0.02 dB / +0.012 \\
+v3 bölge (tam batch)      & \textbf{+0.036} & \textbf{+0.012} & \textbf{+0.0025} & \textbf{$-$0.030} & $-$0.17 dB / +0.018 \\
+\bottomrule
+\end{tabular}
+\caption{v3, tek seed, 300 val; görüntü düzeyi bootstrap \%95 GA, kalın: sıfırı dışlıyor. COCO sütunu tüm
+instance'lar. M2F SAM'siz zincir.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{fig/cikti_v3.png}
+\caption{v3 çıktıları. Sütunlar: gri, GT, \texttt{full\_mse}, v3 ızgara, v3 bölge. Sabit rastgele 5 val
+görüntüsü (seed 7), diğer panellerle aynı. Gözle ayırt edilebilir fark yok.}
+\end{figure}
+\begin{itemize}
+  \item \textbf{Sinyali 8 kat büyütmek SAM'in kendi puanını büyüttü} (ızgara $+0{,}024$, bölge $+0{,}036$),
+        ama \textbf{bağımsız hakemlerde büyütmedi}: Mask2Former v2'nin yarısı, CDR aynı, COCO insan
+        maskesinde v2'den daha kötü ($-0{,}016$ / $-0{,}030$, GA sıfırı dışlıyor).
+  \item Bölge prompt'u SAM'i en çok memnun eden, insan maskesinde en çok zarar veren varyant: ``SAM için
+        griye/SAM'in cevabına benze'' kestirmesi sinyalle güçleniyor.
+  \item Dolayısıyla v2'nin küçük kazancı sinyal azlığından değil, yöntemin doğasından: SAM loss'u modele
+        SAM'e benzemeyi öğretiyor, nesneyi değil. Loss yolunun en güçlü hali de bağımsız hakemde kazanç
+        vermedi; $\lambda$ taraması (H3) ve 3 seed tekrarı (H8) iptal edildi.
+\end{itemize}
+\paragraph{Karar.} Kapalı döngü / SC loss yolu (v1, v2, v3) kapatıldı. Bölge bilgisi loss olarak değil
+mimariye rehber olarak verilecek (Seri~J, Bölüm~\ref{sec:seriJ}); gerçek bir renklendiricide (Zhang
+ECCV16) aynı kontrol mantığıyla sınanacak.
+
+\subsection{Seri J: SAM'i hakem değil rehber olarak kullanmak (09--13.12.2026)}
+\label{sec:seriJ}
+
+\paragraph{Neden bu seri.}
+Buraya kadar SAM hep \emph{hakem} olarak kullanıldı: renklendirme modelinin çıktısı SAM'den geçirildi,
+SAM'in bulduğu bölgeler hedefle karşılaştırıldı ve fark ceza (loss) olarak modele geri verildi (v1, v2, v3).
+Üç sürümün ortak sonucu şuydu: model SAM'in puanını yükseltmeyi öğreniyor, ama SAM'den bağımsız hakemler
+(Mask2Former, COCO insan maskeleri) nesne sınırlarında gerçek bir düzelme görmüyor. Seri J bu kalıbı
+terk eder ve şunu sorar: \textbf{SAM'i cezalandırıcı olarak değil, bölge yapısını önceden söyleyen bir
+rehber olarak kullansak ne olur?}
+
+\paragraph{Ne denendi.}
+Üç fikir, hepsi aynı küçük U-Net üzerinde, aynı 5000 görüntü, aynı seed ve 5 epoch ile; her fikrin
+karşılaştırıldığı \emph{kontrol} modeli, aynı kurulumda yalnız MSE ile eğitilmiş ikizidir.
+\begin{enumerate}
+  \item \textbf{Bölge-içi renk tutarlılığı loss'u.} SAM yok. Modele yalnız şu ceza verilir: ``bir nesnenin
+        içinde renk, gerçek görüntüdekinden daha fazla dalgalanmasın.'' Nesne bölgeleri önceden hazırlanmış
+        haritadan alınır. Bu bir yöntem adayı değil, teşhis sorusudur: \emph{bölge bilgisini SAM'siz, düz bir
+        loss olarak versek yeter mi?} Üç ağırlıkta denendi.
+  \item \textbf{VGG algısal loss.} Nesneyle hiç ilgisi olmayan, görüntüyü genel olarak ``daha iyi''
+        yapan standart bir ek loss. Amacı bir itirazı kapatmak: \emph{herhangi bir ek loss eklemek SAM puanını
+        kendiliğinden artırır mı?} Artırıyorsa SAM artışları anlamsızdır.
+  \item \textbf{Bölge enjeksiyonlu U-Net (asıl fikir).} Bölge bilgisi loss'a değil, ağın içine verilir.
+        U-Net'in çözücü (decoder) tarafında iki katmanda, her pikselin özelliğine kendi bölgesinin ortalama
+        özelliği eklenir: $F' = F + W\cdot\mathrm{ortalama}_R(F)$. Sezgisi: ağ, ``bu piksel şu nesnenin
+        parçası, nesnenin geneli böyle görünüyor'' bilgisini doğrudan alır; renk kararını nesne bütününe göre
+        verebilir. $W$ sıfırdan başlar, yani eğitimin başında model kontrolle birebir aynıdır; enjeksiyon
+        yalnız işe yarıyorsa öğrenilir. Loss yalnız MSE. Bu fikir tez başlığının içindedir: dondurulmuş SAM
+        bölgeleri verir, renklendirici onları kullanır. İlk koşuda bölge haritası GT renkli görüntüden
+        çıkarıldı (\emph{oracle}, en iyi durum); gerçek kullanım koşulu J5'te test edildi.
+\end{enumerate}
+
+\paragraph{Nasıl ölçtük.}
+Dört ölçü, hepsi kontrolle eşleşmiş fark olarak (varyant $-$ kontrol, 300 val görüntüsü, görüntü düzeyi
+bootstrap \%95 güven aralığı; kalın: aralık sıfırı dışlıyor):
+\begin{itemize}
+  \item \textbf{COCO insan maskesi:} insan elinin çizdiği nesne maskeleri hedef; SAM yalnız ölçüm aracı.
+        \emph{Tümü}: bütün nesneler; \emph{çözülebilir}: 256 px çıktıda zaten ayırt edilebilen nesneler
+        (GT'de IoU $\ge 0{,}5$), yani kazancın mümkün olduğu katman.
+  \item \textbf{M2F:} Mask2Former ile SAM'siz zincir; SAM'e özgü etkileri ayıklar.
+  \item \textbf{PSNR / LPIPS:} renk doğruluğu bedeli.
+\end{itemize}
+Başarı ölçütü koşudan önce yazıldı: COCO insan maskesinde $\Delta \ge +0{,}02$ ve aralık sıfırı dışlasın,
+M2F aynı yönde, PSNR bedeli $\le 0{,}3$ dB. (CDR ve pseudo-GT SAM-mIoU dahil tam tablo \texttt{experiments/08\_local\_series/summary.md}.)
+
+\paragraph{Sonuç.}
+\begin{table}[H]\centering\small
+\begin{tabular}{lcccc}
+\toprule
+varyant $-$ kontrol & COCO tümü & COCO çözülebilir & M2F & PSNR / LPIPS \\
+\midrule
+\multicolumn{5}{l}{\emph{İlk koşu (09.12), bölge haritası oracle:}} \\
+1. bölge loss ($\lambda{=}0{,}3$ / 1 / 3)       & $\approx 0$ & $\approx 0$ & +0.006 & $\pm 0{,}03$ dB / $\le$+0.008 \\
+2. VGG loss                                      & +0.008 & $-$0.007 & +0.002 & +0.11 dB / $-$0.004 \\
+3. bölge enjeksiyonu, yalnız MSE                 & \textbf{+0.007} & \textbf{+0.010} & +0.004 & $-$0.11 dB / $-$0.003 \\
+3. $+$ bölge loss (vs.\ maskesiz MSE)            & \textbf{+0.009} & \textbf{+0.019} [+.008, +.030] & -- & $-$0.10 dB / $-$0.001 \\
+\midrule
+\multicolumn{5}{l}{\emph{Devam (10--11.12), bölge haritası gri görüntüden (LoRA'lı gri-SAM), oracle değil:}} \\
+J5: bölge enjeksiyonu, seed 42                   & \textbf{+0.008} & +0.009 [$-$.001, +.019] & +0.003 & $-$0.11 dB / $-$0.003 \\
+J6: aynı model, 3 seed havuzu ($n{=}867$)        & \textbf{+0.006} [+.002, +.010] & \textbf{+0.009} [+.004, +.014] & +0.000 & $-$0.01 dB / $-$0.002 \\
+K5: eğitimsiz bölge medyanı (aynı harita)        & +0.005 & \textbf{+0.025} [+.012, +.041] & \textbf{+0.009} & +0.05 dB / +0.002 \\
+\bottomrule
+\end{tabular}
+\caption{Seri J. Kontrol: yalnız MSE ile eğitilmiş ikiz (3.$+$bölge loss satırında ve K5'te maskesiz MSE;
+J6'da her seed kendi seed'li kontrolüyle eşleşir). Kalın: \%95 güven aralığı sıfırı dışlıyor.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig/cikti_seriJ.png}
+\caption{Seri J çıktıları. Sütunlar: gri, GT, maskesiz MSE, bölge loss $\lambda{=}1$, VGG, bölge enjeksiyonu
+(MSE), bölge enjeksiyonu $+$ bölge loss. Sabit rastgele 5 val görüntüsü (seed 7). Enjeksiyonlu çıktılar biraz
+daha renkli ama fark gözle küçük; hepsi düşük doygunluklu.}
+\end{figure}
+
+Satır satır okuma:
+\begin{itemize}
+  \item \textbf{1. Bölge loss'u işe yaramadı.} Üç ağırlıkta da insan maskesinde sıfır. Bölge bilgisini düz bir
+        ceza olarak vermek yetmiyor.
+  \item \textbf{2. VGG kontrolü işini yaptı.} PSNR'ı artırdı ama SAM puanını düşürdü. Yani ``her ek loss SAM'i
+        memnun eder'' itirazı geçersiz; SAM artışları kendiliğinden gelmiyor.
+  \item \textbf{3. Bölge enjeksiyonu küçük ama gerçek bir kazanç verdi.} SAM döngüde değilken, insan maskesinde
+        güven aralığı sıfırı dışlayan ilk sonuç; PSNR düşmedi. Üstüne bölge loss'u eklemek fazladan bir şey
+        katmadı (ek pay aralıkta sıfırı içeriyor). Kıyas için: v2 aynı kontrole göre insan maskesinde
+        $-0{,}013$ vermişti.
+  \item \textbf{J5: gerçek kullanım koşulunda da kaldı.} Harita GT renkli görüntüden değil, gri görüntüden
+        LoRA'lı SAM ile çıkarılınca kazanç aynı ($+0{,}008$ vs $+0{,}007$). Harita kalitesi darboğaz değil;
+        Aşama~0 (LoRA) bu kullanımda yöntemin doğal parçası.
+  \item \textbf{J6: seed'e dayanıklı.} Üç seed'de $+0{,}008$ / $+0{,}003$ / $+0{,}006$, havuzda
+        $+0{,}006$ [+0{,}002, +0{,}010]. Tek seed'in şansı değil. Ama M2F havuzda sıfır: kazanç SAM'in
+        ölçtüğü yerde kalıyor.
+  \item \textbf{K5: eğitimsiz bir işlem bunu geçiyor.} Hiç eğitim yapmadan, kontrol modelinin çıktısında her
+        nesnenin içindeki rengi aynı haritayla o nesnenin medyan rengine eşitledik. Bu basit işlem çözülebilir
+        katmanda $+0{,}025$, M2F'te $+0{,}009$ verdi; PSNR düşmedi. Yani bu tabanda eğitilmiş enjeksiyonun
+        öğrendiği şey ``nesne içini düzleştir''den fazlası değil, hatta azı.
+\end{itemize}
+
+\paragraph{Okuma ve karar (13.12).}
+Seri J iki şey söyledi. \textbf{Olumlu:} dondurulmuş SAM'in bölge yapısı rehber olarak (mimariye)
+verildiğinde, hakem olarak (loss) verilmesinin aksine, bağımsız hakemde seed'e dayanıklı bir kazanç var ve
+bu kazanç gri girişten üretilen haritayla da kalıyor. \textbf{Sınırlayıcı:} kazanç küçük ve eğitimsiz bir
+medyan işlemi onu geçiyor. Bunun nedeni yöntemden çok ortam: sepya basan küçük bir MSE U-Net'inde taşacak
+renk yok, dolayısıyla ``semantik tutarlılık'' için düzeltecek bir şey de yok (Bölüm~\ref{sec:yanlis}). Bu
+ortamda yapılacak her ek deney (held-out ölçümü, LoRA'sız harita ablasyonu) aynı tavana çarpacağından lokal
+seri burada kapatıldı.
+
+\textbf{Sıradaki tek test:} renk basan bir modelde (Zhang ECCV16 fine-tune, GPU makinesi) aynı kontrol
+mantığıyla dört satır: kontrol / SAM rehber (bölge enjeksiyonu, gri-SAM haritası) / SAM hakem (v2 loss) /
+eğitimsiz medyan. Tez sorusu doğrudan orada cevaplanır: dondurulmuş SAM, renk basan bir modelde nesne
+tutarlılığını artırıyor mu ve en iyi nasıl kullanılıyor? Kazanç orada da medyanın altında kalırsa yöntem
+iddiası düşer.
+
+\section{Bugünkü durum, limitasyonlar ve açık işler}
+\label{sec:durum}
+
+\subsection{Neyi gösterdik}
+\label{sec:gosterdik}
+\begin{enumerate}
+  \item \textbf{Modalite açığı gerçek, LoRA kapatıyor} (Bölüm~\ref{sec:deneyA}, \ref{sec:epoch}):
+        SAM gride hatasını \%29 artırıyor; rank-4 LoRA açığın \%70--75'ini dört metrikte kapatıyor,
+        7 epoch'ta doyuyor. 1000 görüntü, sağlam.
+  \item \textbf{Loss bir eğitim sinyalidir} (Bölüm~\ref{sec:loss}): gradyan donuk SAM üzerinden
+        modele ulaşıyor, koparılınca model baseline'la bit-bit aynı; eğitim stabil. Sağlam.
+  \item \textbf{Problem tanımı SAM'e özgü değil, ama protokole bağlı} (Bölüm~\ref{sec:bagimsiz}):
+        yalnız-MSE U-Net ve Zhang ECCV16 pseudo-GT protokolünde gri girişin altına düşüyor; COCO insan
+        maskesi hedefinde düşmüyor (08.12). Zhang insan maskesiyle yeniden ölçülmeden giriş bölümüne
+        yazılamaz.
+  \item \textbf{Metrik ``segmente edilebilirlik'' ölçüyor, ``bleeding'' değil}
+        (Bölüm~\ref{sec:metrik}): sınır yapısını bozan hatalara duyarlı ve seçici; yumuşak krom
+        taşmasına duyarsız; sınır kontrastıyla şişirilebilir; gerçek taşmada sınanamadı
+        (otomatik etiketleme güvenilmez). Çerçeve değişti, iddia küçüldü ama dürüst.
+  \item \textbf{Gri-hedefli loss yapısal olarak kusurlu} (Bölüm~\ref{sec:kusur}): optimumu
+        renklendirmemek; SAM'e özgü kazancı açıklıyor. İnsan maskesinde bu modeller zarar veriyor
+        (08.12), teşhis sertleşti. Düzeltme: hedef GT. (Soluklaşma ve v1/v2 farkı için
+        \texttt{report/corrections} belgesine bakınız.)
+  \item \textbf{v2 kazancı SAM'in dışına taşıyor} (Bölüm~\ref{sec:tamtasarim}): üç seed $\times$
+        300 görüntü havuzunda SAM $+0{,}018$ ve Mask2Former $+0{,}015$ [+0{,}010, +0{,}021]; FastSAM
+        nötr ve seed'e bağlı; PSNR $-0{,}2$ dB, LPIPS $+0{,}018$; doygunluk korunuyor. COCO insan
+        maskesinde (çözülebilir katman) $+0{,}010$ [+0{,}003, +0{,}017]: küçük, yönü doğru.
+  \item \textbf{SAM'i hakem (loss) olarak kullanma yolu kapalı} (Bölüm~\ref{sec:v3}): sinyal 8 kat
+        büyütülünce SAM'in kendi puanı büyüdü, bağımsız hakemlerde büyümedi, insan maskesinde kötüleşti.
+        v1/v2/v3 birlikte: loss yoluyla alınan kazanç SAM'e özgü kalıyor.
+  \item \textbf{SAM'i rehber olarak kullanmak çalışıyor ama bu tabanda küçük} (Bölüm~\ref{sec:seriJ}):
+        bölge enjeksiyonu insan maskesinde üç seed havuzunda $+0{,}006$ [+0{,}002, +0{,}010], gri-SAM
+        haritasıyla da kalıyor; ama eğitimsiz bölge medyanı onu geçiyor. Sepya MSE tabanında tavan.
+\end{enumerate}
+\subsection{Ana iddianın bugünkü hali}
+\label{sec:iddia}
+Bölüm~\ref{sec:yontem}'deki hedef iddianın üç parçası, iki kullanım biçimi için ayrı ayrı:
+\begin{itemize}
+  \item ``Nesne düzeyinde tutarlılığı artırır'': \emph{hakem} (v2 loss) olarak SAM'de evet,
+        Mask2Former'da küçük, insan maskesinde küçük; sinyal büyütülünce (v3) insan maskesinde zarar.
+        \emph{Rehber} (bölge enjeksiyonu) olarak insan maskesinde küçük, seed'e dayanıklı; M2F'te sıfır.
+  \item ``Piksel kalitesini bozmadan'': hakemde PSNR $-0{,}2$ dB, LPIPS $+0{,}018$; rehberde bedel yok.
+  \item ``Critic'e özgü değildir'': hakem kullanımında büyük ölçüde SAM'e özgü (v3 bunu netleştirdi);
+        rehber kullanımında SAM döngüde olmadığı için soru farklı: kazanç insan maskesinde var ama
+        eğitimsiz medyanın altında.
+\end{itemize}
+Bugünkü dürüst cümle: \emph{``Dondurulmuş SAM'i loss hakemi yapmak bağımsız hakemlere taşınmayan
+kazanç verir; bölge yapısını rehber olarak vermek küçük ve seed'e dayanıklı kazanç verir, ama
+sepya basan küçük tabanda bu kazanç eğitimsiz bir bölge medyanını geçmez. Yöntem iddiası renk basan
+bir tabanda sınanmadan yazılamaz.''}
+
+\paragraph{FastSAM ve Mask2Former neden ayrışıyor?}
+İki hakem farklı şey ölçüyor. Mask2Former sınıf eğitimli, bütün-nesne düzeyinde ve SAM'den bağımsız
+bir mimari; kazanç orada üç seed'de pozitif ve 300 görüntüde net. FastSAM ise SAM'in verisiyle
+(SA-1B) eğitilmiş parça düzeyi bir segmentör ve nokta promptunu ``noktayı içeren en güvenli
+maske'' olarak seçiyor. FastSAM'in nokta-prompt sütunları her seed'de küçük ama tutarlı negatif
+($-0{,}013$): model $8\times8$ ızgara noktalarında SAM'in maske geometrisine uyum sağlıyor ve bu
+uyum FastSAM'in parça seçimine taşınmıyor, hatta hafifçe bozuyor. SAM'siz zincirde bu negatif
+bileşen nesne düzeyindeki pozitif bileşenle toplanınca sonuç seed'e göre sıfırın iki yanına
+düşüyor. Buna göre ``critic'e özgü değildir'' iddiasının sınırı çizilebilir: \emph{kazanç sınıf
+eğitimli bir segmentöre taşınıyor, SAM benzeri parça segmentörüne taşınmıyor; etki nesne düzeyinde
+anlamsal tutarlılık, parça düzeyinde maske geometrisi değil.} Bu yorumun ilk testi yapıldı: bölge prompt'lu v3 koşusu nokta negatifini kaldırmadı, insan maskesinde
+en çok zararı o verdi (Bölüm~\ref{sec:v3}); yani sorun prompt geometrisi değil, hakem olarak SAM'in
+kendisi. Mask2Former'ı critic yapmak artık öncelik değil; loss yolu kapandı. Q2 için yeterli görünen parçalar: problem analizi, metrik karakterizasyonu,
+loss kusuru teşhisi, eşlenmiş-doz protokolü. Eksik olan: SAM dışı kazancın daha güçlü kanıtı ve
+gerçek bir modelde tekrar.
+
+\subsection{Limitasyonlar (makalede açıkça yazılacak)}
+\label{sec:limit}
+\begin{itemize}
+  \item Küçük rejim: 5000 görüntü, 5 epoch, 7{,}8M parametreli U-Net, 256 çözünürlük.
+  \item Tek critic ailesi (SAM); bağımsız segmentörler yalnız ölçümde.
+  \item Metrik doğrulaması sentetik; insan çalışması yok; gerçek taşmada sınanamadı (otomatik
+        etiketleme güvenilmez; el etiketli küçük set gerekiyor).
+  \item Maske girişi (LoRA'lı gri SAM kılavuzu, giriş kanalı olarak) ne tek başına ne SC altında
+        kazanç getirdi (maskesiz ablasyon, 07.12). LoRA'lı SAM'in haritası Seri~J'de rehber olarak
+        geri döndü ve orada gerekli göründü (J5); LoRA'sız haritayla ablasyon (``LoRA şart mı'') henüz yok.
+  \item \textbf{Sınama zemini renk basmıyor:} bütün U-Net'ler sepya eğilimli; taşacak renk olmadığı
+        için ``semantik tutarlılık'' kazancının tavanı küçük ve eğitimsiz bir bölge medyanı eğitilmiş
+        mekanizmayı geçiyor (K5). Bu zeminde alınan hiçbir yöntem sonucu makaleye taşınamaz.
+  \item v2 hedefi GT renkli görüntü gerektirir; Toplantı~1'deki ``GT'siz eğitim'' özelliği kayboldu.
+  \item FastSAM SAM'siz zincirinde etki seed'e bağlı (iki seed pozitif, biri $-0{,}019$); 300
+        görüntüde de değişmedi, yani ölçüm gürültüsü değil eğitim varyansı. FastSAM ayrıca SA-1B ile
+        eğitildiği için SAM'den tam bağımsız değil (Bölüm~\ref{sec:bagimsiz}).
+  \item \textbf{Çoklu karşılaştırma ve sıralı genişletme (08.12):} başarı kriteri ``FastSAM \emph{ya da}
+        M2F'' diye iki hakemden birine izin veriyordu; tablolarda altı okuma var; 100 görüntüde sınırda
+        bir sonuç görülünce örneklem 300'e çıkarıldı. Bunlar yanlış pozitif riskini artırır. Çözüm olarak
+        üç ana zincire Holm düzeltmesi uygulandı (Bölüm~\ref{sec:ucseed300}); makalede kriter tek hakemle
+        ve önceden ilan edilerek yazılacak.
+  \item \textbf{Ayrı test seti yok:} bütün tasarım kararları ve kriterler ilk 100 val görüntüsünde
+        verildi ve bu 100, final 300'ün içinde (model seçimi sızıntısı, Bölüm~\ref{sec:epoch}). val
+        300--999 dokunulmamış test seti ilan edildi; final tablo yalnız oradan verilecek.
+  \item \textbf{Üç seed ile seed-düzeyi çıkarım zayıf:} seed-$t$ (df$=2$) ile SAM alt sınırı $+0{,}001$,
+        M2F $+0{,}005$; görüntü-küme bootstrap ana aralıktır, seed varyansı tam yansıtılmaz.
+\end{itemize}
+
+\subsection{Gidişat: güçlü yanlar, güçlü makaleyi riske atanlar}
+\label{sec:gidisat}
+\paragraph{Güçlü yanlar.}
+\begin{itemize}
+  \item Problem tanımı sağlam ve SAM'e özgü değil: yayınlanmış bir model (Zhang) üç segmentörde,
+        SAM'siz zincirlerde gri girişin altında. Tek başına iyi bir giriş bölümü.
+  \item Rigor: eşleşmiş istatistik, sonuçtan önce yazılmış kriterler, üç seed, kendi iddiasını
+        çürüten testlerin yapılmış ve kaydedilmiş olması.
+  \item Loss kusuru teşhisi özgün ve öğretici: gri-hedefli (kapalı döngü) loss'un optimumunun gri
+        çıktı olduğu ve bunun soluklaşmayı ve critic'e özgü kazancı açıkladığı literatürde yazılmamış.
+  \item Metrik karakterizasyonu dürüst: ne ölçtüğü, ne ölçmediği, nasıl şişirilebildiği.
+\end{itemize}
+\paragraph{Güçlü bir makaleyi riske atanlar.}
+\begin{enumerate}
+  \item \textbf{Ana etki küçük ve büyümüyor.} SAM dışı kazanç Mask2Former'da $+0{,}015$; sinyali
+        büyütmek (v3) bağımsız hakemlerde büyütmedi; mimari yol (Seri~J) insan maskesinde $+0{,}006$.
+        Bu tabanda daha büyük etki beklenmiyor; etki ancak renk basan bir tabanda görülebilir.
+  \item \textbf{Küçük ölçek.} 7{,}8M U-Net, 5000 görüntü, 256 px. ``Gerçek modelde işe yarıyor mu''
+        sorusunun cevabı yok; Zhang fine-tune bu yüzden en kritik eksik.
+  \item \textbf{LoRA'nın yeri henüz belirsiz.} Giriş kanalı olarak katkısı yok (07.12); rehber
+        haritası olarak kazanç veriyor (J5) ama LoRA'sız haritayla kıyas yapılmadı. ``Frozen foundation
+        model'' tez başlığında hem rehberi hem hakemi kapsar; hangisinin kaldığı Zhang testine bağlı.
+  \item \textbf{İnsan yargısı yok.} Metrik iddiası sentetikte kalıyor.
+  \item \textbf{Literatür baseline'ı yok.} DDColor / ColTran / DeOldify ile kıyas yapılmadı.
+\end{enumerate}
+\paragraph{Değerlendirme.}
+Bugünkü haliyle makale ``sağlam problem analizi $+$ metrik karakterizasyonu $+$ `hakem kullanımı
+taşınmıyor, rehber kullanımı küçük' bulgusu'' seviyesinde. (a)~maddesi denendi ve kapandı: v3 etkiyi
+büyütmedi (09.12). Geriye tek şey kaldı: (b)~renk basan bir tabanda (Zhang ECCV16 fine-tune) aynı
+kontrol mantığıyla dört satır: kontrol / SAM rehber / SAM hakem / eğitimsiz medyan. Bu 2 haftalık iş
+(GPU makinesi gerekiyor). Rehber satırı medyanı ve kontrolü insan maskesinde ve M2F'te güven aralığıyla
+geçerse yöntem makalesi; geçmezse makale ``negatif ama öğretici'' karakterizasyon çalışmasına döner:
+\emph{``dondurulmuş segmentör critic'i SAM skorunu artırır ama bağımsız segmentörlere taşınmaz; bölge
+rehberi küçük kazanç verir ama basit bir son-işlemi geçmez''}. Bu da yayınlanabilir, ama daha zor satılır.
+
+\subsection{Açık işler}
+\label{sec:acik}
+\begin{enumerate}
+  \item \textbf{Tamamlananlar:} 300 val ölçümü (05.12); giriş kılavuzu ablasyonu (07.12, kılavuz
+        gereksiz); v3 (09.12, loss yolu kapandı); Seri~J, J5 gri harita, J6 üç seed, K5 medyan baseline
+        (09--11.12). Lokal sepya serisi kapatıldı.
+  \item \textbf{GPU makinesi (K0):} GCP L4; Zhang eğitimi lokalde 7{,}5 saat, L4'te $\sim$1 saat.
+  \item \textbf{Zhang ECCV16 fine-tune, dört satır (K1):} kontrol / SAM rehber (bölge enjeksiyonu,
+        gri-SAM haritası) / SAM hakem (v2 loss) / eğitimsiz bölge medyanı. Ölçüm: COCO insan maskesi,
+        M2F, CDR, PSNR/LPIPS, renklilik. Kriter koşudan önce yazılacak: rehber, medyanı ve kontrolü insan
+        maskesinde GA ile geçmeli, renk kalitesi düşmemeli. Q2 kararını veren tek deney.
+  \item \textbf{K1 olumluysa:} 3 seed $+$ held-out val 300--999 (K3); harita ablasyonu oracle / LoRA'lı /
+        LoRA'sız (K4, ``LoRA şart mı''); maske-attention varyantı (K2); Hicsonmez tarzı adversarial
+        segmentasyon baseline'ı (K6); küçük insan çalışması (K8).
+  \item \textbf{Hocayla toplantı:} Zhang sonucundan önce; makine maliyeti, hedef dergi ve çerçeve
+        (yöntem mi, analiz mi) onun da kararı.
+  \item \textbf{Doküman:} README pipeline'ı v2 hedefine ve rehber kullanımına göre güncellenecek.
+  \item \textbf{Yazım:} metrik bölümü karakterizasyon olarak; related work emsal tablosu (critic türü /
+        modalite uyarlaması / GT gereksinimi / sınıf bağımlılığı / rehber-hakem ayrımı).
+\end{enumerate}
+\subsection{Özet: akış ve eksikler}
+\label{sec:ozet}
+Bütün çalışma tek bir zincir olarak okunabilir; her adım bir öncekinin açık bıraktığı soruyu kapattı.
+\begin{enumerate}
+  \item \textbf{Başlangıç (29.08):} üç soru. Modalite açığı var mı, metrik taşmayı ölçüyor mu,
+        loss piksel kalitesini bozmadan kazanç veriyor mu.
+  \item \textbf{Deney A/B/C (Eylül--Ekim):} açık var ve LoRA kapatıyor; halka taşmasında metrik
+        monoton ve seçici; loss SAM skorunu artırıyor, PSNR değişmiyor, LPIPS $+0{,}02$ kötüleşiyor. Üçü de ``evet'' (LPIPS bedeli küçük).
+  \item \textbf{Toplantı 2 (16.10):} loss'un gerçek bir eğitim sinyali olduğu, LoRA'nın 7 epoch'ta
+        doyduğu, vaka incelemesinde metriğin yapısal hataları gördüğü gösterildi.
+  \item \textbf{Metrik doğrulaması v2 (Kasım):} Deney~B'nin uyaranı bizim tasarımımızdı;
+        literatür dayanaklı üreteçler ve eşit-PSNR kontrollerle doz merdiveni kuruldu. Metrik
+        yumuşak krom taşmasına hiç tepki vermedi, bant kaydırmayla şişti, gerçek Zhang taşmasında
+        otomatik etiketle ayırt edemedi. Çerçeve değişti: ``bleeding metriği'' değil,
+        ``segmente edilebilirlik metriği''.
+  \item \textbf{Döngüsellik sorusu (23.11):} hakem de critic de SAM; kazanç SAM'e özgü mü?
+        Mask2Former ve FastSAM ile SAM'siz zincirler: kazanç yalnız SAM'de. Yan bulgu sağlam:
+        yalnız-MSE U-Net de Zhang da üç segmentörde gri girişin altında. Problem SAM'e özgü değil,
+        çözümümüz öyleydi. Geçer/kalır kriteri yazıldı: SAM dışı zincirde GA $>0$.
+  \item \textbf{Hipotez eleme (23.11):} yüksek frekans deseni, sınır kontrastı, desatürasyon,
+        LoRA; dördü de red. Mekanizma teşhis edilemedi. Gri referansın çözünürlüğü düzeltildi.
+  \item \textbf{Tam tasarım v1 (25.11):} gerçek mimari, kapalı döngü loss. Aynı tablo: SAM'de var,
+        dışarıda yok; maske girişi soluklaştırdı; SC loss düşmedi.
+  \item \textbf{Loss'un yapısal kusuru (25.11):} hedef gri görüntüden geldiğinde loss'un
+        optimumu renklendirmemek. Soluklaşmayı ve SAM'e özgü kazancı birden açıkladı. Düzeltme
+        v2: hedef orijinal SAM @ GT-RGB; Toplantı~1'in ``kapalı döngü'' kararı tersine döndü.
+  \item \textbf{v2: tek seed $\rightarrow$ 3 seed $\rightarrow$ 300 görüntü (26.11--05.12):} ilk
+        kez SAM dışı zincirde GA $>0$; Mask2Former üç seed'de tutarlı, 300 görüntüde
+        $+0{,}015$ [+0{,}010, +0{,}021]; FastSAM seed'e bağlı, nötr; PSNR $-0{,}2$ dB, LPIPS
+        $+0{,}018$.
+  \item \textbf{v3 (07--09.12):} SC sinyali 8 kat büyütüldü. SAM'in puanı büyüdü, bağımsız hakemlerde
+        büyümedi, insan maskesinde zarar. Loss (hakem) yolu kapatıldı.
+  \item \textbf{Seri J ve devamı (09--13.12):} SAM rehber olarak, bölge enjeksiyonu. İnsan maskesinde
+        küçük, seed'e dayanıklı, gri haritayla kalan kazanç; ama eğitimsiz bölge medyanı onu geçti.
+        Teşhis: sepya tabanda taşacak renk yok. Lokal seri kapatıldı; test Zhang'da.
+\end{enumerate}
+
+\paragraph{Bugün elimizde olan.}
+Sağlam bir problem analizi (gerçek modelde, SAM'siz zincirlerde), dürüst bir metrik
+karakterizasyonu, özgün bir loss kusuru teşhisi, ``hakem kullanımı bağımsız hakemlere taşınmaz''
+bulgusu (üç sürümde) ve rehber kullanımında küçük, seed'e dayanıklı bir kazanç.
+
+\paragraph{Eksikler (önem sırasıyla).}
+\begin{enumerate}
+  \item \textbf{Renk basan tabanda test yok:} bütün sonuçlar sepya basan küçük U-Net'ten; Zhang
+        ECCV16 fine-tune (kontrol / rehber / hakem / medyan) Q2 için tek kritik eksik.
+  \item \textbf{Etki küçük ve bu tabanda büyümüyor:} loss yolu v3'te büyümedi; rehber yolu
+        eğitimsiz medyanın altında. Büyüyüp büyümeyeceği zeminle birlikte anlaşılacak.
+  \item \textbf{LoRA'nın yeri belirsiz:} giriş kanalı olarak gereksiz, rehber haritası olarak işe
+        yarıyor; LoRA'sız haritayla kıyas (K4) yapılmadı.
+  \item \textbf{SAM'in neyi gördüğü teşhis edilemedi:} dört hipotez elendi, mekanizma açık.
+  \item \textbf{İnsan yargısı yok:} metrik iddiası sentetikte; küçük 2AFC/MOS çalışması ve
+        30--50 el etiketli gerçek taşma bölgesi gerekiyor.
+  \item \textbf{Literatür baseline'ı yok:} DDColor / ColTran / DeOldify ile kıyas yapılmadı.
+  \item \textbf{GT'siz eğitim kayboldu:} v2 hedefi GT gerektiriyor; Toplantı~1'deki özellik
+        makalede iddia edilmeyecek.
+\end{enumerate}
+
+\subsection{Katkı ve literatürdeki yeri: makale basit mi kaldı?}
+\label{sec:katki}
+Yöntem bugün tek cümleyle anlatılıyor: \emph{giriş $Y$, dondurulmuş SAM critic, hedef GT}. Bu
+basitlik tek başına sorun değil; sorun etkinin küçük olması ve oyuncak bir modelde gösterilmesi.
+Hocayla tartışılacak soru: makale hangi çerçeveyle, hangi hedefe yazılacak?
+
+\paragraph{Yeni olmayan.}
+Segmentasyon tutarlılığını renklendirmeye yardımcı loss olarak eklemek 2018'den beri var
+(Zhao ve ark.\ ``pixelated semantic colorization'', SCGAN benzeri işler, DeepLab özellikleriyle
+anlamsal loss'lar); VGG algısal loss standart. SAM'i renklendirmede kullanan işler de var, çoğu
+kullanıcı ipucu ya da bölge seçimi için. Hakem ``segmentör critic'' fikrini tek başına yenilik
+saymaz.
+
+\paragraph{Yeni olan.}
+\begin{enumerate}
+  \item \textbf{Critic'in sınıf-bağımsız, promptable, dondurulmuş bir foundation model olması.}
+        Eski işler kapalı sınıf kümeli segmentörle çalıştı; COCO dışı nesnede sinyal yok.
+  \item \textbf{Renklendirmede segmentör critic'lerinin bağımsız segmentörlerle ve insan maskesiyle
+        değerlendirilmesi} (Bölüm~\ref{sec:bagimsiz}, \ref{sec:tamtasarim}): loss critic'in kendi
+        skorunu artırıyor, bağımsız hakemlerde kazanç küçük, insan maskesinde eski reçeteler zarar
+        veriyor. (08.12 daraltması: ``bu tuzağı kimse göstermedi'' ve ``nedeni gri-hedefli loss'un
+        yapısı'' iddiaları çıkarıldı. Eğitimde kullanılan ağla değerlendirmenin skoru şişirmesi genel
+        olarak bilinir, ör.\ FID'nin Inception'a göre manipülasyonu \cite{kynkaanniemi2023}; gri-hedef
+        açıklaması Bölüm~\ref{sec:kusur}'da çürüdü; ve segmentör critic'li renklendirmede en yakın emsal
+        Hicsonmez vd.\ \cite{hicsonmez2021,hicsonmez2023} dondurulmuş panoptik segmentörle adversarial
+        tutarlılık kullanıyor, ama bağımsız segmentörle değerlendirmiyor. Yeni olan, bu değerlendirme
+        protokolünün kendisi ve sonucu.)
+  \item \textbf{Bağımsız-segmentör protokolü ve metrik karakterizasyonu}
+        (Bölüm~\ref{sec:metrik}): ``segmente edilebilirlik, bleeding değil'' ayrımı ve eşlenmiş-doz
+        testi; bunu yapan yok.
+  \item \textbf{Modalite açığı ölçümü ve LoRA ile kapatılması} (Bölüm~\ref{sec:deneyA}): küçük
+        ama temiz yan bulgu; yöntemin parçası değil, analiz.
+\end{enumerate}
+
+\paragraph{İki çerçeve.}
+``Yeni bir loss'' olarak satılırsa zayıf. ``Foundation-model critic'leri renklendirmede işe yarıyor
+mu, nasıl ölçülmeli'' sorusuna cevap olarak satılırsa boşluk dolduruyor; bu dürüst ve savunulabilir,
+ama yöntem makalesinden çok ``yöntem $+$ protokol'' makalesi olur.
+
+\paragraph{Hedefe göre gereken.}
+\begin{itemize}
+  \item 2.\ ve 3.\ maddeler tek başına Q3 ya da iyi bir workshop'a yeter.
+  \item Q2 için yöntem tarafı da ayakta durmalı: v3'te etki büyümedi (kapandı); kalan tek yol Zhang'da
+        rehber kullanımının (bölge enjeksiyonu) medyan baseline'ı ve kontrolü geçmesi. Olursa ``SAM'i
+        hakem değil rehber yapın, ve işte neden'' makalesi olur; basit yöntem o zaman artı sayılır.
+  \item Olmazsa çerçeve 2--3.\ maddelere kayar ve daha mütevazı hedef seçilir.
+\end{itemize}
+\textbf{Hocaya soru:} hangi çerçeve, hangi dergi; karar Zhang sonucuyla birlikte verilebilir, ama
+makine maliyeti ve hedef için görüşme sonuçtan önce yapılmalı.
+
+\subsection{Neyi yanlış yapıyor olabiliriz? (09.12.2026)}
+\label{sec:yanlis}
+Çıktı panellerine (Deney~C, v1, v2, maskesiz) bakınca göze çarpan şey, bütün modellerin düşük doygunluklu,
+sepya eğilimli ve birbirinden gözle ayırt edilemez olması. Bu bir yazım ayrıntısı değil; yöntemin sınandığı
+zeminle ilgili tek bir temel sorunun belirtisi.
+
+\paragraph{Temel sorun: ölçtüğümüz şeyi ölçecek bir ortamda değiliz.} Yöntemin iddiası ``renklendirme
+nesne sınırlarını bozar, biz bunu düzeltiriz''. Ama bizim modelimiz renklendirmiyor; sepya basıyor. Renk
+basmayan bir modelde sınırdan renk taşması olmaz, çünkü taşacak renk yok. Yani düzeltmeye çalıştığımız
+hata, kendi kurduğumuz ortamda neredeyse yok. Bu yüzden: baseline ile gri giriş neredeyse aynı puanı
+alıyor (fark $-0{,}03$), çözülecek problem küçük; her kazanç $+0{,}01$ civarı çıkıyor, problem küçükse
+kazanç da küçük; ``hangi fikir çalışıyor'' sorusu, gürültünün içinde $+0{,}01$ aramaya dönüşüyor. CDR'de
+de aynı şey görüldü: tüm modeller 0{,}976--0{,}978 arasında, metrik ayırt edemiyor, çünkü renk yok ve kenar
+bozulmuyor. MSE'nin belirsizlikte ortalamaya kaçıp sepya üretmesi Zhang vd.\ (2016)'nın ana bulgusudur;
+biz bunu baştan kabul edip tabanı düşük tuttuk.
+
+\paragraph{Bunun üstüne üç ikincil sorun.}
+\begin{enumerate}
+  \item \textbf{Hakem seçimi.} Uzun süre SAM hem öğretmen hem hakemdi; bu düzeldi (COCO insan maskesi,
+        Mask2Former), ama aylar aldı.
+  \item \textbf{Bilginin verildiği yer.} Bölge bilgisini loss olarak vermeyi denedik (v1, v2, v3, bölge
+        loss'u); literatür (MT-Color, Su vd.\ 2020) bilgiyi mimariye verir. Mimari yolu ilk kez 09.12'de
+        denendi (Seri~J) ve tek umut verici sonuç oradan geldi; gri haritayla ve üç seed'de de kaldı
+        (J5, J6), ama bu tabanda eğitimsiz bir medyanı geçemedi (K5).
+  \item \textbf{Rejim.} 5000 görüntü, 5 epoch, MSE, 256 px: taban o kadar düşük ki iyileştirme alanı
+        gerçek bir renklendiricininkiyle aynı yerde olmayabilir; ``kazanç ciddi bir modelde kalır mı''
+        sorusunun cevabı yok.
+\end{enumerate}
+Kısacası: yanlış olan fikirler değil, fikirlerin sınandığı zemin. J5/J6/K5 bu zeminde son testlerdi ve
+teşhisi doğruladı: kazanç var ama tavan o kadar alçak ki eğitimsiz bir düzleştirme bile ona ulaşıyor.
+Zemin değişiyor: renk basan hazır bir renklendirici (Zhang ECCV16) fine-tune edilecek, bölge mekanizması
+ona eklenecek ve aynı dört satır orada ölçülecek.
+
+\begin{thebibliography}{99}\small
+\bibitem{levin2004} A.~Levin, D.~Lischinski, Y.~Weiss. Colorization using optimization. \emph{ACM TOG (SIGGRAPH)}, 2004.
+\bibitem{zhang2016} R.~Zhang, P.~Isola, A.~A.~Efros. Colorful image colorization. \emph{ECCV}, 2016.
+\bibitem{kim2021} E.~Kim, S.~Lee, J.~Park, S.~Choi, C.~Seo, J.~Choo. Deep edge-aware interactive colorization against color-bleeding effects. \emph{ICCV}, 2021. (CDR metriği.)
+\bibitem{kirillov2023} A.~Kirillov vd. Segment Anything. \emph{ICCV}, 2023.
+\bibitem{cheng2022} B.~Cheng, I.~Misra, A.~G.~Schwing, A.~Kirillov, R.~Girdhar. Masked-attention mask transformer for universal image segmentation (Mask2Former). \emph{CVPR}, 2022.
+\bibitem{zhao2023fastsam} X.~Zhao vd. Fast Segment Anything. \emph{arXiv:2306.12156}, 2023.
+\bibitem{hu2022} E.~J.~Hu vd. LoRA: Low-rank adaptation of large language models. \emph{ICLR}, 2022.
+\bibitem{lin2014} T.-Y.~Lin vd. Microsoft COCO: Common objects in context. \emph{ECCV}, 2014.
+\bibitem{zhang2018lpips} R.~Zhang, P.~Isola, A.~A.~Efros, E.~Shechtman, O.~Wang. The unreasonable effectiveness of deep features as a perceptual metric (LPIPS). \emph{CVPR}, 2018.
+\bibitem{cheng2021biou} B.~Cheng, R.~Girshick, P.~Dollár, A.~C.~Berg, A.~Kirillov. Boundary IoU: Improving object-centric image segmentation evaluation. \emph{CVPR}, 2021.
+\bibitem{lin2019kadid} H.~Lin, V.~Hosu, D.~Saupe. KADID-10k: A large-scale artificially distorted IQA database. \emph{QoMEX}, 2019.
+\bibitem{ponomarenko2015} N.~Ponomarenko vd. Image database TID2013: Peculiarities, results and perspectives. \emph{Signal Processing: Image Communication}, 2015.
+\bibitem{kynkaanniemi2023} T.~Kynkäänniemi, T.~Karras, M.~Aittala, T.~Aila, J.~Lehtinen. The role of ImageNet classes in Fréchet Inception Distance. \emph{ICLR}, 2023.
+\bibitem{hicsonmez2021} S.~Hicsonmez, N.~Samet, E.~Akbas, P.~Duygulu. Adversarial segmentation loss for sketch colorization. \emph{ICIP}, 2021. arXiv:2102.06192.
+\bibitem{hicsonmez2023} S.~Hicsonmez, N.~Samet, E.~Akbas, P.~Duygulu. Image colorization with adversarial segmentation consistency. \emph{Pattern Recognition Letters}, 2023. arXiv:2301.08590.
+\bibitem{zhao2020pixelated} J.~Zhao, J.~Han, L.~Shao, C.~G.~M.~Snoek. Pixelated semantic colorization. \emph{IJCV}, 2020 (BMVC 2018).
+\bibitem{su2020} J.-W.~Su, H.-K.~Chu, J.-B.~Huang. Instance-aware image colorization. \emph{CVPR}, 2020.
+\bibitem{kang2023} X.~Kang vd. DDColor: Towards photo-realistic image colorization via dual decoders. \emph{ICCV}, 2023.
+\bibitem{zhao2020scgan} Y.~Zhao vd. SCGAN: Saliency map-guided colorization with generative adversarial network. \emph{IEEE TCSVT}, 2020. (Saliency güdümlü; segmentasyon değil.)
+\bibitem{mtcolor2025} MT-Color: multi-instance text-guided diffusion colorization with mask attention. \emph{arXiv:2505.08705}, 2025.
+\bibitem{lcad2023} L-CAD: Language-based colorization with any-level descriptions using diffusion priors. \emph{NeurIPS}, 2023. arXiv:2305.15217.
+\end{thebibliography}
+
+\end{document}

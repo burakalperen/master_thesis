@@ -5,37 +5,37 @@ gerekirse yanına kısa bir not / tarih eklenir.
 
 ## Yapılanlar
 
-- [x] Literatür taraması ve araştırma raporu (`documents/Deep Learning Image Colorization_detailed.pdf`)
+- [x] Literatür taraması ve araştırma raporu (`docs/background/Deep Learning Image Colorization_detailed.pdf`)
 - [x] Yöntemin tasarımı: SAM tabanlı semantik tutarlılık loss'u + LoRA fine-tuning fikri
-- [x] Sunum hazırlanması (`documents/Deep Learning Image Colorization_sunum.pdf`)
+- [x] Sunum hazırlanması (`docs/background/Deep Learning Image Colorization_sunum.pdf`)
 - [x] COCO 2017 veri setinin indirilmesi (`raw_dataset/train2017/`, `raw_dataset/val2017/`)
-- [x] Dosya yapısının düzenlenmesi (`raw_dataset/`, `dataset/`, `documents/` klasörleri)
+- [x] Dosya yapısının düzenlenmesi (`raw_dataset/`, `dataset/`, `docs/background/` klasörleri)
 - [x] SAM ViT-B checkpoint'inin indirilmesi (`sam_vit_b_01ec64.pth`)
-- [x] Veri hazırlama notebook'unun oluşturulması (`data.ipynb`)
-- [x] Pseudo-GT maske çıkarım notebook'unun oluşturulması (`sam_pseudo_gt_mask_extraction.ipynb`)
-- [x] Eğitim notebook'unun oluşturulması (`train.ipynb`)
+- [x] Veri hazırlama notebook'unun oluşturulması (`notebooks/01_prepare_dataset.ipynb`)
+- [x] Pseudo-GT maske çıkarım notebook'unun oluşturulması (`notebooks/02_sam_pseudo_gt_masks.ipynb`)
+- [x] Eğitim notebook'unun oluşturulması (`notebooks/03_sam_lora_finetune.ipynb`)
 - [x] Proje dokümantasyonu (`README.md`, `CLAUDE.md`, `PROGRESS.md`)
 
 ## Yapılacaklar
 
 ### Aşama 0 — SAM LoRA Fine-Tuning
-- [x] COCO'dan (x_rgb, x_gray) çiftlerinin üretilmesi (5000 train / 1000 val — `data.ipynb`)
+- [x] COCO'dan (x_rgb, x_gray) çiftlerinin üretilmesi (5000 train / 1000 val — `notebooks/01_prepare_dataset.ipynb`)
 - [x] x_rgb üzerinden pseudo-GT SAM maskelerinin çıkarılması (val: 1000/1000, train: 5000/5000 — 2026-09-07 doğrulandı)
-- [x] SAM image encoder'ına LoRA enjeksiyonu (q_proj, v_proj; r=4–8) — `train.ipynb` bölüm 3 (2026-08-04)
-- [x] Hizalama kaybıyla (BCE + Dice) fine-tuning — `train.ipynb` ile 20 epoch koşuldu (17.08–28.09.2026); **resmî checkpoint ep7** (`checkpoints/sam_lora_gray_epoch7.pth`, mIoU 0.8010 @1000 val)
-- [x] Değerlendirme: SAM(x_gray) vs SAM(x_rgb) — 1000 val / 4 metrik (`meeting2/soru1a_metrikler/coklu_metrik_epoch_degerlendirme.py`), ayrıntı Notlar
-- [ ] LoRA iyileştirme serisi (`fine_tune_SAM.ipynb`, kayıt: `training_experiments.txt`): gray_lr / gray_sinyal / gray_r8 / gray_aug 10'ar epoch koşuldu, **resmî protokol ölçümleri YAPILMADI**; mini val'de hiçbiri ep7'yi belirgin geçmiyor (≈0.803 vs 0.8055). Ölçüm yapılıp geçen yoksa ep7 kalır.
+- [x] SAM image encoder'ına LoRA enjeksiyonu (q_proj, v_proj; r=4–8) — `notebooks/03_sam_lora_finetune.ipynb` bölüm 3 (2026-08-04)
+- [x] Hizalama kaybıyla (BCE + Dice) fine-tuning — `notebooks/03_sam_lora_finetune.ipynb` ile 20 epoch koşuldu (17.08–28.09.2026); **resmî checkpoint ep7** (`checkpoints/sam_lora_gray_epoch7.pth`, mIoU 0.8010 @1000 val)
+- [x] Değerlendirme: SAM(x_gray) vs SAM(x_rgb) — 1000 val / 4 metrik (`experiments/01_modality_gap/coklu_metrik_epoch_degerlendirme.py`), ayrıntı Notlar
+- [ ] LoRA iyileştirme serisi (`notebooks/04_sam_lora_variants.ipynb`, kayıt: `docs/lora_training_log.txt`): gray_lr / gray_sinyal / gray_r8 / gray_aug 10'ar epoch koşuldu, **resmî protokol ölçümleri YAPILMADI**; mini val'de hiçbiri ep7'yi belirgin geçmiyor (≈0.803 vs 0.8055). Ölçüm yapılıp geçen yoksa ep7 kalır.
 
 ### Doğrulama Deneyleri (hoca geri bildirimi, 2026-08-29 — Aşama 1'den önce)
-- [x] **Deney A — Modalite açığı ölçümü:** `eval_modality_gap.ipynb` ile koşuldu
+- [x] **Deney A — Modalite açığı ölçümü:** `notebooks/05_eval_modality_gap.ipynb` ile koşuldu
   (2026-08-30). Sonuç: açık belirgin (+0.053 mIoU), 2-epoch LoRA açığın %57'sini
   kapatıyor → **LoRA yöntemde kalıyor** (ayrıntı: Notlar).
-- [x] **Deney B — Metrik validasyonu:** `eval_bleeding_sensitivity.ipynb` tam koşusu
+- [x] **Deney B — Metrik validasyonu:** `notebooks/06_eval_bleeding_sensitivity.ipynb` tam koşusu
   tamamlandı (500 görüntü × 6 bleeding + 5 kontrol kademesi). Sonuç: mIoU her kademede
   monoton düşüyor (0.8185 → 0.6905), eşit-PSNR'lı taşmasız kontrolde ise neredeyse sabit
   (0.8170 → 0.8086) — r=32'de duyarlılık farkı **13.0x**. Metrik bleeding'e hem duyarlı
   hem seçici; hocanın istediği doğrulama sağlandı (ayrıntılı tablo: Notlar).
-- [x] **Deney C — Loss validasyonu (mini ablasyon):** `train_colorization_ablation.ipynb`
+- [x] **Deney C — Loss validasyonu (mini ablasyon):** `notebooks/08_colorization_ablation.ipynb`
   ile koşuldu (eğitim 08–09.09, değerlendirme 10.09.2026, Colab T4). **Sonuç olumlu:**
   ΔmIoU **+0.041** (0.622 → 0.663), ΔPSNR −0.20 dB (ihmal edilebilir), ΔLPIPS +0.023
   (tek dikkat noktası). Baseline'ın mIoU'su gri referansın ALTINDA (0.622 < 0.647) —
@@ -74,22 +74,22 @@ gerekirse yanına kısa bir not / tarih eklenir.
   uyumlu (Deney C); tek sapma referans dalın canlı SAM(x_gray) yerine offline pseudo-GT
   olması — kapalı-döngü soft-vs-soft varyant tam yöntemde ablasyon adayı.
 
-### Toplantı 2 (16.10.2026) — hocanın 3 sorusu (`meeting2.md`, `meeting2/`)
-- [x] Soru 1a/1b — gri SAM'i ne kadar bozuyor: 20 epoch taraması, 1000 val × 4 metrik, kritik vaka / 8-region / IoU-düşüş şeritleri → ep7 resmî, hasar kuyrukta (`meeting2/soru1a_metrikler/`, `soru1b_gorseller/`)
-- [x] Soru 2a — loss differentiable mı: 4 kanıt (birim test 64/64 + gradcheck, gradyan ısı haritası, pürüzsüzlük kesiti, detach'li negatif kontrol bit-bit ≡ baseline) — 19.10.2026 (`soru2a_loss_differentiable/`)
-- [x] Soru 2b — loss stabil mi: 500 adımlık öğrenme eğrisi, +3.1 puan ve açılıyor; loss eğrileri düzgün (`soru2b_loss_stabil/`)
-- [x] Soru 3 — vaka incelemesi: 100 görüntüde 3 U-Net çıktısı, kriterle seçilmiş 6 bölge; IoU 0.02–0.20 → 0.86–0.97, PSNR/LPIPS yönsüz (`soru3_metrik_vaka/vaka_incelemesi*`)
+### Toplantı 2 (16.10.2026) — hocanın 3 sorusu (`docs/meetings/meeting2_2026-10-16.md`, `experiments/`)
+- [x] Soru 1a/1b — gri SAM'i ne kadar bozuyor: 20 epoch taraması, 1000 val × 4 metrik, kritik vaka / 8-region / IoU-düşüş şeritleri → ep7 resmî, hasar kuyrukta (`experiments/01_modality_gap/`, `soru1b_gorseller/`)
+- [x] Soru 2a — loss differentiable mı: 4 kanıt (birim test 64/64 + gradcheck, gradyan ısı haritası, pürüzsüzlük kesiti, detach'li negatif kontrol bit-bit ≡ baseline) — 19.10.2026 (`experiments/02_loss_gradient/`)
+- [x] Soru 2b — loss stabil mi: 500 adımlık öğrenme eğrisi, +3.1 puan ve açılıyor; loss eğrileri düzgün (`experiments/03_loss_stability/`)
+- [x] Soru 3 — vaka incelemesi: 100 görüntüde 3 U-Net çıktısı, kriterle seçilmiş 6 bölge; IoU 0.02–0.20 → 0.86–0.97, PSNR/LPIPS yönsüz (`experiments/04_metric_case_study/vaka_incelemesi*`)
 - [ ] Görsel envanteri eksikleri: Aşama 1 eğitim eğrileri PNG + nitel renklendirme şeridi (Colab çıktısından)
 
-### Metrik doğrulaması v2 — 2AFC, CDR kıyası, gerçek taşma (`meeting2/soru3_metrik_vaka/`, `meeting4/`)
+### Metrik doğrulaması v2 — 2AFC, CDR kıyası, gerçek taşma (`experiments/04_metric_case_study/`, `experiments/05_metric_validation_v2/`)
 - [x] CDR (Kim et al. 2021, arXiv:2107.01619) rakip metrik olarak implemente edildi (`cdr_ve_coklu_kontrol_degerlendirme.py`)
 - [x] Chroma alt-örnekleme üreteci (×4/×8/×16) + eşit-LPIPS kontrolü eklendi
 - [x] 2AFC ölçümü, 100 görüntü × 6 varyant × 4 metrik (`metrik_2afc_olcum.py` → `metrik_2afc_istatistik.py`) — sonuç Notlar'da; **halka (synth_bleed) üreteci iptal**, alt-örneklemede CDR/LPIPS mIoU'dan iyi → v2 gerekti
-- [x] Bozulma kataloğu v1/v2 (3 taşma + 4 kontrol, eşit-PSNR; `meeting4/bozulma_katalogu*_uret.py`)
+- [x] Bozulma kataloğu v1/v2 (3 taşma + 4 kontrol, eşit-PSNR; `experiments/05_metric_validation_v2/bozulma_katalogu*_uret.py`)
 - [ ] Katalogdaki üreteç/kontrollerin gözle elenmesi (kullanıcı) — chromatic aberration'ın chroma hizasızlığıyla değiştirilmesi, kenar-duyarlı sızıntı ve bölge-birleştirme üreteçlerinin eklenmesi değerlendirilecek (19.11.2026 önerisi)
 - [ ] Sentetik v2 kataloğu (300 görüntü, sınır-bandı ×16 + rastgele yönlü iç-kayma; `sentetik_v2_katalog_uret.py`) — 2 sayfa üretildi, eleme bekliyor
-- [ ] Bölge-bazlı 2AFC: `meeting4/bolge_secim/` içinde 89 onaylı bölge PNG'si duruyor; `bolge_secim_olcum.py` **henüz koşulmadı**
-- [x] Zhang ECCV16 hasadı: 200 val görüntüsü renklendirildi (`meeting4/zhang_cikti/`), Kim kriteriyle 100 taşmalı / 80 taşmasız-yanlış-renk aday, onay şeritleri üretildi
+- [ ] Bölge-bazlı 2AFC: `experiments/05_metric_validation_v2/bolge_secim/` içinde 89 onaylı bölge PNG'si duruyor; `bolge_secim_olcum.py` **henüz koşulmadı**
+- [x] Zhang ECCV16 hasadı: 200 val görüntüsü renklendirildi (`experiments/05_metric_validation_v2/zhang_cikti/`), Kim kriteriyle 100 taşmalı / 80 taşmasız-yanlış-renk aday, onay şeritleri üretildi
 - [x] Zhang gerçek taşma üzerinde 4 metrik ölçümü (`zhang_metrik_olcum.py`, 50+50 bölge) — **SONUÇ OLUMSUZ**, bkz. Notlar
 - [ ] Gerçek taşma doğrulaması için yeni yol: insan etiketli (MOS / 2AFC) küçük set veya Zhang adaylarının elle onaylanması; otomatik Kim kriteri etiketi gürültülü
 
@@ -108,14 +108,14 @@ gerekirse yanına kısa bir not / tarih eklenir.
 - [ ] SAM embedding'lerinin maske yerine/yanında kullanılması
 - [ ] Text-prompt destekli kullanıcı kontrollü renklendirme
 
-- [x] Meeting 5: bölge-bazlı eşlenmiş-doz ayırt etme ölçümü, 458 bölge, 34 dB (`meeting5/duyarlilik_secicilik_v2/bolge_olcum.py` → `bolge_istatistik.py`) — sonuç zayıf (d≈0), bkz. Notlar
+- [x] Meeting 5: bölge-bazlı eşlenmiş-doz ayırt etme ölçümü, 458 bölge, 34 dB (`experiments/07_dose_ladder/bolge_olcum.py` → `bolge_istatistik.py`) — sonuç zayıf (d≈0), bkz. Notlar
 - [x] Meeting 5: doz-tepki monotonluk koşusu (50 bölge, 42–26 dB) + yumuşak skorlarla 2AFC'nin tekrarı (sonuç olumsuz, bkz. Notlar 22.11)
-- [x] **Bağımsız segmentör testi (döngüsellik, Mask2Former + FastSAM):** `meeting5/bagimsiz_segmentor/` — Mask2Former ile Deney C çıktılarının yeniden skorlanması; koşu 23.11.2026, 100 görüntü / 786 bölge, 13 dk — M2F **kısmi** (Δ +0.006/+0.009, anlamsız), FastSAM **kalır** (Δ −0.019/−0.010) → +SC kazancı SAM'e özgü; baseline'ın bozulması iki segmentörde de doğrulandı (bkz. Notlar)
-- [x] (25.11: tam tasarım koşusu yapıldı, kriter karşılanmadı — bkz. Notlar) **Deney C v2 — yeni loss varyantları (`train_colorization_v2.ipynb`, hazır 24.11.2026, Colab'da koşulacak):**
+- [x] **Bağımsız segmentör testi (döngüsellik, Mask2Former + FastSAM):** `experiments/06_independent_segmentors/` — Mask2Former ile Deney C çıktılarının yeniden skorlanması; koşu 23.11.2026, 100 görüntü / 786 bölge, 13 dk — M2F **kısmi** (Δ +0.006/+0.009, anlamsız), FastSAM **kalır** (Δ −0.019/−0.010) → +SC kazancı SAM'e özgü; baseline'ın bozulması iki segmentörde de doğrulandı (bkz. Notlar)
+- [x] (25.11: tam tasarım koşusu yapıldı, kriter karşılanmadı — bkz. Notlar) **Deney C v2 — yeni loss varyantları (`notebooks/09_colorization_v2.ipynb`, hazır 24.11.2026, Colab'da koşulacak):**
   (d) maske-güdümlü bölge loss'u (critic'siz: bölge ortalaması + bölge içi varyans + sınır kontrastı, λ=1),
   (e) hibrit critic (SAM + Mask2Former-tiny, λ 0.05/0.05); aynı veri/seed/5 epoch; kontroller Deney C
   checkpoint'leri. Lokal kuru test geçti (bölge loss GT'de 0, gradyan akıyor, iki varyant 2'şer adım).
-  Değerlendirme lokalde `meeting5/bagimsiz_segmentor/` script'leriyle (unet_region/unet_hybrid otomatik
+  Değerlendirme lokalde `experiments/06_independent_segmentors/` script'leriyle (unet_region/unet_hybrid otomatik
   eklenir); hakem FastSAM (eğitimde yok), M2F-B ikincil. Kriter: FastSAM SAM'siz zincirde Δ GA > 0.
 - [ ] Meeting 5: `elenenler.txt` (gözle eleme, gerekçeli) ve elenmiş alt küme raporu
 
@@ -130,7 +130,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   çiftte yazı-tura), ama alt-örneklemede CDR ve LPIPS mIoU'yu geçiyor → tek başına üstünlük
   iddiası halka üretecine dayanıyordu; halka iptal edildi, v2 (daha çok üreteç + kontrol,
   bölge-bazlı 2AFC) başlatıldı.
-- **Zhang ECCV16 gerçek-taşma ölçümü (`meeting4/zhang_metrik_olcum_sonuc.json`, 50 taşmalı
+- **Zhang ECCV16 gerçek-taşma ölçümü (`experiments/05_metric_validation_v2/zhang_metrik_olcum_sonuc.json`, 50 taşmalı
   A vs 50 taşmasız-yanlış-renk B bölge, AUC = P(metrik A'yı daha kötü puanlar)):**
   SC(mIoU) 0.48 · SC-düşüş 0.48 · PSNR 0.20 · LPIPS 0.55 · CDR 0.52. **Hiçbir metrik
   (CDR dahil) gerçek Zhang taşmasını yanlış renkten ayıramıyor.** Olası nedenler:
@@ -139,13 +139,13 @@ gerekirse yanına kısa bir not / tarih eklenir.
   bozuyor olabilir; (3) ölçüm bölge-yerel, SAM maskesi ise bağlam kullanıyor. Açık problem;
   çözüm adayı insan etiketli set. Bu sonuç makalede "gerçek çıktı doğrulaması" olarak
   kullanılamaz, önce etiket kalitesi düzeltilmeli.
-- **LoRA iyileştirme serisi (`training_experiments.txt`, 01–08.11.2026, Colab T4):**
+- **LoRA iyileştirme serisi (`docs/lora_training_log.txt`, 01–08.11.2026, Colab T4):**
   gray_lr (LR 2e-4 + warmup + cosine), gray_sinyal (+K=12, accum 4), gray_r8 (+rank 8),
   gray_aug (+hflip + gri gamma/kontrast jitter). Mini val (60 görüntü) hepsi ≈0.800–0.805,
   resmî ep7 ile fark gürültü bandında; r8'de train loss düşüp val yükselmedi (hafif ezber).
   Resmî 1000-görüntü ölçümü yapılmadan karar verilmemeli. augment() hatası (padding'i de
   çeviriyordu) 05.11'de düzeltildi, önceki denemeler etkilenmedi.
-- **Deney A sonucu (2026-08-30 ep2, 2026-09-11 ep5 — `eval_modality_gap.ipynb`,
+- **Deney A sonucu (2026-08-30 ep2, 2026-09-11 ep5 — `notebooks/05_eval_modality_gap.ipynb`,
   point-prompted mIoU, K=8, seed=0):** SAM@RGB 0.8185 (tavan) · SAM@gri 0.7656 ·
   SAM+LoRA(ep2)@gri 0.7955 (%57) · **SAM+LoRA(ep5, tam 5000 maske)@gri 0.8010 (%67)**.
   Modalite açığı +0.0529. "Uzun eğitim kapatmayı artırır" öngörüsü doğrulandı
@@ -155,7 +155,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
 - **Aşama 0 çok-metrik doğrulaması (20.10.2026):** 1000 val görüntüsü / 7.861 bölge,
   22 konfigürasyon, 4 metrik (mIoU/mDice/Boundary-IoU/AP@[.50:.95]). ep7: açığın
   %70-75'i dört metrikte de kapalı; ep20 − ep7 = +0.002 (gürültü) → **ep7 kararı
-  geçerli**. Ham veri: `meeting2/soru1a_metrikler/coklu_metrik_n1000.json`.
+  geçerli**. Ham veri: `experiments/01_modality_gap/coklu_metrik_n1000.json`.
   Not: gece koşusu Mac uyutulunca dondu; ara-kayıt + resume sayesinde 14/22 dilim
   korundu, kalan 8 dilim yeniden başlatmayla tamamlandı.
 - **Aşama 0 epoch taraması (16.10.2026):** LoRA 20 epoch'a uzatıldı; 20 checkpoint'in
@@ -163,7 +163,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   alt kümede RGB 0.8105 / gri 0.7681). Eğri: ep1 0.7912 → ep5 0.8032 → **zirve ep7
   0.8055 (açığın %88'i)** → sonrası 0.794–0.805 bandında plato/salınım, kalıcı kazanç yok.
   Karar: **daha fazla eğitim gereksiz; adaptasyon ~5–7 epoch'ta doyuyor.** Grafik:
-  `meeting2/soru1a_metrikler/unnecessary/epoch_miou_egrisi.png`. 500-görüntülük doğrulama: ep5 0.8010 · ep7 0.8027 ·
+  `experiments/01_modality_gap/core/epoch_miou_egrisi.png`. 500-görüntülük doğrulama: ep5 0.8010 · ep7 0.8027 ·
   ep20 0.8028 (±0.002, plato teyit). **Resmî gri-SAM checkpoint'i: ep7** — tam protokolde
   açığın %70'ini kapatıyor. Tam yöntemde (mask₁ + kapalı-döngü gri dal) ep7 kullanılacak.
   Hocanın tarifi (aynı prompt iki dala, soft-vs-soft, gri dal = LoRA'lı SAM) üçüncü
@@ -172,7 +172,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   Yorum: kapalı döngü ≈ pseudo-GT — loss GT renkli görüntü olmadan da çalışıyor;
   **ana formülasyon önerisi: kapalı döngü**, pseudo-GT "oracle üst sınırı" ablasyonu.
   LPIPS bedeli iki varyantta da +0.02 civarı (λ=0.02 denemesi hâlâ açık uç).
-- **Deney C sonucu (10.09.2026, `train_colorization_ablation.ipynb`, Colab T4):**
+- **Deney C sonucu (10.09.2026, `notebooks/08_colorization_ablation.ipynb`, Colab T4):**
   5000 COCO train, 256², U-Net ~7.8M (Y→CbCr), 5 epoch, aynı seed/init/veri sırası,
   λ=0.05. Tablo (val, orijinal SAM, Deney A/B protokolü):
   GT-256 tavanı 0.7200 · Gri-256 0.6471 (PSNR 27.52 / LPIPS 0.2217) ·
@@ -189,7 +189,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   PSNR'ının modellerden yüksek olması PSNR'ın bilinen renklendirme tuzağı (desatüre
   tahmin MSE-güvenli) — metrik argümanına ek kanıt. Eğitim eğrileri: consistency loss
   0.52→~0.39, chroma MSE farkı ~%10 sabit.
-- **Deney B sonucu (`eval_bleeding_sensitivity.ipynb`, 500 val görüntüsü / 3923 bölge,
+- **Deney B sonucu (`notebooks/06_eval_bleeding_sensitivity.ipynb`, 500 val görüntüsü / 3923 bölge,
   K=8, seed=0, orijinal SAM):** Bleeding yarıçapı arttıkça mIoU monoton düşüyor:
   r=0→0.8185, r=2→0.8047, r=4→0.7645, r=8→0.7245, r=16→0.6955, r=32→0.6905.
   Eşit-PSNR'lı taşmasız kontrol (global chroma shift) neredeyse sabit:
@@ -207,7 +207,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   sonucuna göre LoRA'nın yöntemden çıkarılması gündeme gelebilir. Literatüre CCC++
   ve Ogura–Ikehara eklenecek.
 - **Colab bellek/kesinti önlemleri (2026-08-17):** T4'te (15 GB) 1024px ViT-B backward
-  OOM verdiği için `train.ipynb` eğitim hücresi güncellendi: `BATCH_SIZE=1` +
+  OOM verdiği için `notebooks/03_sam_lora_finetune.ipynb` eğitim hücresi güncellendi: `BATCH_SIZE=1` +
   `ACCUM_STEPS=2` (efektif batch 2, öncekiyle eşdeğer), CUDA'da fp16 AMP
   (`GradScaler`), `GRAD_CHECKPOINT=True` (encoder blokları `torch.utils.checkpoint`,
   `use_reentrant=False`; `encode_image` helper'ı), konfigürasyon hücresinde
@@ -219,12 +219,12 @@ gerekirse yanına kısa bir not / tarih eklenir.
   Yol API'si pathlib'den düz string + `os` fonksiyonlarına çevrildi (kullanıcı tercihi).
 - **MPS float64 workaround (2026-07-26):** SAM'in `ResizeLongestSide.apply_coords`'u
   koordinatları float64'e çeviriyor ve MPS float64 desteklemediği için
-  `SamAutomaticMaskGenerator` hata veriyordu. `sam_pseudo_gt_mask_extraction.ipynb`'nin
+  `SamAutomaticMaskGenerator` hata veriyordu. `notebooks/02_sam_pseudo_gt_masks.ipynb`'nin
   konfigürasyon hücresine float32'ye zorlayan bir monkey-patch eklendi. SAM'i MPS'te
   kullanan gelecekteki notebook'larda da (ör. LoRA eğitimi) aynı patch gerekebilir.
-  (Not: `train.ipynb` bu patch'e ihtiyaç duymuyor — `SamAutomaticMaskGenerator` yerine
+  (Not: `notebooks/03_sam_lora_finetune.ipynb` bu patch'e ihtiyaç duymuyor — `SamAutomaticMaskGenerator` yerine
   prompt'lar doğrudan float32 tensor olarak veriliyor.)
-- **Aşama 0 eğitim tasarımı (2026-08-04):** `train.ipynb` bölüm 2–5 tamamlandı.
+- **Aşama 0 eğitim tasarımı (2026-08-04):** `notebooks/03_sam_lora_finetune.ipynb` bölüm 2–5 tamamlandı.
   Hizalama loss'u, değişken bölge-id'li region map üzerinde doğrudan CE yerine
   **point-prompted BCE + Dice** olarak kuruldu: her görüntüden K=8 bölge örneklenir,
   bölge içinden rastgele bir nokta prompt'uyla donmuş decoder'dan maske alınır ve
@@ -237,7 +237,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   checkpoint'i (`sam_vit_b_gray_merged.pth`) üretilir. Kod, notebook dışı birim
   testlerle doğrulandı (LoRA init/merge eşdeğerliği, prompt örnekleme, maske
   hizalama, decoder API); eğitim henüz koşulmadı.
-- **Aşama 0 iyileştirme denemeleri — `gray_lr` (01.11.2026, `fine_tune_SAM.ipynb`, Colab T4):**
+- **Aşama 0 iyileştirme denemeleri — `gray_lr` (01.11.2026, `notebooks/04_sam_lora_variants.ipynb`, Colab T4):**
   LR 2e-4 + 100 adım warmup + cosine, r=4, K=8, ACCUM=2 (eski `gray` serisinden tek fark
   LR düzeni). Plan 8 epoch idi; ep6 ortasında Colab koptu, ep5'ten resume edilip seri
   **10 epoch'a uzatıldı** → hibrit schedule: ep1–5 8-epoch cosine, ep6–10 10-epoch
@@ -249,11 +249,11 @@ gerekirse yanına kısa bir not / tarih eklenir.
   Notebook düzeltmesi: resume'da LR schedule artık kalınan adımdan sürüyor (warmup tekrarlanmıyor).
 - **Aşama 0 denemeleri devam (05.11.2026):** `gray_sinyal` (K=12, ACCUM=4) ve `gray_r8`
   (r=8) 10'ar epoch tamamlandı; `gray_aug` (r8 + hflip + gri jitter) başladı. Ayrıntı ve
-  mini-val sayıları: `training_experiments.txt`. `fine_tune_SAM.ipynb`'de `augment()`
+  mini-val sayıları: `docs/lora_training_log.txt`. `notebooks/04_sam_lora_variants.ipynb`'de `augment()`
   düzeltildi (çevirme/jitter yalnızca geçerli bölgede; eski hali dikey görüntülerde
   padding'i sola taşıyıp loss kırpımını bozuyordu). Resmî protokol ölçümü (gray_lr /
   gray_sinyal / gray_r8 / gray_aug) checkpoint'ler indirilince yapılacak.
-- **Resmî LoRA karşılaştırma notebook'u (18.11.2026):** `eval_lora_karsilastirma.ipynb` (Colab).
+- **Resmî LoRA karşılaştırma notebook'u (18.11.2026):** `notebooks/07_eval_lora_comparison.ipynb` (Colab).
   5 seri × tüm epoch'lar (gray 20 @ checkpoints_v1, diğerleri 10'ar @ checkpoints) + RGB/gri
   referans = 62 konfigürasyon; coklu_metrik protokolüyle birebir (100 görüntüde eski
   taramayla fark ~1e-7). Konfigürasyon başına JSON → kaldığı yerden devam; analiz: özet
@@ -298,7 +298,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   kayması, bant kaydırma (A′ ikizi). Elenenler: halka, sınır-bandı alt-örnekleme (literatürde yok,
   2×2'de fazlalık, 35 dB tavan), kromatik aberasyon, doygunluk. Guided-filter A probe'da 35–44 dB
   tavanına takıldığı için A′'ye çevrildi. Doz: hedef PSNR `{42,38,34,30,26}` dB ikili aramayla.
-  Gerekçelerin tamamı: `meeting5/duyarlilik_secicilik_v2/README.md` → "Üreteç ve kontrol seti
+  Gerekçelerin tamamı: `experiments/07_dose_ladder/README.md` → "Üreteç ve kontrol seti
   kararı". Script'ler henüz eski tasarımda; tam koşu başlatılmadı.
 
 - **Eşleşmiş-doz testi tez/makale değerlendirmesi (20.11.2026):** meeting5 bölge-bazlı tasarım (3 taşma +
@@ -325,7 +325,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   Zhang negatifi limitasyon, insan çalışması gelecek iş.
 
 - **Meeting 5 — eşlenmiş-doz ayırt etme sonucu, 34 dB, 458 bölge (20.11.2026):** bölge-bazlı yeni set
-  (3 taşma + 4 kontrol), 74 dk MPS (~10 s/bölge), çıktı `meeting5/duyarlilik_secicilik_v2/
+  (3 taşma + 4 kontrol), 74 dk MPS (~10 s/bölge), çıktı `experiments/07_dose_ladder/
   eslenmis_doz_ozet.md`. **Sonuç zayıf:** SC (ikili IoU) taşmalı kopyayı kontrolden %62–68 oranında
   daha bozuk sayıyor (GA 50'nin üstünde) ama eşleşmiş Cohen d ≈ 0; orijinale göre ΔSC ±0.008 — 34 dB
   SAM için hasar değil. LPIPS global taşmaları %82–100 ayırıyor (değişim miktarı, taşma değil) ama
@@ -364,7 +364,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   (bölge kaybolur) ile kaba-hata duyarlılığını göster; (c) metrik iddiasını küçült, Deney C'nin
   eğitim-içi sonucuna dayan; bağımsız segmentör ve insan testini bu karardan sonra planla.
 - **Deney B ile meeting5 monotonluk sonucunun karşılaştırması (23.11.2026):** Deney B (30.08.2026,
-  `eval_bleeding_sensitivity.ipynb`, 500 görüntü / 3923 bölge, K=8 nokta prompt'u, görüntü mIoU'su)
+  `notebooks/06_eval_bleeding_sensitivity.ipynb`, 500 görüntü / 3923 bölge, K=8 nokta prompt'u, görüntü mIoU'su)
   halka üreteciyle 6 kademede monoton düşüş (0.819→0.691) ve eşit-PSNR global kaymaya karşı 13×
   seçicilik vermişti; meeting5 (50 bölge, bölge-yerel, 3 yumuşak üreteç) hiçbir dozda düşüş vermedi.
   **Fark uyaranda:** halka = bölgenin ortalama chroma'sı sınırın dışına r px **sert dolgu** olarak
@@ -377,7 +377,7 @@ gerekirse yanına kısa bir not / tarih eklenir.
   Deney B atılmaz; iki sonuç yan yana konularak metriğin çalışma bölgesi tanımlanır (dünkü (b)
   seçeneğinin kanıtı). Açık soru: halka ile A′ arasında SAM'in tepki vermeye başladığı sertlik eşiği
   (ör. A′'de s küçük + genlik tam) — tek koşuyla haritalanabilir, henüz planlanmadı.
-- **Bağımsız segmentör testi, 1. tur: Mask2Former (23.11.2026):** `meeting5/bagimsiz_segmentor/`,
+- **Bağımsız segmentör testi, 1. tur: Mask2Former (23.11.2026):** `experiments/06_independent_segmentors/`,
   Deney C protokolü (ilk 100 val, K=8, SEED=0 → aynı bölge/prompt), 5 varyant, Swin-B COCO panoptic,
   13 dk MPS. Tablo (`bagimsiz_segmentor_ozet.md`):
   | model | SAM-IoU | M2F-IoU (hedef M2F@GT, SAM'siz zincir) |
@@ -423,14 +423,14 @@ gerekirse yanına kısa bir not / tarih eklenir.
   "critic'e özgü uyum" hipotezinin doğrudan testi; (c) COCO insan anotasyonu hedefli 3. okuma (nesne
   düzeyi) — yön değişmeyecek gibi, düşük öncelik. Metrik tarafı (meeting5) ve bu sonuç tutarlı: SAM
   skoru ince, SAM'e özgü değişimlere tepki veriyor; bağımsız gözlemciler bunu görmüyor.
-- **Chroma bulanıklık testi (23.11.2026, `meeting5/bagimsiz_segmentor/chroma_bulanik_sam_testi.py`):**
+- **Chroma bulanıklık testi (23.11.2026, `experiments/06_independent_segmentors/chroma_bulanik_sam_testi.py`):**
   "+SC kazancı yüksek frekanslı chroma deseni mi" sorusu. Cb/Cr Gaussian σ∈{0,2,6} px (1024), Y aynen,
   orijinal SAM. Δ(+SC−baseline): σ=0 +0.038/+0.037 → σ=2 +0.031/+0.028 → σ=6 +0.023/+0.025, hepsi GA
   sıfır dışı. **Desen hipotezi büyük ölçüde reddedildi:** ince doku silinince kazancın ~%60'ı kalıyor;
   yüksek frekanslı pay ~0.012. Kazanç düşük frekanslı yapısal bir renk düzenlemesi; SAM görüyor,
   FastSAM/M2F görmüyor. Sıradaki aday: sınırda chroma kontrastı (meeting5 bant-kaydırma bulgusuyla
   tutarlı) → Deney C çıktılarında sınır iç/dış chroma farkı ölçümü (eğitim yok). Tablo
-  `chroma_bulanik_sam_ozet.md`, general_plan.md.
+  `chroma_bulanik_sam_ozet.md`, EXPERIMENT_LOG.md.
 - **Sınır-kontrast + desatürasyon testleri (23.11.2026, `sinir_kontrast_testi.py`, `desaturasyon_testi.py`):**
   (1) +SC sınır chroma kontrastını baseline'ın 1/3'üne indiriyor (0.71 vs 2.23; GT 10.4), Δkontrast–ΔSAM
   ρ≈0 → "sınır vurgusu" hipotezi ters yönde reddedildi; +SC sınır çevresinde renksizleşiyor, %15 daha
@@ -441,27 +441,27 @@ gerekirse yanına kısa bir not / tarih eklenir.
   (gri-1024 = 0.768). **Gri-256 yeniden ölçüldü (`gri256_referans.py`):** baseline − gri-256 =
   SAM −0.030, M2F −0.021, FastSAM pseudo-GT −0.026, FastSAM en-iyi −0.028, FastSAM SAM'siz zincir
   −0.003 → "baseline gri altında" küçülerek kalıyor (eski 0.08–0.16 farklar çözünürlük yapaylığı);
-  SAM'de +SC gri-256'nın üstüne çıkıyor, bağımsız segmentörlerde çıkamıyor. Ayrıntı: general_plan.md.
-- **Zhang ECCV16 çıktılarında problem kanıtı (23.11.2026, `meeting5/bagimsiz_segmentor/zhang_segmentor_testi.py`):**
+  SAM'de +SC gri-256'nın üstüne çıkıyor, bağımsız segmentörlerde çıkamıyor. Ayrıntı: EXPERIMENT_LOG.md.
+- **Zhang ECCV16 çıktılarında problem kanıtı (23.11.2026, `experiments/06_independent_segmentors/zhang_segmentor_testi.py`):**
   aynı 100 val / 786 bölge; Zhang − gri-1024: SAM −0.038 [−0.051, −0.026], M2F SAM'siz zincir −0.032
   [−0.052, −0.013], FastSAM SAM'siz zincir −0.063 [−0.089, −0.037], FastSAM en-iyi −0.046. Güçlü
   renklendirici gri girişin altına düşüyor, üç segmentörde anlamlı → "otomatik renklendirme nesne
   yapısını bozar" bulgusu gerçek modelle ve SAM'den bağımsız kanıtlı; makalenin problem analizi
-  bölümü bunun üstüne kurulur. Tablo: `zhang_segmentor_ozet.md`, general_plan.md.
+  bölümü bunun üstüne kurulur. Tablo: `zhang_segmentor_ozet.md`, EXPERIMENT_LOG.md.
 
-- **25.11.2026 — Tam tasarım (maske girişi + ızgara loss) Colab koşusu, üç segmentör:** `train_full_design.ipynb`
+- **25.11.2026 — Tam tasarım (maske girişi + ızgara loss) Colab koşusu, üç segmentör:** `notebooks/10_full_design_v1.ipynb`
   (T4, 5 epoch, λ=0.05) → `checkpoints/full_design/unet_full_{mse,sc}.pth`. Loss etkisi (full_sc − full_mse,
   100 val / 786 bölge): SAM +0.025 [+0.015, +0.034] anlamlı; M2F SAM'siz +0.006 [−0.006, +0.018] p=0.11;
   FastSAM SAM'siz +0.008 [−0.015, +0.036] ns → **kriter karşılanmadı, kazanç yine SAM'e özgü.** Maske girişi
   tek başına (full_mse − baseline): FastSAM −0.024 anlamlı negatif, doygunluk 0.23→0.18. PSNR full_sc 23.88 >
   full_mse 23.72 > baseline 23.39. Taban testi (`loss_tabani_testi.py`): loss GT-RGB'de 0.456, gri 0.441,
   full_sc 0.519, baseline 0.569 → loss'un ~%80'i indirilemez (LoRA gri dal ≠ orijinal SAM); eğitimde loss
-  0.51→0.50 kalmasının nedeni bu. Sıradaki: iki uçta aynı SAM + λ=0.2 (to-do C6). Tablolar: general_plan.md.
+  0.51→0.50 kalmasının nedeni bu. Sıradaki: iki uçta aynı SAM + λ=0.2 (TODO C6). Tablolar: EXPERIMENT_LOG.md.
 - **25.11.2026 — Loss'un yapısal kusuru + v2 notebook:** taban seçenekleri testi (`loss_tabani_secenekler.py`):
   hedef gri görüntüden geldiğinde loss gri girişte GT'den düşük (iki uçta LoRA: 0.20 vs 0.29; v1: 0.45 vs 0.46)
   → README'deki CE(mask1, mask2) "renklendirme" değil "SAM'e gri görün" ödüllendiriyor; soluklaşma ve SAM'e
-  özgü kazançla tutarlı. Düzeltme: eğitim hedefi orijinal SAM @ GT-RGB (gri 0.53 > GT taban). `train_full_design_v2.ipynb`
-  (`full_pgt`, λ=0.05, giriş aynı, kontrol v1 full_mse) hazır, kuru test geçti; Colab'da koşulacak (to-do C6).
+  özgü kazançla tutarlı. Düzeltme: eğitim hedefi orijinal SAM @ GT-RGB (gri 0.53 > GT taban). `notebooks/11_full_design_v2.ipynb`
+  (`full_pgt`, λ=0.05, giriş aynı, kontrol v1 full_mse) hazır, kuru test geçti; Colab'da koşulacak (TODO C6).
 - **26.11.2026 — Tam tasarım v2 (hedef GT'den SAM maskesi) sonucu:** `unet_full_pgt.pth`; loss etkisi (v2 − kontrol, 100 val):
   SAM +0.017 [+0.007, +0.027]; M2F SAM'siz +0.012 [−0.004, +0.029] p=0.11 (%66 görüntüde >0);
   **FastSAM SAM'siz +0.025 [+0.003, +0.052]** p=0.07 — ilk kez SAM dışı zincirde GA > 0; FastSAM nokta/en-iyi ns negatif.
@@ -475,20 +475,20 @@ gerekirse yanına kısa bir not / tarih eklenir.
   (100'de alt sınır +0.001 idi; kriter artık net); FastSAM SAM'siz +0.001 [−0.007,+0.008], seed 1 yine −0.019 → gürültü değil
   seed'e bağlı, "nötr"; FastSAM nokta/en-iyi −0.013 (GA<0); ΔPSNR −0.18 dB, ΔLPIPS +0.018. Hazırlık: val sınır haritası
   önbelleği 300'e tamamlandı (piksel farkı 0); ölçüm scriptleri yalnız eksik modelleri hesaplar; ultralytics FastSAM
-  son-işlem kusuru yamalandı. Bkz. general_plan 05.12, `tam_tasarim_seed_ozet.md`.
+  son-işlem kusuru yamalandı. Bkz. EXPERIMENT_LOG 05.12, `tam_tasarim_seed_ozet.md`.
 - **06.12.2026 — Luminans katmanlama (metrik doğrulaması kontrolü):** "bölge seçimi yanlı, eş-luminanslı sınırlarda metrik taşmayı görür"
   hipotezi mevcut merdiven verisiyle sınandı (458 bölge 34 dB çeyrekler; 50 bölge 5 doz medyan). SC hiçbir katmanda düşmüyor,
   Spearman |ρ| ≤ 0.15; bant kaydırma şişmesi düşük luminans çeyreğinde 5× (bIoU +0.099). Tek zayıf sinyal bIoU+alt-örn.+26 dB+düşük
-  luminans (−0.091, n=25, monoton değil). Çerçeve değişmedi. `meeting5/duyarlilik_secicilik_v2/luminans_katman_ozet.md`, general_plan 06.12.
+  luminans (−0.091, n=25, monoton değil). Çerçeve değişmedi. `experiments/07_dose_ladder/luminans_katman_ozet.md`, EXPERIMENT_LOG 06.12.
 - **07.12.2026 — G3 Boundary-IoU (300 val, 3 seed):** v2 − kontrol bIoU +0.018 [+0.014,+0.022] = bölge IoU kazancıyla aynı;
   bölge düzeyi Spearman +0.95. SAM nokta-maske hatası bütün-bölge hatası, sınır kayması değil → kazanç "nesne maskesini koruma",
-  "keskin sınır" değil. bIoU ana tabloya eklenmez. `biou_olcum.py`, `biou_ozet.md`, general_plan 07.12.
+  "keskin sınır" değil. bIoU ana tabloya eklenmez. `biou_olcum.py`, `biou_ozet.md`, EXPERIMENT_LOG 07.12.
 - **07.12.2026 — Maskesiz ablasyon (nomask, 300 val, seed 42):** giriş yalnız Y + SC v2 loss, kazanç maskeli v2 ile aynı
   (SAM +0.025, M2F SAM'siz +0.014, GA>0); maske girişinin etkisi her metrikte sıfırı kapsıyor (MSE ve SC altında). Kazanç tamamen
   loss'tan; LoRA-gri-SAM giriş kılavuzu gereksiz → yöntem sadeleşti (giriş Y, critic orijinal SAM, hedef GT). LoRA Aşama 0 analiz
-  bölümünde kalır. `tam_tasarim_ozet.md` (maskesiz satırları), `loss_tabani_ozet.md`, general_plan 07.12 nomask.
-- **08.12.2026 — İlerleme raporu düzeltmeleri ve doğrulama ekleri (`rapor/duzeltmeler/`):** ana rapor değiştirilmedi;
-  düzeltmeler `rapor/duzeltmeler/duzeltmeler.tex/.pdf`, script'ler `analiz/`, çıktılar `cikti/` (yazıcı dosya varsa hata verir).
+  bölümünde kalır. `tam_tasarim_ozet.md` (maskesiz satırları), `loss_tabani_ozet.md`, EXPERIMENT_LOG 07.12 nomask.
+- **08.12.2026 — İlerleme raporu düzeltmeleri ve doğrulama ekleri (`report/corrections/`):** ana rapor değiştirilmedi;
+  düzeltmeler `report/corrections/corrections.tex/.pdf`, script'ler `analiz/`, çıktılar `cikti/` (yazıcı dosya varsa hata verir).
   Özet: (1) Seed havuzu GA'sı bağımsız sayılmıştı; görüntü-küme GA ile 300 görüntüde M2F +0.015 [+0.008,+0.023], Holm p=1.8e-5
   (ayakta); 100 görüntüde M2F GA [−0.002,+0.021] → 04.12 kararı düzgün GA ile karşılanmıyordu. (2) v1 (gri hedef) 300 görüntüde
   M2F'de de anlamlı (+0.014); v2 − v1 anlamsız → "kusur düzeltmesi" anlatısı TERSİNE; SAM dışı kazancı büyük olasılıkla ızgara
@@ -509,29 +509,34 @@ gerekirse yanına kısa bir not / tarih eklenir.
   gri/pGT hedefli SC (Deney C, v1) insan maskesinde ZARAR (−0.03…−0.06, anlamlı); v2 3 seed havuzu çözülebilir instance'larda
   +0.010 [+0.003,+0.017], tümünde 0; baseline − gri-256 COCO'da +0.020 (pGT'de −0.029) → 'gri altına düşme' problem analizi
   pGT protokolüne bağlı. İki protokol görüntü düzeyinde ilişkisiz (ρ≈0). Birincil metrik insan anotasyonu hedefli olmalı.
-  `coco_bolge_olcum.py`, `coco_bolge_ozet.md`, general_plan 08.12 I6+I7. Zhang'ı COCO ile yeniden ölçmek I9.
+  `coco_bolge_olcum.py`, `coco_bolge_ozet.md`, EXPERIMENT_LOG 08.12 I6+I7. Zhang'ı COCO ile yeniden ölçmek I9.
 - **08.12.2026 — I7d CDR (SAM'siz taşma metriği, 300 val, 1024):** v2 − kontrol 3 seed havuzu +0.0023 [+0.0017,+0.0029], her seed GA>0,
   maskesiz çiftte +0.0017 (doygunluk artefaktı değil); Deney C / v1 ≈ 0. GT − baseline açığı 0.024 → v2 ~%10'unu kapatıyor. Üçüncü bağımsız
-  hakem (M2F, COCO, CDR) aynı yönde: v2 küçük kazanç, eski reçeteler değil. `cdr_model_olcum.py`, `cdr_model_ozet.md`, general_plan 08.12 I7d.
+  hakem (M2F, COCO, CDR) aynı yönde: v2 küçük kazanç, eski reçeteler değil. `cdr_model_olcum.py`, `cdr_model_ozet.md`, EXPERIMENT_LOG 08.12 I7d.
 - **09.12.2026 — Seri J, kapalı döngüsüz lokal tarama (gece, M4, 00:53–05:50):** 6 eğitim (bölge loss λ=0.3/1/3, VGG, RegionUNet
   MSE, RegionUNet+bölge) + CDR/COCO/SAM+M2F ölçümü, kontrol = aynı mimari yalnız MSE. Bölge loss'u COCO'da ≈0 (yalnız pGT/CDR'de
   küçük +); VGG PSNR↑ ama SAM-IoU −0.015 (hakem kontrolü işe yaradı); **RegionUNet (pGT bölge-ortalaması enjeksiyonu) COCO
   +0.0066 / çözülebilir +0.0100 GA>0, PSNR maliyetsiz**; +bölge loss ile maskesiz MSE'ye göre çözülebilir +0.019 [+0.008,+0.030]
-  (ek katkı GA'da 0 içerir). Bölge haritası oracle (pGT); gri-SAM haritasıyla tekrar şart. `seri/ozet.md`, general_plan 09.12 Seri J.
+  (ek katkı GA'da 0 içerir). Bölge haritası oracle (pGT); gri-SAM haritasıyla tekrar şart. `experiments/08_local_series/summary.md`, EXPERIMENT_LOG 09.12 Seri J.
 - **10.12.2026 — J5, RegionUNet oracle'sız haritayla (gri-SAM LoRA ep7 AMG; 00:44–11:04):** kazanç kaldı — COCO +0.0075
   [+0.0020,+0.0137], çözülebilir +0.0089, CDR +0.0010 GA>0, PSNR −0.11 dB; oracle (+0.0066) ile aynı düzey, harita darboğaz değil.
   +bölge loss gri haritada ek pay yok (COCO +0.0006; yalnız pGT SAM-IoU +0.0127). Haritalar `dataset/*/masks_gray_lora/` kalıcı,
-  Zhang (K1) için kullanılacak. `seri/ozet.md`, general_plan 10.12 J5.
+  Zhang (K1) için kullanılacak. `experiments/08_local_series/summary.md`, EXPERIMENT_LOG 10.12 J5.
+- **13.12.2026 — Depo yeniden düzenlendi (GitHub `burakalperen/master_thesis`):** toplantı-numaralı klasörler `experiments/01..08_*`,
+  notebook'lar `notebooks/01..13_*`, Zhang portu `src/colorizers`, bulut `cloud/`, rapor `report/` (hocaya gönderilen kopya `report/sent/2026-12-13_v1/`
+  birebir), belgeler `docs/`; `to-do.md`→`TODO.md`, `general_plan.md`→`EXPERIMENT_LOG.md`, `seri/`→`experiments/08_local_series/` (egit→train_unet,
+  model→region_unet, gri_harita→gray_sam_region_maps, ozet→summarize, zhang_*→train_zhang/zhang_region/summarize_zhang, kos_*→run_*). Tüm kod/doküman
+  atıfları güncellendi; smoke testler (summarize, train_unet, train_zhang, 3 ölçüm script'i, istatistik, rapor ve corrections derlemesi) geçti.
 - **13.12.2026 — K0/K1 hazırlık:** RunPod (EU-RO-1, volume `tez` 30 GB, S3 anahtarı `.runpod_env`) seçildi; Zhang tabanı kodu yazıldı ve
-  lokalde smoke edildi: `seri/zhang_model.py` (Lab torch, 313-kutu loss + yeniden dengeleme, bölge enjeksiyonu model8 256-kanal, medyan,
-  renklilik), `seri/zhang_egit.py` (kontrol/rehber/hakem; hakem = v2 SC loss, SAM checkpointing), ölçüm script'inde `zhang/` ve
-  `post/zhang_median` dalı + pq[2] renklilik, `seri/zhang_ozet.py`, `bulut/kurulum.sh`, `bulut/kos_k1.sh` (SMOKE=1 modu), `seri/bulut_yukle.sh`,
-  `seri/bulut_indir.sh`; yollar `TEZ_BASE` ortam değişkeninde. Loss ölçeği: Zhang ≈4,5, SC ≈0,66 → hakem λ=1 ve 5. Hakem adımı MPS'te 7 dk
-  (lokalde koşulmaz). Renklilik: GT 40–60, maskesiz MSE 15–17, Zhang 26–35 (sepya teşhisi sayıyla). Ön-kayıtlı kriter to-do K1'de.
+  lokalde smoke edildi: `experiments/08_local_series/zhang_region.py` (Lab torch, 313-kutu loss + yeniden dengeleme, bölge enjeksiyonu model8 256-kanal, medyan,
+  renklilik), `experiments/08_local_series/train_zhang.py` (kontrol/rehber/hakem; hakem = v2 SC loss, SAM checkpointing), ölçüm script'inde `zhang/` ve
+  `post/zhang_median` dalı + pq[2] renklilik, `experiments/08_local_series/summarize_zhang.py`, `cloud/setup.sh`, `cloud/run_k1.sh` (SMOKE=1 modu), `cloud/upload.sh`,
+  `cloud/download.sh`; yollar `TEZ_BASE` ortam değişkeninde. Loss ölçeği: Zhang ≈4,5, SC ≈0,66 → hakem λ=1 ve 5. Hakem adımı MPS'te 7 dk
+  (lokalde koşulmaz). Renklilik: GT 40–60, maskesiz MSE 15–17, Zhang 26–35 (sepya teşhisi sayıyla). Ön-kayıtlı kriter TODO K1'de.
 - **10–13.12.2026 — J6 3 seed + K5 test-zamanı baseline:** enjeksiyon (gri-SAM harita) 3 seed havuzunda COCO +0.0056 [+0.0022,+0.0095],
   çözülebilir +0.0092 ✓; CDR/M2F sıfır. Eğitimsiz bölge medyanı (aynı harita) çözülebilir +0.025, M2F +0.009 → eğitilmiş enjeksiyonu geçiyor.
   Sepya MSE tabanında tavan; held-out ve K4 lokalde iptal, lokal seri kapatıldı. Rapor §6 Seri J güncellendi, başa "Kısa özet" bölümü ve
-  §1 tek-SAM başlangıç tasarımı eklendi (13.12). Sıradaki: K0 GCP + K1 Zhang (4 satırlı tablo). general_plan 10.12 J6/K5.
+  §1 tek-SAM başlangıç tasarımı eklendi (13.12). Sıradaki: K0 GCP + K1 Zhang (4 satırlı tablo). EXPERIMENT_LOG 10.12 J6/K5.
 - **09.12.2026 — v3 ölçümü (SC tam batch, ızgara/bölge prompt; Colab checkpoint'leri, lokal ölçüm 18:42–19:22):** SAM-IoU +0.024/+0.036
   ama M2F +0.010/+0.012 (v2 +0.019'dan küçük), CDR +0.0025 (v2 ile aynı), COCO insan maskesi −0.016/−0.030 (GA 0 dışlıyor, v2'den kötü).
-  Sinyali büyütmek kazancı SAM'e özgü yapıyor; loss yolu kapandı (H1/H2 [x], H3/H8 iptal). general_plan 09.12 v3.
+  Sinyali büyütmek kazancı SAM'e özgü yapıyor; loss yolu kapandı (H1/H2 [x], H3/H8 iptal). EXPERIMENT_LOG 09.12 v3.

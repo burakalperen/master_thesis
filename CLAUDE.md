@@ -31,37 +31,45 @@ modelin ürettiği `x_rgb_estimated`'dan çıkarılır. Aksi halde CE teriminden
 modeline gradyan akmaz. SAM üzerinden backprop yapılmaz (deterministik fonksiyon gibi
 kullanılır); yalnızca colorization modeli eğitilebilir.
 
-## Depo Yapısı
+## Depo Yapısı (13.12.2026 düzeni)
 
 | Yol | Açıklama |
 |---|---|
-| `README.md` | Yöntemin tam açıklaması |
-| `PROGRESS.md` | Yapılanlar ve yapılacaklar listesi (güncel tutulur) |
-| `to-do.md` | Güncel iş listesi, kolaydan zora (A–F blokları); takip burada |
-| `general_plan.md` | Deney kayıtları: her denemenin kısa sonucu ve eski sorulara cevaplar (liste tutmaz) |
-| `utils/data.ipynb` | Veri hazırlama: `raw_dataset/` → `dataset/{train,val}/{rgb,gray}/` |
-| `utils/sam_pseudo_gt_mask_extraction.ipynb` | x_rgb'den pseudo-GT SAM maskesi çıkarımı → `dataset/{train,val}/masks/` |
-| `train.ipynb` | Aşama 0 eğitim notebook'u (SAM LoRA fine-tuning) |
-| `fine_tune_SAM.ipynb` | Aşama 0 LoRA iyileştirme serisi (gray_lr/sinyal/r8/aug); kayıt `training_experiments.txt` |
-| `eval_modality_gap.ipynb`, `eval_bleeding_sensitivity.ipynb`, `train_colorization_ablation.ipynb` | Deney A / B / C notebook'ları |
-| `meeting.md`, `meeting2.md` | Hocaya sunulan toplantı notları (10.09 ve 16.10.2026) — sonuç tabloları burada |
-| `meeting2/soru*/` | Toplantı 2 sorularının script + JSON + PNG çıktıları (her klasörde README) |
-| `meeting4/` | Metrik doğrulaması v2: 2AFC, CDR, bozulma kataloğu, Zhang gerçek-taşma hasadı (README var) |
-| `training_experiments.txt` | LoRA deneme günlüğü (ayarlar, epoch sonuçları) |
-| `sam_vit_b_01ec64.pth` | SAM ViT-B checkpoint (~375 MB) |
-| `raw_dataset/` | Ham COCO 2017 verisi: `train2017/`, `val2017/`, zip arşivleri |
-| `dataset/` | Hazırlanan çiftler: `{train,val}/{rgb,gray}/` (+ `masks/`) |
-| `documents/` | Araştırma raporu ve sunum PDF'leri (yöntemin arka planı) |
+| `README.md` | Yöntemin açıklaması + depo haritası |
+| `PROGRESS.md` | Yapılanlar / notlar (tarihli kayıt; tamamlanan işi burada işaretle) |
+| `TODO.md` | Güncel iş listesi (bloklar A–K); takip burada |
+| `EXPERIMENT_LOG.md` | Deney kayıtları: her denemenin sonucu ve okuması (liste tutmaz) |
+| `notebooks/01..13_*.ipynb` | Colab notebook'ları, kronolojik: veri hazırlama (01), pseudo-GT maske (02), SAM LoRA (03–04), Deney A/B (05–06), LoRA kıyas (07), Deney C (08), v2 (09), tam tasarım v1/v2/nomask/v3 (10–13) |
+| `src/colorizers/` | Zhang ECCV16 PyTorch portu (richzhang/colorization) |
+| `experiments/01_modality_gap/` | Toplantı 2 soru 1: epoch taraması, 1000 görüntü çok-metrik; `core/sam_lora_core.py` = ortak çekirdek (veri yükleyici, SAM+LoRA, prompt protokolü; `ev` modülü) |
+| `experiments/01b_modality_gap_figures/` | Soru 1 görselleri (png'ler git dışı) |
+| `experiments/02_loss_gradient/` | Soru 2a: loss differentiable mı (birim test, gradyan haritası, negatif kontrol); `gradyan_birim_testi.py` = U-Net sınıfı + `gt` modülü |
+| `experiments/03_loss_stability/` | Soru 2b: öğrenme eğrileri |
+| `experiments/04_metric_case_study/` | Soru 3: vaka incelemesi, CDR (`cdr_ve_coklu_kontrol_degerlendirme.py` = `cd` modülü), sentetik bleeding üreteçleri |
+| `experiments/05_metric_validation_v2/` | Metrik doğrulaması v2: 2AFC, bozulma kataloğu, Zhang gerçek-taşma hasadı (README var) |
+| `experiments/06_independent_segmentors/` | Bağımsız segmentör testi ve TÜM model ölçümleri: `bagimsiz_segmentor_olcum.py` (`bo`: model kaydı, SAM/M2F), `coco_bolge_olcum.py`, `cdr_model_olcum.py`, `*_istatistik.py`; sonuç JSON/md'ler burada |
+| `experiments/07_dose_ladder/` | Doz merdiveni (yumuşak sentetik taşma, eşit-PSNR kontroller) |
+| `experiments/08_local_series/` | Lokal eğitim serisi: `train_unet.py` (Seri J U-Net), `region_unet.py`, `gray_sam_region_maps.py` (J5 haritaları), `summarize.py`→`summary.md`; Zhang K1: `train_zhang.py`, `zhang_region.py`, `summarize_zhang.py`; zincirler `run_*.sh`; `log/`, `backup/` git dışı |
+| `cloud/` | RunPod: `setup.sh` (pod kurulum), `run_k1.sh` (K1 zinciri), `upload.sh` / `download.sh` (S3 sync; anahtar `.runpod_env`, git dışı) |
+| `report/` | `progress_report.tex/pdf` (ilerleme raporu), `fig/`, `make_output_panels.py`, `corrections/` (düzeltme analizleri), `sent/<tarih>/` (hocaya gönderilen kopyalar, dokunma) |
+| `docs/` | `meetings/` (toplantı notları), `background/` (ön rapor/sunum PDF), `writeups/`, `literature/`, `publication_plan.md`, `lora_training_log.txt` |
+| `checkpoints/` (git dışı) | `sam_lora_gray_epoch*.pth`, `full_design/`, `seri/`, `zhang/` |
+| `dataset/` (git dışı) | `{train,val}/{rgb,gray,masks,masks_gray_lora,sam_gray_edges}/` |
+| `raw_dataset/` (git dışı) | Ham COCO 2017: `train2017/`, `val2017/`, `annotations_dl/` |
+| `sam_vit_b_01ec64.pth` (git dışı) | SAM ViT-B checkpoint (~375 MB) |
+
+Yol kuralı: script'ler kökü `TEZ_BASE` ortam değişkeninden (yoksa lokal sabit yol) alır; bulutta `TEZ_BASE=/workspace/master`.
+Script'ler birbirini `importlib` ile göreli yoldan yükler; klasör taşırken derinliği koru.
 
 ## Çalışma Ortamı ve Kurallar
 
-- Kod **Jupyter notebook'larda** (PyTorch). Yeni kod eklerken mevcut notebook yapısına uy.
+- Eğitim notebook'ları Colab'da (`notebooks/`), ölçüm/analiz script'leri lokalde (`experiments/`), GPU işleri RunPod'da (`cloud/`). Yeni kod eklerken ilgili deney klasörüne koy; os.path kullan (pathlib yok).
 - `raw_dataset/train2017/` ~118k görüntü içerir — bu dizinde toplu listeleme/tarama
   yapma, örnek gerekirse birkaç dosya ile yetin.
 - Büyük dosyaları (`.pth`, `.zip`, COCO dizinleri) asla silme veya taşıma.
 - Bu dizin bir git deposudur (13.12.2026'dan beri): uzak depo `github-burak:burakalperen/master_thesis` (kişisel hesap, SSH alias
   `github-burak`; şirket anahtarını kullanma). Veri, ağırlık, önbellek ve `.runpod_env` `.gitignore` ile dışarıda; yalnız kod, notebook,
-  kısa belgeler, rapor ve küçük sonuç dosyaları gider. `rapor/hocaya_gönderilen/` hocaya gönderilen kopyadır, dokunma; tex'i `rapor/fig/`
+  kısa belgeler, rapor ve küçük sonuç dosyaları gider. `report/sent/2026-12-13_v1/` hocaya gönderilen kopyadır, dokunma; tex'i `report/fig/`
   ile derlenir, yolu değiştirme. Commit/push yalnız kullanıcı isteyince.
 - Kullanıcıyla iletişim dili: **Türkçe**.
 - Bir görev tamamlandığında `PROGRESS.md`'deki checklist'i güncelle (`- [ ]` → `- [x]`);
