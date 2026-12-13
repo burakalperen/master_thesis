@@ -69,8 +69,8 @@ Script'ler birbirini `importlib` ile göreli yoldan yükler; klasör taşırken 
 - Büyük dosyaları (`.pth`, `.zip`, COCO dizinleri) asla silme veya taşıma.
 - Bu dizin bir git deposudur (13.12.2026'dan beri): uzak depo `github-burak:burakalperen/master_thesis` (kişisel hesap, SSH alias
   `github-burak`; şirket anahtarını kullanma). Veri, ağırlık, önbellek ve `.runpod_env` `.gitignore` ile dışarıda; yalnız kod, notebook,
-  kısa belgeler, rapor ve küçük sonuç dosyaları gider. `report/sent/2026-12-13_v1/` hocaya gönderilen kopyadır, dokunma; tex'i `report/fig/`
-  ile derlenir, yolu değiştirme. Commit/push yalnız kullanıcı isteyince.
+  kısa belgeler, rapor ve küçük sonuç dosyaları gider. `report/sent/<tarih>_vN/` hocaya gönderilen kopyalardır (v1: ilk e-posta, teslim edilemedi; v2: 13.12 akşam gönderilen, tex+pdf+fig
+  kendi içinde derlenir), dokunma. Commit/push yalnız kullanıcı isteyince.
 - Kullanıcıyla iletişim dili: **Türkçe**.
 - Bir görev tamamlandığında `PROGRESS.md`'deki checklist'i güncelle (`- [ ]` → `- [x]`);
   önemli kararları ve deney sonuçlarını aynı dosyanın "Notlar" bölümüne ekle.
