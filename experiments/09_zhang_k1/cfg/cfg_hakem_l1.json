@@ -1,0 +1,16 @@
+{
+ "tag": "hakem_l1",
+ "arch": "zhang",
+ "mode": "hakem",
+ "lam": 1.0,
+ "n_sc": 4,
+ "lr": 1e-05,
+ "epochs": 5,
+ "seed": 42,
+ "batch": 8,
+ "region_dir": null,
+ "pretrained": true,
+ "bn": "frozen",
+ "loss": "zhang313+sc",
+ "date": "2026-12-13 18:01"
+}

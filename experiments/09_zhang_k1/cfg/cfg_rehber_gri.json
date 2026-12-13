@@ -1,0 +1,16 @@
+{
+ "tag": "rehber_gri",
+ "arch": "zhang",
+ "mode": "rehber",
+ "lam": 0.0,
+ "n_sc": 0,
+ "lr": 1e-05,
+ "epochs": 5,
+ "seed": 42,
+ "batch": 8,
+ "region_dir": "masks_gray_lora",
+ "pretrained": true,
+ "bn": "frozen",
+ "loss": "zhang313+none",
+ "date": "2026-12-13 17:49"
+}

@@ -1,0 +1,15 @@
+=== EGIT kontrol Sun Dec 13 17:35:33 UTC 2026
+[kontrol] DONE
+=== EGIT rehber_gri Sun Dec 13 17:49:14 UTC 2026
+[rehber_gri] DONE
+=== EGIT hakem_l1 Sun Dec 13 18:01:15 UTC 2026
+[hakem_l1] DONE
+=== EGIT hakem_l5 Sun Dec 13 19:35:31 UTC 2026
+[hakem_l5] DONE
+=== CDR Sun Dec 13 21:08:54 UTC 2026
+=== COCO Sun Dec 13 21:32:17 UTC 2026
+=== SAMM2F Sun Dec 13 21:35:25 UTC 2026
+=== BITTI Sun Dec 13 21:46:20 UTC 2026
+Runpod config file not found, please run `runpodctl config` to create it
+API key not found
+Error: API key not found
