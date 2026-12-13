@@ -24,6 +24,8 @@
 \addcontentsline{toc}{section}{Kısa özet: bölüm bölüm}
 Rapor kronolojik ve ayrıntılıdır. Bu bölüm her başlık için üç soruya kısa cevap verir: ne yapıldı,
 neden yapıldı, ne çıktı. Başlıklar tıklanabilir; ayrıntı için ilgili bölüme gidilir.
+Kod, notebook'lar, ölçüm çıktıları ve bu rapor: \url{https://github.com/burakalperen/master_thesis}
+(klasör haritası depo README'sinde; veri ve model ağırlıkları depoda değil).
 
 \paragraph{\hyperref[sec:yontem]{§\ref{sec:yontem} Yöntem ve amaç.}}
 Dondurulmuş SAM'in renklendirme eğitiminde ``semantik hakem'' olarak kullanılması fikri ve
@@ -1618,7 +1620,8 @@ rehberi küçük kazanç verir ama basit bir son-işlemi geçmez''}. Bu da yayı
   \item \textbf{Tamamlananlar:} 300 val ölçümü (05.12); giriş kılavuzu ablasyonu (07.12, kılavuz
         gereksiz); v3 (09.12, loss yolu kapandı); Seri~J, J5 gri harita, J6 üç seed, K5 medyan baseline
         (09--11.12). Lokal sepya serisi kapatıldı.
-  \item \textbf{GPU makinesi (K0):} GCP L4; Zhang eğitimi lokalde 7{,}5 saat, L4'te $\sim$1 saat.
+  \item \textbf{GPU makinesi (K0):} RunPod (RTX 4090 sınıfı, saniye bazlı ücret, kalıcı disk); kurulum ve
+        koşu script'leri \texttt{cloud/}. Zhang hakem satırı lokalde (MPS) adım başına 7 dk, 4090'da $\sim$3 s.
   \item \textbf{Zhang ECCV16 fine-tune, dört satır (K1):} kontrol / SAM rehber (bölge enjeksiyonu,
         gri-SAM haritası) / SAM hakem (v2 loss) / eğitimsiz bölge medyanı. Ölçüm: COCO insan maskesi,
         M2F, CDR, PSNR/LPIPS, renklilik. Kriter koşudan önce yazılacak: rehber, medyanı ve kontrolü insan
