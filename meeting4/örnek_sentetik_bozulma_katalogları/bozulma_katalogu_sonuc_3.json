@@ -1,0 +1,212 @@
+{
+ "174": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=20.6": {
+   "psnr": 27.1,
+   "lpips": 0.2702,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 27.1,
+   "lpips": 0.1809,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=3px": {
+   "psnr": 26.63,
+   "lpips": 0.0758,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.188": {
+   "psnr": 27.1,
+   "lpips": 0.0561,
+   "tavan": false
+  },
+  "KONTROL: global kayma δ=0.031": {
+   "psnr": 27.1,
+   "lpips": 0.075,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=25°": {
+   "psnr": 27.1,
+   "lpips": 0.0982,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×1.43": {
+   "psnr": 27.1,
+   "lpips": 0.0314,
+   "tavan": false
+  }
+ },
+ "196": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=10.4": {
+   "psnr": 26.45,
+   "lpips": 0.2169,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 26.45,
+   "lpips": 0.179,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=3px": {
+   "psnr": 27.02,
+   "lpips": 0.0953,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.131": {
+   "psnr": 26.45,
+   "lpips": 0.048,
+   "tavan": false
+  },
+  "KONTROL: global kayma δ=0.034": {
+   "psnr": 26.45,
+   "lpips": 0.0726,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=14°": {
+   "psnr": 26.45,
+   "lpips": 0.0606,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×1.31": {
+   "psnr": 26.45,
+   "lpips": 0.0274,
+   "tavan": false
+  }
+ },
+ "212": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=10.3": {
+   "psnr": 26.61,
+   "lpips": 0.1791,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 26.61,
+   "lpips": 0.1624,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=3px": {
+   "psnr": 26.9,
+   "lpips": 0.0647,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.077": {
+   "psnr": 26.61,
+   "lpips": 0.0481,
+   "tavan": false
+  },
+  "KONTROL: global kayma δ=0.033": {
+   "psnr": 26.61,
+   "lpips": 0.0717,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=32°": {
+   "psnr": 26.61,
+   "lpips": 0.1017,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×1.62": {
+   "psnr": 26.61,
+   "lpips": 0.0425,
+   "tavan": false
+  }
+ },
+ "58": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=23.4": {
+   "psnr": 28.67,
+   "lpips": 0.251,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 28.67,
+   "lpips": 0.2216,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=3px": {
+   "psnr": 28.91,
+   "lpips": 0.1046,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.036": {
+   "psnr": 28.67,
+   "lpips": 0.0716,
+   "tavan": false
+  },
+  "KONTROL: global kayma δ=0.026": {
+   "psnr": 28.67,
+   "lpips": 0.0656,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=20°": {
+   "psnr": 28.67,
+   "lpips": 0.0746,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×1.33": {
+   "psnr": 28.67,
+   "lpips": 0.028,
+   "tavan": false
+  }
+ },
+ "33": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=14.2": {
+   "psnr": 31.89,
+   "lpips": 0.214,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 31.89,
+   "lpips": 0.1999,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=2px": {
+   "psnr": 32.57,
+   "lpips": 0.0235,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.043": {
+   "psnr": 31.89,
+   "lpips": 0.072,
+   "tavan": false
+  },
+  "KONTROL: global kayma δ=0.018": {
+   "psnr": 31.89,
+   "lpips": 0.0564,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=38°": {
+   "psnr": 31.89,
+   "lpips": 0.0636,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×1.67": {
+   "psnr": 31.89,
+   "lpips": 0.0517,
+   "tavan": false
+  }
+ }
+}

@@ -1,0 +1,2002 @@
+[
+ {
+  "vaka": 1,
+  "val_idx": 157,
+  "rid": 1,
+  "area": 195891,
+  "boundary": 1475,
+  "cov": 0.94,
+  "kayip_oran": 0.503,
+  "renk_hata": 43.93,
+  "sizinti": 0.946,
+  "d_gt": 10.53,
+  "d_out": 4.99,
+  "chroma_out": 45.98,
+  "bbox": [
+   0,
+   452,
+   0,
+   963
+  ]
+ },
+ {
+  "vaka": 2,
+  "val_idx": 121,
+  "rid": 37,
+  "area": 1405,
+  "boundary": 156,
+  "cov": 0.885,
+  "kayip_oran": 0.725,
+  "renk_hata": 15.69,
+  "sizinti": 0.987,
+  "d_gt": 11.36,
+  "d_out": 2.81,
+  "chroma_out": 38.28,
+  "bbox": [
+   165,
+   217,
+   526,
+   573
+  ]
+ },
+ {
+  "vaka": 3,
+  "val_idx": 183,
+  "rid": 6,
+  "area": 5324,
+  "boundary": 398,
+  "cov": 0.869,
+  "kayip_oran": 0.532,
+  "renk_hata": 15.26,
+  "sizinti": 0.736,
+  "d_gt": 10.24,
+  "d_out": 4.3,
+  "chroma_out": 47.13,
+  "bbox": [
+   313,
+   444,
+   288,
+   423
+  ]
+ },
+ {
+  "vaka": 4,
+  "val_idx": 183,
+  "rid": 5,
+  "area": 5507,
+  "boundary": 412,
+  "cov": 0.745,
+  "kayip_oran": 0.534,
+  "renk_hata": 15.89,
+  "sizinti": 0.678,
+  "d_gt": 8.28,
+  "d_out": 5.52,
+  "chroma_out": 49.03,
+  "bbox": [
+   413,
+   501,
+   197,
+   365
+  ]
+ },
+ {
+  "vaka": 5,
+  "val_idx": 184,
+  "rid": 25,
+  "area": 4193,
+  "boundary": 190,
+  "cov": 0.963,
+  "kayip_oran": 0.503,
+  "renk_hata": 9.75,
+  "sizinti": 0.981,
+  "d_gt": 22.68,
+  "d_out": 5.11,
+  "chroma_out": 33.78,
+  "bbox": [
+   526,
+   601,
+   0,
+   60
+  ]
+ },
+ {
+  "vaka": 6,
+  "val_idx": 36,
+  "rid": 36,
+  "area": 1786,
+  "boundary": 163,
+  "cov": 1.0,
+  "kayip_oran": 0.54,
+  "renk_hata": 20.45,
+  "sizinti": 0.999,
+  "d_gt": 17.3,
+  "d_out": 6.81,
+  "chroma_out": 32.63,
+  "bbox": [
+   690,
+   725,
+   243,
+   305
+  ]
+ },
+ {
+  "vaka": 7,
+  "val_idx": 1,
+  "rid": 2,
+  "area": 62339,
+  "boundary": 883,
+  "cov": 0.872,
+  "kayip_oran": 0.719,
+  "renk_hata": 20.71,
+  "sizinti": 0.83,
+  "d_gt": 14.41,
+  "d_out": 12.87,
+  "chroma_out": 38.93,
+  "bbox": [
+   590,
+   794,
+   0,
+   351
+  ]
+ },
+ {
+  "vaka": 8,
+  "val_idx": 196,
+  "rid": 26,
+  "area": 1787,
+  "boundary": 190,
+  "cov": 0.995,
+  "kayip_oran": 0.54,
+  "renk_hata": 32.69,
+  "sizinti": 0.641,
+  "d_gt": 43.97,
+  "d_out": 5.2,
+  "chroma_out": 49.21,
+  "bbox": [
+   378,
+   426,
+   550,
+   609
+  ]
+ },
+ {
+  "vaka": 9,
+  "val_idx": 157,
+  "rid": 13,
+  "area": 11488,
+  "boundary": 240,
+  "cov": 0.979,
+  "kayip_oran": 0.787,
+  "renk_hata": 19.1,
+  "sizinti": 1.0,
+  "d_gt": 18.43,
+  "d_out": 8.56,
+  "chroma_out": 29.58,
+  "bbox": [
+   847,
+   1023,
+   0,
+   145
+  ]
+ },
+ {
+  "vaka": 10,
+  "val_idx": 95,
+  "rid": 12,
+  "area": 4430,
+  "boundary": 288,
+  "cov": 1.0,
+  "kayip_oran": 0.507,
+  "renk_hata": 11.58,
+  "sizinti": 0.977,
+  "d_gt": 7.07,
+  "d_out": 5.77,
+  "chroma_out": 28.81,
+  "bbox": [
+   302,
+   359,
+   574,
+   684
+  ]
+ },
+ {
+  "vaka": 11,
+  "val_idx": 34,
+  "rid": 18,
+  "area": 4559,
+  "boundary": 254,
+  "cov": 1.0,
+  "kayip_oran": 0.622,
+  "renk_hata": 8.24,
+  "sizinti": 0.915,
+  "d_gt": 17.26,
+  "d_out": 3.47,
+  "chroma_out": 30.73,
+  "bbox": [
+   779,
+   869,
+   0,
+   100
+  ]
+ },
+ {
+  "vaka": 12,
+  "val_idx": 76,
+  "rid": 5,
+  "area": 20249,
+  "boundary": 826,
+  "cov": 0.965,
+  "kayip_oran": 0.606,
+  "renk_hata": 16.21,
+  "sizinti": 0.851,
+  "d_gt": 12.43,
+  "d_out": 12.47,
+  "chroma_out": 32.24,
+  "bbox": [
+   539,
+   893,
+   0,
+   159
+  ]
+ },
+ {
+  "vaka": 13,
+  "val_idx": 121,
+  "rid": 20,
+  "area": 4854,
+  "boundary": 200,
+  "cov": 0.985,
+  "kayip_oran": 0.538,
+  "renk_hata": 13.22,
+  "sizinti": 0.959,
+  "d_gt": 33.36,
+  "d_out": 8.95,
+  "chroma_out": 26.74,
+  "bbox": [
+   642,
+   684,
+   307,
+   445
+  ]
+ },
+ {
+  "vaka": 14,
+  "val_idx": 59,
+  "rid": 10,
+  "area": 4873,
+  "boundary": 297,
+  "cov": 0.926,
+  "kayip_oran": 0.549,
+  "renk_hata": 16.62,
+  "sizinti": 0.955,
+  "d_gt": 5.31,
+  "d_out": 7.82,
+  "chroma_out": 26.82,
+  "bbox": [
+   355,
+   466,
+   288,
+   367
+  ]
+ },
+ {
+  "vaka": 15,
+  "val_idx": 37,
+  "rid": 4,
+  "area": 31939,
+  "boundary": 836,
+  "cov": 0.937,
+  "kayip_oran": 0.564,
+  "renk_hata": 9.01,
+  "sizinti": 0.858,
+  "d_gt": 2.69,
+  "d_out": 3.74,
+  "chroma_out": 29.12,
+  "bbox": [
+   0,
+   369,
+   485,
+   583
+  ]
+ },
+ {
+  "vaka": 16,
+  "val_idx": 48,
+  "rid": 15,
+  "area": 1469,
+  "boundary": 242,
+  "cov": 0.996,
+  "kayip_oran": 0.506,
+  "renk_hata": 16.65,
+  "sizinti": 0.978,
+  "d_gt": 10.69,
+  "d_out": 3.1,
+  "chroma_out": 24.97,
+  "bbox": [
+   144,
+   221,
+   150,
+   185
+  ]
+ },
+ {
+  "vaka": 17,
+  "val_idx": 193,
+  "rid": 24,
+  "area": 6079,
+  "boundary": 379,
+  "cov": 0.971,
+  "kayip_oran": 0.535,
+  "renk_hata": 17.75,
+  "sizinti": 0.734,
+  "d_gt": 9.79,
+  "d_out": 12.64,
+  "chroma_out": 32.72,
+  "bbox": [
+   102,
+   189,
+   181,
+   321
+  ]
+ },
+ {
+  "vaka": 18,
+  "val_idx": 111,
+  "rid": 14,
+  "area": 5976,
+  "boundary": 372,
+  "cov": 0.995,
+  "kayip_oran": 0.578,
+  "renk_hata": 12.62,
+  "sizinti": 0.995,
+  "d_gt": 13.72,
+  "d_out": 4.36,
+  "chroma_out": 22.39,
+  "bbox": [
+   901,
+   966,
+   369,
+   482
+  ]
+ },
+ {
+  "vaka": 19,
+  "val_idx": 94,
+  "rid": 24,
+  "area": 2737,
+  "boundary": 223,
+  "cov": 0.955,
+  "kayip_oran": 0.512,
+  "renk_hata": 9.21,
+  "sizinti": 0.987,
+  "d_gt": 38.95,
+  "d_out": 6.94,
+  "chroma_out": 22.11,
+  "bbox": [
+   616,
+   654,
+   499,
+   589
+  ]
+ },
+ {
+  "vaka": 20,
+  "val_idx": 72,
+  "rid": 12,
+  "area": 2834,
+  "boundary": 161,
+  "cov": 0.938,
+  "kayip_oran": 0.589,
+  "renk_hata": 19.81,
+  "sizinti": 0.788,
+  "d_gt": 4.64,
+  "d_out": 5.34,
+  "chroma_out": 27.68,
+  "bbox": [
+   205,
+   294,
+   0,
+   42
+  ]
+ },
+ {
+  "vaka": 21,
+  "val_idx": 125,
+  "rid": 2,
+  "area": 32118,
+  "boundary": 755,
+  "cov": 0.907,
+  "kayip_oran": 0.559,
+  "renk_hata": 15.73,
+  "sizinti": 0.591,
+  "d_gt": 5.86,
+  "d_out": 4.73,
+  "chroma_out": 36.63,
+  "bbox": [
+   714,
+   951,
+   525,
+   742
+  ]
+ },
+ {
+  "vaka": 22,
+  "val_idx": 94,
+  "rid": 22,
+  "area": 2910,
+  "boundary": 227,
+  "cov": 0.969,
+  "kayip_oran": 0.518,
+  "renk_hata": 22.97,
+  "sizinti": 0.898,
+  "d_gt": 18.79,
+  "d_out": 9.16,
+  "chroma_out": 23.89,
+  "bbox": [
+   611,
+   652,
+   701,
+   793
+  ]
+ },
+ {
+  "vaka": 23,
+  "val_idx": 27,
+  "rid": 22,
+  "area": 3185,
+  "boundary": 327,
+  "cov": 0.905,
+  "kayip_oran": 0.52,
+  "renk_hata": 14.23,
+  "sizinti": 0.893,
+  "d_gt": 17.44,
+  "d_out": 2.99,
+  "chroma_out": 22.9,
+  "bbox": [
+   53,
+   85,
+   378,
+   519
+  ]
+ },
+ {
+  "vaka": 24,
+  "val_idx": 55,
+  "rid": 6,
+  "area": 8160,
+  "boundary": 369,
+  "cov": 0.997,
+  "kayip_oran": 0.628,
+  "renk_hata": 25.21,
+  "sizinti": 0.772,
+  "d_gt": 1.93,
+  "d_out": 18.69,
+  "chroma_out": 25.93,
+  "bbox": [
+   661,
+   775,
+   652,
+   731
+  ]
+ },
+ {
+  "vaka": 25,
+  "val_idx": 180,
+  "rid": 26,
+  "area": 3256,
+  "boundary": 276,
+  "cov": 0.978,
+  "kayip_oran": 0.548,
+  "renk_hata": 6.32,
+  "sizinti": 0.907,
+  "d_gt": 10.35,
+  "d_out": 2.08,
+  "chroma_out": 21.63,
+  "bbox": [
+   376,
+   408,
+   507,
+   615
+  ]
+ },
+ {
+  "vaka": 26,
+  "val_idx": 5,
+  "rid": 9,
+  "area": 2765,
+  "boundary": 238,
+  "cov": 0.996,
+  "kayip_oran": 0.692,
+  "renk_hata": 10.74,
+  "sizinti": 0.963,
+  "d_gt": 8.66,
+  "d_out": 5.11,
+  "chroma_out": 20.16,
+  "bbox": [
+   666,
+   705,
+   0,
+   97
+  ]
+ },
+ {
+  "vaka": 27,
+  "val_idx": 24,
+  "rid": 4,
+  "area": 9750,
+  "boundary": 490,
+  "cov": 0.965,
+  "kayip_oran": 0.617,
+  "renk_hata": 10.67,
+  "sizinti": 0.693,
+  "d_gt": 13.04,
+  "d_out": 9.68,
+  "chroma_out": 26.72,
+  "bbox": [
+   400,
+   453,
+   804,
+   1023
+  ]
+ },
+ {
+  "vaka": 28,
+  "val_idx": 139,
+  "rid": 12,
+  "area": 14486,
+  "boundary": 1538,
+  "cov": 0.974,
+  "kayip_oran": 0.5,
+  "renk_hata": 27.7,
+  "sizinti": 0.909,
+  "d_gt": 3.66,
+  "d_out": 4.63,
+  "chroma_out": 20.3,
+  "bbox": [
+   82,
+   156,
+   211,
+   1023
+  ]
+ },
+ {
+  "vaka": 29,
+  "val_idx": 34,
+  "rid": 31,
+  "area": 2554,
+  "boundary": 212,
+  "cov": 1.0,
+  "kayip_oran": 0.599,
+  "renk_hata": 12.37,
+  "sizinti": 0.547,
+  "d_gt": 0.88,
+  "d_out": 2.26,
+  "chroma_out": 33.58,
+  "bbox": [
+   189,
+   263,
+   155,
+   202
+  ]
+ },
+ {
+  "vaka": 30,
+  "val_idx": 27,
+  "rid": 16,
+  "area": 5476,
+  "boundary": 465,
+  "cov": 0.972,
+  "kayip_oran": 0.655,
+  "renk_hata": 20.08,
+  "sizinti": 0.732,
+  "d_gt": 9.2,
+  "d_out": 17.98,
+  "chroma_out": 24.78,
+  "bbox": [
+   310,
+   357,
+   0,
+   188
+  ]
+ },
+ {
+  "vaka": 31,
+  "val_idx": 195,
+  "rid": 12,
+  "area": 4158,
+  "boundary": 265,
+  "cov": 0.808,
+  "kayip_oran": 0.509,
+  "renk_hata": 19.83,
+  "sizinti": 0.548,
+  "d_gt": 10.22,
+  "d_out": 3.64,
+  "chroma_out": 32.57,
+  "bbox": [
+   313,
+   384,
+   328,
+   407
+  ]
+ },
+ {
+  "vaka": 32,
+  "val_idx": 125,
+  "rid": 15,
+  "area": 1340,
+  "boundary": 151,
+  "cov": 0.881,
+  "kayip_oran": 0.504,
+  "renk_hata": 13.03,
+  "sizinti": 0.485,
+  "d_gt": 13.22,
+  "d_out": 1.71,
+  "chroma_out": 36.66,
+  "bbox": [
+   259,
+   293,
+   850,
+   906
+  ]
+ },
+ {
+  "vaka": 33,
+  "val_idx": 139,
+  "rid": 3,
+  "area": 69889,
+  "boundary": 1400,
+  "cov": 0.998,
+  "kayip_oran": 0.585,
+  "renk_hata": 7.54,
+  "sizinti": 0.595,
+  "d_gt": 17.48,
+  "d_out": 4.57,
+  "chroma_out": 29.32,
+  "bbox": [
+   432,
+   607,
+   0,
+   565
+  ]
+ },
+ {
+  "vaka": 34,
+  "val_idx": 87,
+  "rid": 16,
+  "area": 8643,
+  "boundary": 473,
+  "cov": 0.97,
+  "kayip_oran": 0.593,
+  "renk_hata": 8.62,
+  "sizinti": 0.725,
+  "d_gt": 1.37,
+  "d_out": 1.84,
+  "chroma_out": 23.64,
+  "bbox": [
+   106,
+   273,
+   625,
+   701
+  ]
+ },
+ {
+  "vaka": 35,
+  "val_idx": 124,
+  "rid": 15,
+  "area": 2965,
+  "boundary": 219,
+  "cov": 1.0,
+  "kayip_oran": 0.616,
+  "renk_hata": 24.54,
+  "sizinti": 0.637,
+  "d_gt": 41.83,
+  "d_out": 17.02,
+  "chroma_out": 26.81,
+  "bbox": [
+   541,
+   596,
+   813,
+   895
+  ]
+ },
+ {
+  "vaka": 36,
+  "val_idx": 111,
+  "rid": 18,
+  "area": 3882,
+  "boundary": 337,
+  "cov": 0.97,
+  "kayip_oran": 0.56,
+  "renk_hata": 19.65,
+  "sizinti": 0.68,
+  "d_gt": 5.15,
+  "d_out": 8.88,
+  "chroma_out": 25.06,
+  "bbox": [
+   150,
+   288,
+   625,
+   661
+  ]
+ },
+ {
+  "vaka": 37,
+  "val_idx": 7,
+  "rid": 23,
+  "area": 1813,
+  "boundary": 235,
+  "cov": 0.983,
+  "kayip_oran": 0.775,
+  "renk_hata": 30.79,
+  "sizinti": 0.726,
+  "d_gt": 3.83,
+  "d_out": 2.17,
+  "chroma_out": 23.14,
+  "bbox": [
+   475,
+   580,
+   86,
+   103
+  ]
+ },
+ {
+  "vaka": 38,
+  "val_idx": 5,
+  "rid": 8,
+  "area": 3806,
+  "boundary": 243,
+  "cov": 0.992,
+  "kayip_oran": 0.618,
+  "renk_hata": 15.66,
+  "sizinti": 0.696,
+  "d_gt": 4.7,
+  "d_out": 1.02,
+  "chroma_out": 23.61,
+  "bbox": [
+   614,
+   740,
+   0,
+   44
+  ]
+ },
+ {
+  "vaka": 39,
+  "val_idx": 170,
+  "rid": 5,
+  "area": 68904,
+  "boundary": 857,
+  "cov": 0.895,
+  "kayip_oran": 0.554,
+  "renk_hata": 6.66,
+  "sizinti": 0.481,
+  "d_gt": 28.71,
+  "d_out": 13.03,
+  "chroma_out": 34.01,
+  "bbox": [
+   549,
+   1023,
+   0,
+   207
+  ]
+ },
+ {
+  "vaka": 40,
+  "val_idx": 40,
+  "rid": 29,
+  "area": 6370,
+  "boundary": 542,
+  "cov": 0.993,
+  "kayip_oran": 0.613,
+  "renk_hata": 13.2,
+  "sizinti": 0.789,
+  "d_gt": 2.9,
+  "d_out": 4.0,
+  "chroma_out": 20.69,
+  "bbox": [
+   58,
+   193,
+   240,
+   327
+  ]
+ },
+ {
+  "vaka": 41,
+  "val_idx": 80,
+  "rid": 19,
+  "area": 8113,
+  "boundary": 287,
+  "cov": 0.986,
+  "kayip_oran": 0.558,
+  "renk_hata": 6.96,
+  "sizinti": 0.721,
+  "d_gt": 6.86,
+  "d_out": 2.41,
+  "chroma_out": 22.64,
+  "bbox": [
+   813,
+   964,
+   0,
+   87
+  ]
+ },
+ {
+  "vaka": 42,
+  "val_idx": 51,
+  "rid": 10,
+  "area": 4873,
+  "boundary": 279,
+  "cov": 0.939,
+  "kayip_oran": 0.737,
+  "renk_hata": 25.24,
+  "sizinti": 0.679,
+  "d_gt": 0.48,
+  "d_out": 11.59,
+  "chroma_out": 24.04,
+  "bbox": [
+   536,
+   607,
+   869,
+   967
+  ]
+ },
+ {
+  "vaka": 43,
+  "val_idx": 19,
+  "rid": 14,
+  "area": 3840,
+  "boundary": 183,
+  "cov": 0.956,
+  "kayip_oran": 0.709,
+  "renk_hata": 6.29,
+  "sizinti": 0.527,
+  "d_gt": 17.7,
+  "d_out": 6.2,
+  "chroma_out": 29.5,
+  "bbox": [
+   254,
+   337,
+   0,
+   53
+  ]
+ },
+ {
+  "vaka": 44,
+  "val_idx": 91,
+  "rid": 9,
+  "area": 4978,
+  "boundary": 314,
+  "cov": 0.949,
+  "kayip_oran": 0.52,
+  "renk_hata": 23.54,
+  "sizinti": 0.553,
+  "d_gt": 11.31,
+  "d_out": 6.18,
+  "chroma_out": 27.0,
+  "bbox": [
+   229,
+   298,
+   139,
+   249
+  ]
+ },
+ {
+  "vaka": 45,
+  "val_idx": 76,
+  "rid": 43,
+  "area": 1906,
+  "boundary": 252,
+  "cov": 0.909,
+  "kayip_oran": 0.581,
+  "renk_hata": 19.04,
+  "sizinti": 0.69,
+  "d_gt": 17.39,
+  "d_out": 7.01,
+  "chroma_out": 21.58,
+  "bbox": [
+   322,
+   373,
+   34,
+   87
+  ]
+ },
+ {
+  "vaka": 46,
+  "val_idx": 193,
+  "rid": 26,
+  "area": 5718,
+  "boundary": 396,
+  "cov": 0.972,
+  "kayip_oran": 0.504,
+  "renk_hata": 30.33,
+  "sizinti": 0.473,
+  "d_gt": 8.04,
+  "d_out": 6.96,
+  "chroma_out": 30.6,
+  "bbox": [
+   440,
+   553,
+   285,
+   418
+  ]
+ },
+ {
+  "vaka": 47,
+  "val_idx": 48,
+  "rid": 22,
+  "area": 1553,
+  "boundary": 200,
+  "cov": 0.98,
+  "kayip_oran": 0.556,
+  "renk_hata": 12.25,
+  "sizinti": 0.696,
+  "d_gt": 3.78,
+  "d_out": 2.85,
+  "chroma_out": 20.65,
+  "bbox": [
+   522,
+   551,
+   650,
+   738
+  ]
+ },
+ {
+  "vaka": 48,
+  "val_idx": 80,
+  "rid": 2,
+  "area": 2042,
+  "boundary": 842,
+  "cov": 0.907,
+  "kayip_oran": 0.526,
+  "renk_hata": 14.79,
+  "sizinti": 0.647,
+  "d_gt": 4.23,
+  "d_out": 3.62,
+  "chroma_out": 22.21,
+  "bbox": [
+   275,
+   850,
+   13,
+   525
+  ]
+ },
+ {
+  "vaka": 49,
+  "val_idx": 87,
+  "rid": 35,
+  "area": 4079,
+  "boundary": 258,
+  "cov": 0.977,
+  "kayip_oran": 0.587,
+  "renk_hata": 13.77,
+  "sizinti": 0.566,
+  "d_gt": 20.88,
+  "d_out": 0.7,
+  "chroma_out": 25.3,
+  "bbox": [
+   0,
+   105,
+   616,
+   669
+  ]
+ },
+ {
+  "vaka": 50,
+  "val_idx": 37,
+  "rid": 2,
+  "area": 47346,
+  "boundary": 875,
+  "cov": 0.971,
+  "kayip_oran": 0.527,
+  "renk_hata": 14.69,
+  "sizinti": 0.602,
+  "d_gt": 2.04,
+  "d_out": 6.04,
+  "chroma_out": 23.74,
+  "bbox": [
+   0,
+   855,
+   0,
+   116
+  ]
+ },
+ {
+  "vaka": 51,
+  "val_idx": 152,
+  "rid": 14,
+  "area": 5284,
+  "boundary": 368,
+  "cov": 0.948,
+  "kayip_oran": 0.648,
+  "renk_hata": 9.98,
+  "sizinti": 0.67,
+  "d_gt": 10.73,
+  "d_out": 11.98,
+  "chroma_out": 20.95,
+  "bbox": [
+   537,
+   595,
+   0,
+   156
+  ]
+ },
+ {
+  "vaka": 52,
+  "val_idx": 184,
+  "rid": 10,
+  "area": 26015,
+  "boundary": 1321,
+  "cov": 0.933,
+  "kayip_oran": 0.619,
+  "renk_hata": 19.05,
+  "sizinti": 0.605,
+  "d_gt": 7.51,
+  "d_out": 19.51,
+  "chroma_out": 23.12,
+  "bbox": [
+   602,
+   765,
+   0,
+   1013
+  ]
+ },
+ {
+  "vaka": 53,
+  "val_idx": 152,
+  "rid": 20,
+  "area": 3641,
+  "boundary": 245,
+  "cov": 0.996,
+  "kayip_oran": 0.5,
+  "renk_hata": 23.81,
+  "sizinti": 0.65,
+  "d_gt": 39.02,
+  "d_out": 18.64,
+  "chroma_out": 21.34,
+  "bbox": [
+   480,
+   555,
+   477,
+   525
+  ]
+ },
+ {
+  "vaka": 54,
+  "val_idx": 29,
+  "rid": 8,
+  "area": 26367,
+  "boundary": 662,
+  "cov": 0.887,
+  "kayip_oran": 0.514,
+  "renk_hata": 14.5,
+  "sizinti": 0.52,
+  "d_gt": 18.99,
+  "d_out": 5.43,
+  "chroma_out": 26.19,
+  "bbox": [
+   510,
+   661,
+   0,
+   220
+  ]
+ },
+ {
+  "vaka": 55,
+  "val_idx": 124,
+  "rid": 11,
+  "area": 7165,
+  "boundary": 384,
+  "cov": 1.0,
+  "kayip_oran": 0.549,
+  "renk_hata": 18.21,
+  "sizinti": 0.462,
+  "d_gt": 16.84,
+  "d_out": 6.38,
+  "chroma_out": 29.25,
+  "bbox": [
+   430,
+   497,
+   341,
+   498
+  ]
+ },
+ {
+  "vaka": 56,
+  "val_idx": 12,
+  "rid": 35,
+  "area": 2543,
+  "boundary": 187,
+  "cov": 0.936,
+  "kayip_oran": 0.554,
+  "renk_hata": 22.37,
+  "sizinti": 0.57,
+  "d_gt": 4.7,
+  "d_out": 4.84,
+  "chroma_out": 23.12,
+  "bbox": [
+   586,
+   691,
+   0,
+   40
+  ]
+ },
+ {
+  "vaka": 57,
+  "val_idx": 141,
+  "rid": 1,
+  "area": 90193,
+  "boundary": 1008,
+  "cov": 0.927,
+  "kayip_oran": 0.502,
+  "renk_hata": 13.76,
+  "sizinti": 0.642,
+  "d_gt": 2.21,
+  "d_out": 2.8,
+  "chroma_out": 20.51,
+  "bbox": [
+   0,
+   365,
+   0,
+   359
+  ]
+ },
+ {
+  "vaka": 58,
+  "val_idx": 36,
+  "rid": 27,
+  "area": 4142,
+  "boundary": 260,
+  "cov": 0.95,
+  "kayip_oran": 0.526,
+  "renk_hata": 22.75,
+  "sizinti": 0.553,
+  "d_gt": 14.71,
+  "d_out": 9.54,
+  "chroma_out": 23.32,
+  "bbox": [
+   234,
+   301,
+   510,
+   593
+  ]
+ },
+ {
+  "vaka": 59,
+  "val_idx": 68,
+  "rid": 20,
+  "area": 1670,
+  "boundary": 199,
+  "cov": 0.98,
+  "kayip_oran": 0.621,
+  "renk_hata": 15.34,
+  "sizinti": 0.542,
+  "d_gt": 10.66,
+  "d_out": 0.67,
+  "chroma_out": 23.32,
+  "bbox": [
+   449,
+   530,
+   787,
+   807
+  ]
+ },
+ {
+  "vaka": 60,
+  "val_idx": 196,
+  "rid": 22,
+  "area": 3196,
+  "boundary": 256,
+  "cov": 0.992,
+  "kayip_oran": 0.744,
+  "renk_hata": 15.23,
+  "sizinti": 0.458,
+  "d_gt": 14.43,
+  "d_out": 11.18,
+  "chroma_out": 27.28,
+  "bbox": [
+   571,
+   668,
+   139,
+   186
+  ]
+ },
+ {
+  "vaka": 61,
+  "val_idx": 131,
+  "rid": 3,
+  "area": 25117,
+  "boundary": 444,
+  "cov": 0.84,
+  "kayip_oran": 0.574,
+  "renk_hata": 26.32,
+  "sizinti": 0.427,
+  "d_gt": 0.91,
+  "d_out": 4.03,
+  "chroma_out": 27.27,
+  "bbox": [
+   0,
+   429,
+   0,
+   77
+  ]
+ },
+ {
+  "vaka": 62,
+  "val_idx": 24,
+  "rid": 8,
+  "area": 5717,
+  "boundary": 282,
+  "cov": 0.943,
+  "kayip_oran": 0.515,
+  "renk_hata": 25.43,
+  "sizinti": 0.569,
+  "d_gt": 6.24,
+  "d_out": 6.97,
+  "chroma_out": 20.27,
+  "bbox": [
+   26,
+   115,
+   628,
+   709
+  ]
+ },
+ {
+  "vaka": 63,
+  "val_idx": 55,
+  "rid": 11,
+  "area": 4646,
+  "boundary": 267,
+  "cov": 1.0,
+  "kayip_oran": 0.536,
+  "renk_hata": 16.96,
+  "sizinti": 0.43,
+  "d_gt": 1.83,
+  "d_out": 0.22,
+  "chroma_out": 25.63,
+  "bbox": [
+   515,
+   599,
+   670,
+   735
+  ]
+ },
+ {
+  "vaka": 64,
+  "val_idx": 60,
+  "rid": 10,
+  "area": 4913,
+  "boundary": 348,
+  "cov": 0.954,
+  "kayip_oran": 0.614,
+  "renk_hata": 21.83,
+  "sizinti": 0.331,
+  "d_gt": 20.31,
+  "d_out": 14.28,
+  "chroma_out": 33.27,
+  "bbox": [
+   330,
+   402,
+   378,
+   511
+  ]
+ },
+ {
+  "vaka": 65,
+  "val_idx": 116,
+  "rid": 15,
+  "area": 5853,
+  "boundary": 264,
+  "cov": 0.886,
+  "kayip_oran": 0.611,
+  "renk_hata": 12.8,
+  "sizinti": 0.529,
+  "d_gt": 8.35,
+  "d_out": 6.26,
+  "chroma_out": 20.65,
+  "bbox": [
+   592,
+   681,
+   662,
+   767
+  ]
+ },
+ {
+  "vaka": 66,
+  "val_idx": 99,
+  "rid": 8,
+  "area": 5780,
+  "boundary": 331,
+  "cov": 0.964,
+  "kayip_oran": 0.693,
+  "renk_hata": 28.26,
+  "sizinti": 0.451,
+  "d_gt": 2.55,
+  "d_out": 12.74,
+  "chroma_out": 20.39,
+  "bbox": [
+   122,
+   212,
+   427,
+   519
+  ]
+ },
+ {
+  "vaka": 67,
+  "val_idx": 108,
+  "rid": 18,
+  "area": 1303,
+  "boundary": 176,
+  "cov": 0.96,
+  "kayip_oran": 0.556,
+  "renk_hata": 12.35,
+  "sizinti": 0.289,
+  "d_gt": 3.12,
+  "d_out": 1.27,
+  "chroma_out": 31.07,
+  "bbox": [
+   435,
+   508,
+   221,
+   244
+  ]
+ },
+ {
+  "vaka": 68,
+  "val_idx": 118,
+  "rid": 28,
+  "area": 2287,
+  "boundary": 183,
+  "cov": 1.0,
+  "kayip_oran": 0.508,
+  "renk_hata": 17.73,
+  "sizinti": 0.4,
+  "d_gt": 1.36,
+  "d_out": 0.68,
+  "chroma_out": 22.37,
+  "bbox": [
+   573,
+   634,
+   557,
+   610
+  ]
+ },
+ {
+  "vaka": 69,
+  "val_idx": 161,
+  "rid": 12,
+  "area": 7679,
+  "boundary": 448,
+  "cov": 0.991,
+  "kayip_oran": 0.597,
+  "renk_hata": 30.18,
+  "sizinti": 0.412,
+  "d_gt": 15.94,
+  "d_out": 11.35,
+  "chroma_out": 21.17,
+  "bbox": [
+   824,
+   1023,
+   642,
+   764
+  ]
+ },
+ {
+  "vaka": 70,
+  "val_idx": 75,
+  "rid": 8,
+  "area": 15525,
+  "boundary": 1013,
+  "cov": 0.985,
+  "kayip_oran": 0.519,
+  "renk_hata": 23.11,
+  "sizinti": 0.293,
+  "d_gt": 13.98,
+  "d_out": 7.63,
+  "chroma_out": 29.21,
+  "bbox": [
+   0,
+   473,
+   664,
+   719
+  ]
+ },
+ {
+  "vaka": 71,
+  "val_idx": 32,
+  "rid": 35,
+  "area": 1543,
+  "boundary": 152,
+  "cov": 0.921,
+  "kayip_oran": 0.55,
+  "renk_hata": 33.43,
+  "sizinti": 0.357,
+  "d_gt": 6.2,
+  "d_out": 12.97,
+  "chroma_out": 23.56,
+  "bbox": [
+   483,
+   517,
+   779,
+   833
+  ]
+ },
+ {
+  "vaka": 72,
+  "val_idx": 133,
+  "rid": 2,
+  "area": 78159,
+  "boundary": 1213,
+  "cov": 0.846,
+  "kayip_oran": 0.527,
+  "renk_hata": 32.44,
+  "sizinti": 0.24,
+  "d_gt": 2.14,
+  "d_out": 9.16,
+  "chroma_out": 30.96,
+  "bbox": [
+   0,
+   484,
+   152,
+   393
+  ]
+ },
+ {
+  "vaka": 73,
+  "val_idx": 60,
+  "rid": 7,
+  "area": 6132,
+  "boundary": 306,
+  "cov": 0.964,
+  "kayip_oran": 0.553,
+  "renk_hata": 17.88,
+  "sizinti": 0.29,
+  "d_gt": 15.79,
+  "d_out": 3.38,
+  "chroma_out": 25.22,
+  "bbox": [
+   0,
+   31,
+   360,
+   599
+  ]
+ },
+ {
+  "vaka": 74,
+  "val_idx": 142,
+  "rid": 10,
+  "area": 8581,
+  "boundary": 586,
+  "cov": 0.952,
+  "kayip_oran": 0.536,
+  "renk_hata": 20.08,
+  "sizinti": 0.303,
+  "d_gt": 17.11,
+  "d_out": 1.12,
+  "chroma_out": 22.76,
+  "bbox": [
+   0,
+   197,
+   374,
+   541
+  ]
+ },
+ {
+  "vaka": 75,
+  "val_idx": 161,
+  "rid": 14,
+  "area": 15432,
+  "boundary": 685,
+  "cov": 0.927,
+  "kayip_oran": 0.554,
+  "renk_hata": 16.88,
+  "sizinti": 0.278,
+  "d_gt": 28.38,
+  "d_out": 11.69,
+  "chroma_out": 22.94,
+  "bbox": [
+   264,
+   481,
+   123,
+   273
+  ]
+ },
+ {
+  "vaka": 76,
+  "val_idx": 179,
+  "rid": 15,
+  "area": 1706,
+  "boundary": 162,
+  "cov": 0.951,
+  "kayip_oran": 0.506,
+  "renk_hata": 20.21,
+  "sizinti": 0.289,
+  "d_gt": 2.14,
+  "d_out": 2.37,
+  "chroma_out": 21.49,
+  "bbox": [
+   540,
+   583,
+   203,
+   252
+  ]
+ },
+ {
+  "vaka": 77,
+  "val_idx": 4,
+  "rid": 20,
+  "area": 4535,
+  "boundary": 519,
+  "cov": 0.823,
+  "kayip_oran": 0.726,
+  "renk_hata": 25.2,
+  "sizinti": 0.271,
+  "d_gt": 2.02,
+  "d_out": 5.25,
+  "chroma_out": 20.5,
+  "bbox": [
+   534,
+   607,
+   0,
+   213
+  ]
+ },
+ {
+  "vaka": 78,
+  "val_idx": 2,
+  "rid": 21,
+  "area": 1295,
+  "boundary": 269,
+  "cov": 1.0,
+  "kayip_oran": 0.561,
+  "renk_hata": 21.13,
+  "sizinti": 0.255,
+  "d_gt": 14.46,
+  "d_out": 11.27,
+  "chroma_out": 20.93,
+  "bbox": [
+   128,
+   189,
+   464,
+   519
+  ]
+ },
+ {
+  "vaka": 79,
+  "val_idx": 142,
+  "rid": 16,
+  "area": 4966,
+  "boundary": 362,
+  "cov": 0.986,
+  "kayip_oran": 0.504,
+  "renk_hata": 23.25,
+  "sizinti": 0.253,
+  "d_gt": 36.84,
+  "d_out": 11.93,
+  "chroma_out": 20.89,
+  "bbox": [
+   346,
+   436,
+   523,
+   655
+  ]
+ },
+ {
+  "vaka": 80,
+  "val_idx": 2,
+  "rid": 12,
+  "area": 2819,
+  "boundary": 196,
+  "cov": 0.98,
+  "kayip_oran": 0.526,
+  "renk_hata": 29.66,
+  "sizinti": 0.212,
+  "d_gt": 7.89,
+  "d_out": 16.75,
+  "chroma_out": 23.63,
+  "bbox": [
+   325,
+   383,
+   394,
+   453
+  ]
+ },
+ {
+  "vaka": 81,
+  "val_idx": 23,
+  "rid": 1,
+  "area": 737961,
+  "boundary": 5096,
+  "cov": 0.943,
+  "kayip_oran": 0.573,
+  "renk_hata": 27.36,
+  "sizinti": 0.209,
+  "d_gt": 4.58,
+  "d_out": 9.13,
+  "chroma_out": 22.24,
+  "bbox": [
+   6,
+   764,
+   6,
+   1017
+  ]
+ },
+ {
+  "vaka": 82,
+  "val_idx": 114,
+  "rid": 3,
+  "area": 19556,
+  "boundary": 712,
+  "cov": 0.993,
+  "kayip_oran": 0.521,
+  "renk_hata": 35.13,
+  "sizinti": 0.21,
+  "d_gt": 38.84,
+  "d_out": 5.67,
+  "chroma_out": 21.54,
+  "bbox": [
+   182,
+   369,
+   261,
+   425
+  ]
+ },
+ {
+  "vaka": 83,
+  "val_idx": 14,
+  "rid": 7,
+  "area": 12275,
+  "boundary": 398,
+  "cov": 0.952,
+  "kayip_oran": 0.551,
+  "renk_hata": 23.63,
+  "sizinti": 0.209,
+  "d_gt": 3.81,
+  "d_out": 6.7,
+  "chroma_out": 20.07,
+  "bbox": [
+   547,
+   897,
+   0,
+   58
+  ]
+ },
+ {
+  "vaka": 84,
+  "val_idx": 12,
+  "rid": 2,
+  "area": 104906,
+  "boundary": 873,
+  "cov": 0.959,
+  "kayip_oran": 0.523,
+  "renk_hata": 28.89,
+  "sizinti": 0.169,
+  "d_gt": 13.52,
+  "d_out": 16.17,
+  "chroma_out": 23.34,
+  "bbox": [
+   817,
+   1023,
+   119,
+   767
+  ]
+ },
+ {
+  "vaka": 85,
+  "val_idx": 19,
+  "rid": 9,
+  "area": 5992,
+  "boundary": 204,
+  "cov": 0.961,
+  "kayip_oran": 0.602,
+  "renk_hata": 12.06,
+  "sizinti": 0.12,
+  "d_gt": 18.55,
+  "d_out": 17.49,
+  "chroma_out": 30.38,
+  "bbox": [
+   635,
+   684,
+   0,
+   148
+  ]
+ },
+ {
+  "vaka": 86,
+  "val_idx": 88,
+  "rid": 17,
+  "area": 2900,
+  "boundary": 312,
+  "cov": 0.929,
+  "kayip_oran": 0.538,
+  "renk_hata": 22.03,
+  "sizinti": 0.1,
+  "d_gt": 21.42,
+  "d_out": 4.27,
+  "chroma_out": 36.33,
+  "bbox": [
+   45,
+   153,
+   760,
+   841
+  ]
+ },
+ {
+  "vaka": 87,
+  "val_idx": 31,
+  "rid": 25,
+  "area": 1894,
+  "boundary": 175,
+  "cov": 0.994,
+  "kayip_oran": 0.506,
+  "renk_hata": 30.89,
+  "sizinti": 0.133,
+  "d_gt": 5.2,
+  "d_out": 3.07,
+  "chroma_out": 25.66,
+  "bbox": [
+   320,
+   362,
+   818,
+   871
+  ]
+ },
+ {
+  "vaka": 88,
+  "val_idx": 40,
+  "rid": 47,
+  "area": 2118,
+  "boundary": 238,
+  "cov": 0.979,
+  "kayip_oran": 0.519,
+  "renk_hata": 24.31,
+  "sizinti": 0.116,
+  "d_gt": 8.67,
+  "d_out": 8.29,
+  "chroma_out": 22.8,
+  "bbox": [
+   102,
+   154,
+   403,
+   485
+  ]
+ },
+ {
+  "vaka": 89,
+  "val_idx": 92,
+  "rid": 21,
+  "area": 1267,
+  "boundary": 166,
+  "cov": 0.988,
+  "kayip_oran": 0.567,
+  "renk_hata": 17.94,
+  "sizinti": 0.093,
+  "d_gt": 7.49,
+  "d_out": 3.92,
+  "chroma_out": 27.44,
+  "bbox": [
+   325,
+   365,
+   662,
+   724
+  ]
+ },
+ {
+  "vaka": 90,
+  "val_idx": 92,
+  "rid": 4,
+  "area": 4449,
+  "boundary": 417,
+  "cov": 0.971,
+  "kayip_oran": 0.506,
+  "renk_hata": 21.38,
+  "sizinti": 0.092,
+  "d_gt": 25.89,
+  "d_out": 9.87,
+  "chroma_out": 27.54,
+  "bbox": [
+   368,
+   439,
+   341,
+   425
+  ]
+ },
+ {
+  "vaka": 91,
+  "val_idx": 1,
+  "rid": 10,
+  "area": 4368,
+  "boundary": 294,
+  "cov": 0.956,
+  "kayip_oran": 0.612,
+  "renk_hata": 21.02,
+  "sizinti": 0.102,
+  "d_gt": 7.85,
+  "d_out": 5.43,
+  "chroma_out": 22.42,
+  "bbox": [
+   766,
+   873,
+   243,
+   308
+  ]
+ },
+ {
+  "vaka": 92,
+  "val_idx": 155,
+  "rid": 8,
+  "area": 14570,
+  "boundary": 495,
+  "cov": 0.851,
+  "kayip_oran": 0.582,
+  "renk_hata": 11.41,
+  "sizinti": 0.091,
+  "d_gt": 8.06,
+  "d_out": 5.5,
+  "chroma_out": 25.09,
+  "bbox": [
+   208,
+   314,
+   742,
+   892
+  ]
+ },
+ {
+  "vaka": 93,
+  "val_idx": 133,
+  "rid": 9,
+  "area": 13209,
+  "boundary": 338,
+  "cov": 0.861,
+  "kayip_oran": 0.502,
+  "renk_hata": 25.62,
+  "sizinti": 0.05,
+  "d_gt": 3.07,
+  "d_out": 9.74,
+  "chroma_out": 23.37,
+  "bbox": [
+   405,
+   562,
+   495,
+   612
+  ]
+ },
+ {
+  "vaka": 94,
+  "val_idx": 8,
+  "rid": 10,
+  "area": 4374,
+  "boundary": 298,
+  "cov": 0.973,
+  "kayip_oran": 0.731,
+  "renk_hata": 13.1,
+  "sizinti": 0.041,
+  "d_gt": 19.59,
+  "d_out": 26.16,
+  "chroma_out": 26.56,
+  "bbox": [
+   226,
+   297,
+   429,
+   530
+  ]
+ },
+ {
+  "vaka": 95,
+  "val_idx": 8,
+  "rid": 3,
+  "area": 18462,
+  "boundary": 728,
+  "cov": 0.968,
+  "kayip_oran": 0.709,
+  "renk_hata": 9.71,
+  "sizinti": 0.051,
+  "d_gt": 21.41,
+  "d_out": 26.4,
+  "chroma_out": 21.19,
+  "bbox": [
+   144,
+   249,
+   144,
+   418
+  ]
+ },
+ {
+  "vaka": 96,
+  "val_idx": 131,
+  "rid": 10,
+  "area": 7713,
+  "boundary": 252,
+  "cov": 0.917,
+  "kayip_oran": 0.528,
+  "renk_hata": 33.51,
+  "sizinti": 0.019,
+  "d_gt": 3.49,
+  "d_out": 14.41,
+  "chroma_out": 34.91,
+  "bbox": [
+   357,
+   460,
+   0,
+   77
+  ]
+ },
+ {
+  "vaka": 97,
+  "val_idx": 64,
+  "rid": 11,
+  "area": 2232,
+  "boundary": 188,
+  "cov": 0.984,
+  "kayip_oran": 0.681,
+  "renk_hata": 38.03,
+  "sizinti": 0.011,
+  "d_gt": 42.48,
+  "d_out": 21.38,
+  "chroma_out": 22.2,
+  "bbox": [
+   824,
+   889,
+   218,
+   266
+  ]
+ },
+ {
+  "vaka": 98,
+  "val_idx": 120,
+  "rid": 16,
+  "area": 2497,
+  "boundary": 185,
+  "cov": 0.903,
+  "kayip_oran": 0.509,
+  "renk_hata": 27.9,
+  "sizinti": 0.001,
+  "d_gt": 5.08,
+  "d_out": 0.51,
+  "chroma_out": 21.42,
+  "bbox": [
+   0,
+   74,
+   323,
+   370
+  ]
+ },
+ {
+  "vaka": 99,
+  "val_idx": 25,
+  "rid": 12,
+  "area": 1755,
+  "boundary": 165,
+  "cov": 0.964,
+  "kayip_oran": 0.503,
+  "renk_hata": 59.58,
+  "sizinti": 0.0,
+  "d_gt": 55.68,
+  "d_out": 0.87,
+  "chroma_out": 20.5,
+  "bbox": [
+   211,
+   271,
+   667,
+   703
+  ]
+ },
+ {
+  "vaka": 100,
+  "val_idx": 155,
+  "rid": 20,
+  "area": 6280,
+  "boundary": 343,
+  "cov": 0.968,
+  "kayip_oran": 0.651,
+  "renk_hata": 35.97,
+  "sizinti": 0.0,
+  "d_gt": 27.82,
+  "d_out": 5.96,
+  "chroma_out": 20.14,
+  "bbox": [
+   0,
+   34,
+   778,
+   1023
+  ]
+ }
+]

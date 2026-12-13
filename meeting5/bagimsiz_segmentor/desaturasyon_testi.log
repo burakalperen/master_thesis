@@ -1,0 +1,125 @@
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+device mps | N_IMG 100 | alphas [1.0, 0.85, 0.7, 0.5, 0.25, 0.0] | fastsam False | yapilacak 100
+[1/100] val #0  12s  toplam 0.2dk  kalan ~20dk
+[2/100] val #1  11s  toplam 0.4dk  kalan ~19dk
+[3/100] val #2  11s  toplam 0.6dk  kalan ~19dk
+[4/100] val #3  12s  toplam 0.8dk  kalan ~18dk
+[5/100] val #4  12s  toplam 1.0dk  kalan ~18dk
+[6/100] val #5  12s  toplam 1.2dk  kalan ~18dk
+[7/100] val #6  13s  toplam 1.4dk  kalan ~18dk
+[8/100] val #7  12s  toplam 1.6dk  kalan ~18dk
+[9/100] val #8  12s  toplam 1.8dk  kalan ~18dk
+[10/100] val #9  12s  toplam 2.0dk  kalan ~18dk
+[11/100] val #10  13s  toplam 2.2dk  kalan ~18dk
+[12/100] val #11  13s  toplam 2.4dk  kalan ~18dk
+[13/100] val #12  13s  toplam 2.6dk  kalan ~18dk
+[14/100] val #13  12s  toplam 2.8dk  kalan ~17dk
+[15/100] val #14  13s  toplam 3.0dk  kalan ~17dk
+[16/100] val #15  12s  toplam 3.2dk  kalan ~17dk
+[17/100] val #16  12s  toplam 3.5dk  kalan ~17dk
+[18/100] val #17  12s  toplam 3.7dk  kalan ~17dk
+[19/100] val #18  12s  toplam 3.9dk  kalan ~16dk
+[20/100] val #19  12s  toplam 4.1dk  kalan ~16dk
+[21/100] val #20  13s  toplam 4.3dk  kalan ~16dk
+[22/100] val #21  12s  toplam 4.5dk  kalan ~16dk
+[23/100] val #22  12s  toplam 4.7dk  kalan ~16dk
+[24/100] val #23  12s  toplam 4.9dk  kalan ~15dk
+[25/100] val #24  12s  toplam 5.1dk  kalan ~15dk
+[26/100] val #25  12s  toplam 5.3dk  kalan ~15dk
+[27/100] val #26  12s  toplam 5.5dk  kalan ~15dk
+[28/100] val #27  12s  toplam 5.7dk  kalan ~15dk
+[29/100] val #28  12s  toplam 5.9dk  kalan ~14dk
+[30/100] val #29  12s  toplam 6.1dk  kalan ~14dk
+[31/100] val #30  12s  toplam 6.3dk  kalan ~14dk
+[32/100] val #31  12s  toplam 6.5dk  kalan ~14dk
+[33/100] val #32  12s  toplam 6.7dk  kalan ~14dk
+[34/100] val #33  12s  toplam 6.9dk  kalan ~13dk
+[35/100] val #34  12s  toplam 7.1dk  kalan ~13dk
+[36/100] val #35  12s  toplam 7.3dk  kalan ~13dk
+[37/100] val #36  12s  toplam 7.5dk  kalan ~13dk
+[38/100] val #37  12s  toplam 7.7dk  kalan ~13dk
+[39/100] val #38  12s  toplam 7.9dk  kalan ~12dk
+[40/100] val #39  12s  toplam 8.1dk  kalan ~12dk
+[41/100] val #40  12s  toplam 8.3dk  kalan ~12dk
+[42/100] val #41  12s  toplam 8.5dk  kalan ~12dk
+[43/100] val #42  12s  toplam 8.7dk  kalan ~11dk
+[44/100] val #43  12s  toplam 8.9dk  kalan ~11dk
+[45/100] val #44  12s  toplam 9.1dk  kalan ~11dk
+[46/100] val #45  12s  toplam 9.3dk  kalan ~11dk
+[47/100] val #46  12s  toplam 9.4dk  kalan ~11dk
+[48/100] val #47  12s  toplam 9.6dk  kalan ~10dk
+[49/100] val #48  12s  toplam 9.8dk  kalan ~10dk
+[50/100] val #49  12s  toplam 10.0dk  kalan ~10dk
+[51/100] val #50  12s  toplam 10.2dk  kalan ~10dk
+[52/100] val #51  12s  toplam 10.4dk  kalan ~10dk
+[53/100] val #52  12s  toplam 10.6dk  kalan ~9dk
+[54/100] val #53  12s  toplam 10.8dk  kalan ~9dk
+[55/100] val #54  12s  toplam 11.0dk  kalan ~9dk
+[56/100] val #55  12s  toplam 11.2dk  kalan ~9dk
+[57/100] val #56  12s  toplam 11.4dk  kalan ~9dk
+[58/100] val #57  12s  toplam 11.6dk  kalan ~8dk
+[59/100] val #58  12s  toplam 11.8dk  kalan ~8dk
+[60/100] val #59  12s  toplam 12.0dk  kalan ~8dk
+[61/100] val #60  12s  toplam 12.2dk  kalan ~8dk
+[62/100] val #61  12s  toplam 12.3dk  kalan ~8dk
+[63/100] val #62  11s  toplam 12.5dk  kalan ~7dk
+[64/100] val #63  11s  toplam 12.7dk  kalan ~7dk
+[65/100] val #64  11s  toplam 12.9dk  kalan ~7dk
+[66/100] val #65  11s  toplam 13.1dk  kalan ~7dk
+[67/100] val #66  11s  toplam 13.3dk  kalan ~7dk
+[68/100] val #67  12s  toplam 13.5dk  kalan ~6dk
+[69/100] val #68  12s  toplam 13.7dk  kalan ~6dk
+[70/100] val #69  12s  toplam 13.9dk  kalan ~6dk
+[71/100] val #70  11s  toplam 14.1dk  kalan ~6dk
+[72/100] val #71  12s  toplam 14.3dk  kalan ~6dk
+[73/100] val #72  11s  toplam 14.5dk  kalan ~5dk
+[74/100] val #73  12s  toplam 14.7dk  kalan ~5dk
+[75/100] val #74  13s  toplam 14.9dk  kalan ~5dk
+[76/100] val #75  11s  toplam 15.1dk  kalan ~5dk
+[77/100] val #76  11s  toplam 15.2dk  kalan ~5dk
+[78/100] val #77  11s  toplam 15.4dk  kalan ~4dk
+[79/100] val #78  12s  toplam 15.6dk  kalan ~4dk
+[80/100] val #79  12s  toplam 15.8dk  kalan ~4dk
+[81/100] val #80  11s  toplam 16.0dk  kalan ~4dk
+[82/100] val #81  11s  toplam 16.2dk  kalan ~4dk
+[83/100] val #82  11s  toplam 16.4dk  kalan ~3dk
+[84/100] val #83  11s  toplam 16.6dk  kalan ~3dk
+[85/100] val #84  11s  toplam 16.8dk  kalan ~3dk
+[86/100] val #85  11s  toplam 17.0dk  kalan ~3dk
+[87/100] val #86  12s  toplam 17.2dk  kalan ~3dk
+[88/100] val #87  11s  toplam 17.4dk  kalan ~2dk
+[89/100] val #88  12s  toplam 17.5dk  kalan ~2dk
+[90/100] val #89  11s  toplam 17.7dk  kalan ~2dk
+[91/100] val #90  11s  toplam 17.9dk  kalan ~2dk
+[92/100] val #91  12s  toplam 18.1dk  kalan ~2dk
+[93/100] val #92  12s  toplam 18.3dk  kalan ~1dk
+[94/100] val #93  12s  toplam 18.5dk  kalan ~1dk
+[95/100] val #94  11s  toplam 18.7dk  kalan ~1dk
+[96/100] val #95  11s  toplam 18.9dk  kalan ~1dk
+[97/100] val #96  11s  toplam 19.1dk  kalan ~1dk
+[98/100] val #97  11s  toplam 19.3dk  kalan ~0dk
+[99/100] val #98  11s  toplam 19.5dk  kalan ~0dk
+[100/100] val #99  11s  toplam 19.7dk  kalan ~0dk
+# Desatürasyon testi — n=100 görüntü, 786 bölge
+
+
+## SAM bölge IoU ortalaması
+
+| varyant | IoU | Δ vs baseline×1 [%95 GA] |
+|---|---|---|
+| baseline×1 | 0.6344 | +0.0000 [+0.0000, +0.0000] |
+| baseline×0.85 | 0.6385 | +0.0041 [+0.0017, +0.0068] |
+| baseline×0.7 | 0.6440 | +0.0098 [+0.0048, +0.0154] |
+| baseline×0.5 | 0.6501 | +0.0157 [+0.0085, +0.0241] |
+| baseline×0.25 | 0.6599 | +0.0254 [+0.0162, +0.0360] |
+| baseline×0 | 0.6646 | +0.0299 [+0.0197, +0.0407] |
+| + Consistency (pseudo-GT)×1 | 0.6752 | +0.0384 [+0.0230, +0.0542] |
+| + Consistency (pseudo-GT)×β | 0.6743 | +0.0375 [+0.0220, +0.0525] |
+| + Consistency (kapalı döngü)×1 | 0.6719 | +0.0369 [+0.0250, +0.0499] |
+| + Consistency (kapalı döngü)×β | 0.6735 | +0.0385 [+0.0261, +0.0513] |
+
+β (sat baseline / sat +SC, görüntü başına) ort 1.179 / 1.172
+DONE — /Users/burak.ayaz/Desktop/burak_ws/master/meeting5/bagimsiz_segmentor/desaturasyon_sonuc.json

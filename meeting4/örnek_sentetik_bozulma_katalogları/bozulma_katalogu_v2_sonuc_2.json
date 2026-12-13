@@ -1,0 +1,237 @@
+{
+ "222": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: sınır-bandı altörnekleme ×16, ±12px": {
+   "psnr": 32.6,
+   "lpips": 0.019,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=10.0": {
+   "psnr": 30.79,
+   "lpips": 0.0385,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 30.79,
+   "lpips": 0.037,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=4px": {
+   "psnr": 30.53,
+   "lpips": 0.0187,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.029": {
+   "psnr": 30.79,
+   "lpips": 0.0744,
+   "tavan": false
+  },
+  "KONTROL: global kayma δ=0.022": {
+   "psnr": 30.79,
+   "lpips": 0.0597,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=27°": {
+   "psnr": 30.79,
+   "lpips": 0.0202,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×2.46": {
+   "psnr": 30.79,
+   "lpips": 0.0346,
+   "tavan": false
+  }
+ },
+ "171": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: sınır-bandı altörnekleme ×16, ±12px": {
+   "psnr": 32.27,
+   "lpips": 0.036,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=10.0": {
+   "psnr": 27.55,
+   "lpips": 0.1305,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 27.55,
+   "lpips": 0.1064,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=6px": {
+   "psnr": 27.63,
+   "lpips": 0.0746,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.064": {
+   "psnr": 27.55,
+   "lpips": 0.077,
+   "tavan": false
+  },
+  "KONTROL: global kayma δ=0.029": {
+   "psnr": 27.55,
+   "lpips": 0.059,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=23°": {
+   "psnr": 27.55,
+   "lpips": 0.066,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×1.44": {
+   "psnr": 27.55,
+   "lpips": 0.0287,
+   "tavan": false
+  }
+ },
+ "143": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: sınır-bandı altörnekleme ×16, ±12px": {
+   "psnr": 29.7,
+   "lpips": 0.0469,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=8.8": {
+   "psnr": 28.07,
+   "lpips": 0.0853,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 28.07,
+   "lpips": 0.0785,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=4px": {
+   "psnr": 27.61,
+   "lpips": 0.0461,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.100": {
+   "psnr": 28.07,
+   "lpips": 0.0308,
+   "tavan": false
+  },
+  "KONTROL: global kayma δ=0.028": {
+   "psnr": 28.07,
+   "lpips": 0.0619,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=20°": {
+   "psnr": 28.07,
+   "lpips": 0.025,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×1.24": {
+   "psnr": 28.07,
+   "lpips": 0.0094,
+   "tavan": false
+  }
+ },
+ "263": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: sınır-bandı altörnekleme ×16, ±12px": {
+   "psnr": 41.63,
+   "lpips": 0.0085,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=13.9": {
+   "psnr": 28.41,
+   "lpips": 0.2096,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 28.41,
+   "lpips": 0.1761,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=3px": {
+   "psnr": 27.9,
+   "lpips": 0.0775,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.500": {
+   "psnr": 98.18,
+   "lpips": 0.0,
+   "tavan": true
+  },
+  "KONTROL: global kayma δ=0.027": {
+   "psnr": 28.41,
+   "lpips": 0.0573,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=40°": {
+   "psnr": 28.41,
+   "lpips": 0.1212,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×1.66": {
+   "psnr": 28.41,
+   "lpips": 0.0503,
+   "tavan": false
+  }
+ },
+ "123": {
+  "orijinal": {
+   "psnr": null,
+   "lpips": 0.0,
+   "tavan": false
+  },
+  "TAŞMA: sınır-bandı altörnekleme ×16, ±12px": {
+   "psnr": 37.87,
+   "lpips": 0.0161,
+   "tavan": false
+  },
+  "TAŞMA: color diffusion σ=8.9": {
+   "psnr": 33.91,
+   "lpips": 0.1012,
+   "tavan": false
+  },
+  "TAŞMA: chroma altörnekleme ×16 (ref.)": {
+   "psnr": 33.91,
+   "lpips": 0.0819,
+   "tavan": false
+  },
+  "TAŞMA: chromatic aberration d=4px": {
+   "psnr": 33.9,
+   "lpips": 0.0508,
+   "tavan": false
+  },
+  "KONTROL: iç-bölge kayması δ=0.137": {
+   "psnr": 33.91,
+   "lpips": 0.0176,
+   "tavan": false
+  },
+  "KONTROL: global kayma δ=0.014": {
+   "psnr": 33.91,
+   "lpips": 0.0354,
+   "tavan": false
+  },
+  "KONTROL: ton döndürme θ=9°": {
+   "psnr": 33.91,
+   "lpips": 0.0318,
+   "tavan": false
+  },
+  "KONTROL: doygunluk ×1.17": {
+   "psnr": 33.91,
+   "lpips": 0.0094,
+   "tavan": false
+  }
+ }
+}

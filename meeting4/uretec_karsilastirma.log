@@ -1,0 +1,72 @@
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+  val0000_r03 uretildi
+  val0001_r09 uretildi
+  val0002_r02 uretildi
+  val0003_r12 uretildi
+  val #4: aday yok
+  val #5: aday yok
+  val #6: aday yok
+  val0007_r06 uretildi
+  val0008_r03 uretildi
+  val0009_r05 uretildi
+  val #10: aday yok
+  val0011_r01 uretildi
+  val0012_r10 uretildi
+  val0013_r06 uretildi
+  val0014_r12 uretildi
+  val0015_r03 uretildi
+  val0016_r23 uretildi
+  val0017_r04 uretildi
+  val #18: aday yok
+  val0019_r13 uretildi
+  val0020_r07 uretildi
+  val0021_r04 uretildi
+  val0022_r08 uretildi
+  val #23: aday yok
+  val0024_r07 uretildi
+  val0025_r07 uretildi
+  val #26: aday yok
+  val0027_r17 uretildi
+  val0028_r14 uretildi
+  val0029_r16 uretildi
+  val0030_r06 uretildi
+  val0031_r21 uretildi
+  val0032_r05 uretildi
+  val0033_r04 uretildi
+  val0034_r12 uretildi
+  val0035_r23 uretildi
+  val0036_r19 uretildi
+  val0037_r10 uretildi
+  val0038_r20 uretildi
+  val #39: aday yok
+  val0040_r40 uretildi
+  val0041_r16 uretildi
+  val0042_r04 uretildi
+  val0043_r03 uretildi
+  val0044_r05 uretildi
+  val0045_r02 uretildi
+  val0046_r03 uretildi
+  val0047_r03 uretildi
+  val0048_r04 uretildi
+  val0049_r03 uretildi
+  val0050_r10 uretildi
+  val0051_r08 uretildi
+  val0052_r04 uretildi
+  val #53: aday yok
+  val0054_r01 uretildi
+  val0055_r18 uretildi
+  val0056_r16 uretildi
+  val0057_r05 uretildi
+  val0058_r01 uretildi
+  val0059_r09 uretildi
+  val0060_r13 uretildi
+  val0061_r14 uretildi
+  val #62: aday yok
+  val0063_r34 uretildi

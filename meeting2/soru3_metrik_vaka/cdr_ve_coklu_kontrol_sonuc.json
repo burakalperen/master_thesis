@@ -1,0 +1,842 @@
+{
+ "37": {
+  "orijinal": {
+   "miou": 0.9342,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.8657,
+   "psnr": 30.67,
+   "lpips": 0.0672,
+   "cdr": 0.9767
+  },
+  "bleeding r=16": {
+   "miou": 0.6872,
+   "psnr": 27.52,
+   "lpips": 0.1218,
+   "cdr": 0.975
+  },
+  "bleeding r=32": {
+   "miou": 0.6013,
+   "psnr": 24.92,
+   "lpips": 0.1961,
+   "cdr": 0.9617
+  },
+  "altornekleme x4": {
+   "miou": 0.9465,
+   "psnr": 43.29,
+   "lpips": 0.0063,
+   "cdr": 0.9931
+  },
+  "altornekleme x8": {
+   "miou": 0.9493,
+   "psnr": 39.0,
+   "lpips": 0.0269,
+   "cdr": 0.9896
+  },
+  "altornekleme x16": {
+   "miou": 0.9475,
+   "psnr": 35.79,
+   "lpips": 0.0495,
+   "cdr": 0.976
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.9252,
+   "psnr": 24.92,
+   "lpips": 0.1232,
+   "cdr": 0.9807
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.9256,
+   "psnr": 21.57,
+   "lpips": 0.1961,
+   "cdr": 0.9796
+  }
+ },
+ "1": {
+  "orijinal": {
+   "miou": 0.8822,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.7596,
+   "psnr": 33.53,
+   "lpips": 0.0376,
+   "cdr": 0.999
+  },
+  "bleeding r=16": {
+   "miou": 0.6371,
+   "psnr": 29.79,
+   "lpips": 0.0756,
+   "cdr": 0.9944
+  },
+  "bleeding r=32": {
+   "miou": 0.5794,
+   "psnr": 26.81,
+   "lpips": 0.1344,
+   "cdr": 0.9953
+  },
+  "altornekleme x4": {
+   "miou": 0.8813,
+   "psnr": 41.5,
+   "lpips": 0.011,
+   "cdr": 0.9967
+  },
+  "altornekleme x8": {
+   "miou": 0.8564,
+   "psnr": 36.69,
+   "lpips": 0.0427,
+   "cdr": 0.9925
+  },
+  "altornekleme x16": {
+   "miou": 0.8404,
+   "psnr": 33.29,
+   "lpips": 0.0868,
+   "cdr": 0.9897
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8811,
+   "psnr": 26.81,
+   "lpips": 0.0931,
+   "cdr": 0.9975
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8792,
+   "psnr": 24.57,
+   "lpips": 0.1345,
+   "cdr": 0.9974
+  }
+ },
+ "30": {
+  "orijinal": {
+   "miou": 0.8768,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.7435,
+   "psnr": 32.85,
+   "lpips": 0.0332,
+   "cdr": 0.994
+  },
+  "bleeding r=16": {
+   "miou": 0.6349,
+   "psnr": 29.65,
+   "lpips": 0.0682,
+   "cdr": 0.9818
+  },
+  "bleeding r=32": {
+   "miou": 0.6122,
+   "psnr": 27.01,
+   "lpips": 0.1254,
+   "cdr": 0.9943
+  },
+  "altornekleme x4": {
+   "miou": 0.8735,
+   "psnr": 43.91,
+   "lpips": 0.0128,
+   "cdr": 0.9981
+  },
+  "altornekleme x8": {
+   "miou": 0.8659,
+   "psnr": 38.4,
+   "lpips": 0.0528,
+   "cdr": 0.9978
+  },
+  "altornekleme x16": {
+   "miou": 0.7179,
+   "psnr": 34.25,
+   "lpips": 0.0938,
+   "cdr": 0.9935
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8707,
+   "psnr": 27.01,
+   "lpips": 0.1331,
+   "cdr": 0.9962
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8707,
+   "psnr": 27.41,
+   "lpips": 0.1255,
+   "cdr": 0.9968
+  }
+ },
+ "8": {
+  "orijinal": {
+   "miou": 0.8203,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.6298,
+   "psnr": 32.93,
+   "lpips": 0.0697,
+   "cdr": 0.9859
+  },
+  "bleeding r=16": {
+   "miou": 0.6046,
+   "psnr": 29.57,
+   "lpips": 0.1017,
+   "cdr": 0.9828
+  },
+  "bleeding r=32": {
+   "miou": 0.5669,
+   "psnr": 26.77,
+   "lpips": 0.1529,
+   "cdr": 0.9829
+  },
+  "altornekleme x4": {
+   "miou": 0.8174,
+   "psnr": 41.99,
+   "lpips": 0.0117,
+   "cdr": 0.9882
+  },
+  "altornekleme x8": {
+   "miou": 0.8067,
+   "psnr": 38.65,
+   "lpips": 0.0503,
+   "cdr": 0.9762
+  },
+  "altornekleme x16": {
+   "miou": 0.8232,
+   "psnr": 36.11,
+   "lpips": 0.0874,
+   "cdr": 0.9753
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8005,
+   "psnr": 26.77,
+   "lpips": 0.0611,
+   "cdr": 0.9842
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.7904,
+   "psnr": 21.57,
+   "lpips": 0.153,
+   "cdr": 0.9935
+  }
+ },
+ "21": {
+  "orijinal": {
+   "miou": 0.8604,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.6844,
+   "psnr": 29.29,
+   "lpips": 0.129,
+   "cdr": 0.9943
+  },
+  "bleeding r=16": {
+   "miou": 0.6502,
+   "psnr": 25.91,
+   "lpips": 0.2004,
+   "cdr": 0.9873
+  },
+  "bleeding r=32": {
+   "miou": 0.644,
+   "psnr": 23.41,
+   "lpips": 0.2758,
+   "cdr": 0.9752
+  },
+  "altornekleme x4": {
+   "miou": 0.8553,
+   "psnr": 42.09,
+   "lpips": 0.0076,
+   "cdr": 0.994
+  },
+  "altornekleme x8": {
+   "miou": 0.8515,
+   "psnr": 37.2,
+   "lpips": 0.0344,
+   "cdr": 0.9941
+  },
+  "altornekleme x16": {
+   "miou": 0.8273,
+   "psnr": 33.6,
+   "lpips": 0.0754,
+   "cdr": 0.9965
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8617,
+   "psnr": 23.41,
+   "lpips": 0.1444,
+   "cdr": 0.9867
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8551,
+   "psnr": 17.7,
+   "lpips": 0.2756,
+   "cdr": 0.9854
+  }
+ },
+ "12": {
+  "orijinal": {
+   "miou": 0.8357,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.6366,
+   "psnr": 32.2,
+   "lpips": 0.0763,
+   "cdr": 0.9923
+  },
+  "bleeding r=16": {
+   "miou": 0.6311,
+   "psnr": 28.8,
+   "lpips": 0.1376,
+   "cdr": 0.976
+  },
+  "bleeding r=32": {
+   "miou": 0.598,
+   "psnr": 26.27,
+   "lpips": 0.2278,
+   "cdr": 0.9647
+  },
+  "altornekleme x4": {
+   "miou": 0.8464,
+   "psnr": 43.15,
+   "lpips": 0.0193,
+   "cdr": 0.9927
+  },
+  "altornekleme x8": {
+   "miou": 0.8182,
+   "psnr": 37.19,
+   "lpips": 0.0755,
+   "cdr": 0.9756
+  },
+  "altornekleme x16": {
+   "miou": 0.7775,
+   "psnr": 33.15,
+   "lpips": 0.1445,
+   "cdr": 0.9688
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8376,
+   "psnr": 26.27,
+   "lpips": 0.112,
+   "cdr": 0.9886
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8364,
+   "psnr": 20.48,
+   "lpips": 0.2278,
+   "cdr": 0.9955
+  }
+ },
+ "14": {
+  "orijinal": {
+   "miou": 0.7898,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.5984,
+   "psnr": 35.65,
+   "lpips": 0.0305,
+   "cdr": 0.9865
+  },
+  "bleeding r=16": {
+   "miou": 0.5982,
+   "psnr": 32.64,
+   "lpips": 0.0598,
+   "cdr": 0.9743
+  },
+  "bleeding r=32": {
+   "miou": 0.647,
+   "psnr": 29.8,
+   "lpips": 0.107,
+   "cdr": 0.9599
+  },
+  "altornekleme x4": {
+   "miou": 0.7888,
+   "psnr": 45.07,
+   "lpips": 0.0065,
+   "cdr": 0.9987
+  },
+  "altornekleme x8": {
+   "miou": 0.7481,
+   "psnr": 40.13,
+   "lpips": 0.0251,
+   "cdr": 0.988
+  },
+  "altornekleme x16": {
+   "miou": 0.7352,
+   "psnr": 36.87,
+   "lpips": 0.0474,
+   "cdr": 0.9858
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.7862,
+   "psnr": 29.8,
+   "lpips": 0.0674,
+   "cdr": 0.9888
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.7816,
+   "psnr": 26.72,
+   "lpips": 0.1069,
+   "cdr": 0.9827
+  }
+ },
+ "29": {
+  "orijinal": {
+   "miou": 0.8065,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.6896,
+   "psnr": 28.1,
+   "lpips": 0.0776,
+   "cdr": 0.9832
+  },
+  "bleeding r=16": {
+   "miou": 0.6178,
+   "psnr": 25.32,
+   "lpips": 0.139,
+   "cdr": 0.9844
+  },
+  "bleeding r=32": {
+   "miou": 0.6549,
+   "psnr": 22.96,
+   "lpips": 0.2213,
+   "cdr": 0.9739
+  },
+  "altornekleme x4": {
+   "miou": 0.8184,
+   "psnr": 33.89,
+   "lpips": 0.0226,
+   "cdr": 0.9963
+  },
+  "altornekleme x8": {
+   "miou": 0.7692,
+   "psnr": 30.09,
+   "lpips": 0.0747,
+   "cdr": 0.9812
+  },
+  "altornekleme x16": {
+   "miou": 0.7279,
+   "psnr": 27.42,
+   "lpips": 0.135,
+   "cdr": 0.9781
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8156,
+   "psnr": 22.96,
+   "lpips": 0.127,
+   "cdr": 0.996
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8263,
+   "psnr": 19.38,
+   "lpips": 0.2213,
+   "cdr": 0.9929
+  }
+ },
+ "38": {
+  "orijinal": {
+   "miou": 0.7853,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.6802,
+   "psnr": 29.87,
+   "lpips": 0.0467,
+   "cdr": 0.984
+  },
+  "bleeding r=16": {
+   "miou": 0.6023,
+   "psnr": 26.89,
+   "lpips": 0.0892,
+   "cdr": 0.9805
+  },
+  "bleeding r=32": {
+   "miou": 0.6021,
+   "psnr": 24.36,
+   "lpips": 0.1655,
+   "cdr": 0.9593
+  },
+  "altornekleme x4": {
+   "miou": 0.7914,
+   "psnr": 39.04,
+   "lpips": 0.0157,
+   "cdr": 0.9971
+  },
+  "altornekleme x8": {
+   "miou": 0.7567,
+   "psnr": 32.89,
+   "lpips": 0.0654,
+   "cdr": 0.995
+  },
+  "altornekleme x16": {
+   "miou": 0.7497,
+   "psnr": 29.24,
+   "lpips": 0.1315,
+   "cdr": 0.9698
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.778,
+   "psnr": 24.36,
+   "lpips": 0.1105,
+   "cdr": 0.9949
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.7815,
+   "psnr": 21.54,
+   "lpips": 0.1657,
+   "cdr": 0.9801
+  }
+ },
+ "13": {
+  "orijinal": {
+   "miou": 0.8097,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.7672,
+   "psnr": 29.29,
+   "lpips": 0.0761,
+   "cdr": 0.9897
+  },
+  "bleeding r=16": {
+   "miou": 0.6403,
+   "psnr": 26.33,
+   "lpips": 0.1389,
+   "cdr": 0.9755
+  },
+  "bleeding r=32": {
+   "miou": 0.6038,
+   "psnr": 23.89,
+   "lpips": 0.2165,
+   "cdr": 0.9706
+  },
+  "altornekleme x4": {
+   "miou": 0.8019,
+   "psnr": 41.99,
+   "lpips": 0.0097,
+   "cdr": 0.9915
+  },
+  "altornekleme x8": {
+   "miou": 0.8144,
+   "psnr": 37.2,
+   "lpips": 0.042,
+   "cdr": 0.9766
+  },
+  "altornekleme x16": {
+   "miou": 0.8237,
+   "psnr": 32.97,
+   "lpips": 0.0817,
+   "cdr": 0.9752
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8072,
+   "psnr": 23.89,
+   "lpips": 0.1227,
+   "cdr": 0.9792
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8008,
+   "psnr": 19.38,
+   "lpips": 0.2165,
+   "cdr": 0.979
+  }
+ },
+ "36": {
+  "orijinal": {
+   "miou": 0.7671,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.6808,
+   "psnr": 26.1,
+   "lpips": 0.1121,
+   "cdr": 0.9917
+  },
+  "bleeding r=16": {
+   "miou": 0.605,
+   "psnr": 23.05,
+   "lpips": 0.1951,
+   "cdr": 0.9747
+  },
+  "bleeding r=32": {
+   "miou": 0.6228,
+   "psnr": 20.29,
+   "lpips": 0.3016,
+   "cdr": 0.9681
+  },
+  "altornekleme x4": {
+   "miou": 0.7608,
+   "psnr": 36.48,
+   "lpips": 0.0174,
+   "cdr": 0.9948
+  },
+  "altornekleme x8": {
+   "miou": 0.746,
+   "psnr": 32.49,
+   "lpips": 0.0593,
+   "cdr": 0.9967
+  },
+  "altornekleme x16": {
+   "miou": 0.7261,
+   "psnr": 29.24,
+   "lpips": 0.1049,
+   "cdr": 0.9874
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.7437,
+   "psnr": 20.29,
+   "lpips": 0.1498,
+   "cdr": 0.9954
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.7161,
+   "psnr": 14.91,
+   "lpips": 0.3016,
+   "cdr": 0.9943
+  }
+ },
+ "2": {
+  "orijinal": {
+   "miou": 0.8632,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.7447,
+   "psnr": 31.02,
+   "lpips": 0.0755,
+   "cdr": 0.9959
+  },
+  "bleeding r=16": {
+   "miou": 0.7079,
+   "psnr": 27.52,
+   "lpips": 0.1434,
+   "cdr": 0.9842
+  },
+  "bleeding r=32": {
+   "miou": 0.7254,
+   "psnr": 24.74,
+   "lpips": 0.2638,
+   "cdr": 0.9848
+  },
+  "altornekleme x4": {
+   "miou": 0.854,
+   "psnr": 41.61,
+   "lpips": 0.0104,
+   "cdr": 0.9943
+  },
+  "altornekleme x8": {
+   "miou": 0.8106,
+   "psnr": 37.24,
+   "lpips": 0.0382,
+   "cdr": 0.9929
+  },
+  "altornekleme x16": {
+   "miou": 0.7789,
+   "psnr": 34.65,
+   "lpips": 0.065,
+   "cdr": 0.9936
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8448,
+   "psnr": 24.74,
+   "lpips": 0.1445,
+   "cdr": 0.9989
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8416,
+   "psnr": 19.17,
+   "lpips": 0.2637,
+   "cdr": 0.9944
+  }
+ },
+ "25": {
+  "orijinal": {
+   "miou": 0.8964,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.7635,
+   "psnr": 32.45,
+   "lpips": 0.0412,
+   "cdr": 0.9939
+  },
+  "bleeding r=16": {
+   "miou": 0.7441,
+   "psnr": 29.12,
+   "lpips": 0.0821,
+   "cdr": 0.9925
+  },
+  "bleeding r=32": {
+   "miou": 0.757,
+   "psnr": 26.0,
+   "lpips": 0.1571,
+   "cdr": 0.995
+  },
+  "altornekleme x4": {
+   "miou": 0.8856,
+   "psnr": 44.2,
+   "lpips": 0.0117,
+   "cdr": 0.9989
+  },
+  "altornekleme x8": {
+   "miou": 0.8091,
+   "psnr": 37.74,
+   "lpips": 0.0587,
+   "cdr": 0.9826
+  },
+  "altornekleme x16": {
+   "miou": 0.6954,
+   "psnr": 33.23,
+   "lpips": 0.1163,
+   "cdr": 0.9887
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8878,
+   "psnr": 26.0,
+   "lpips": 0.106,
+   "cdr": 0.9981
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8846,
+   "psnr": 23.53,
+   "lpips": 0.157,
+   "cdr": 0.9986
+  }
+ },
+ "24": {
+  "orijinal": {
+   "miou": 0.8878,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.7192,
+   "psnr": 33.19,
+   "lpips": 0.0287,
+   "cdr": 0.9982
+  },
+  "bleeding r=16": {
+   "miou": 0.7358,
+   "psnr": 29.85,
+   "lpips": 0.0617,
+   "cdr": 0.9945
+  },
+  "bleeding r=32": {
+   "miou": 0.7321,
+   "psnr": 26.3,
+   "lpips": 0.1285,
+   "cdr": 0.9913
+  },
+  "altornekleme x4": {
+   "miou": 0.8801,
+   "psnr": 38.11,
+   "lpips": 0.0164,
+   "cdr": 0.9933
+  },
+  "altornekleme x8": {
+   "miou": 0.8058,
+   "psnr": 33.28,
+   "lpips": 0.0635,
+   "cdr": 0.9902
+  },
+  "altornekleme x16": {
+   "miou": 0.8036,
+   "psnr": 30.57,
+   "lpips": 0.1222,
+   "cdr": 0.9872
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8591,
+   "psnr": 26.3,
+   "lpips": 0.106,
+   "cdr": 0.9931
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8566,
+   "psnr": 25.0,
+   "lpips": 0.1287,
+   "cdr": 0.9936
+  }
+ },
+ "20": {
+  "orijinal": {
+   "miou": 0.7985,
+   "psnr": null,
+   "lpips": 0.0,
+   "cdr": 1.0
+  },
+  "bleeding r=8": {
+   "miou": 0.652,
+   "psnr": 31.51,
+   "lpips": 0.0602,
+   "cdr": 0.9919
+  },
+  "bleeding r=16": {
+   "miou": 0.6524,
+   "psnr": 28.18,
+   "lpips": 0.1231,
+   "cdr": 0.9811
+  },
+  "bleeding r=32": {
+   "miou": 0.6703,
+   "psnr": 25.84,
+   "lpips": 0.2011,
+   "cdr": 0.977
+  },
+  "altornekleme x4": {
+   "miou": 0.7858,
+   "psnr": 44.51,
+   "lpips": 0.0061,
+   "cdr": 0.9946
+  },
+  "altornekleme x8": {
+   "miou": 0.7601,
+   "psnr": 38.07,
+   "lpips": 0.0292,
+   "cdr": 0.9924
+  },
+  "altornekleme x16": {
+   "miou": 0.7497,
+   "psnr": 34.04,
+   "lpips": 0.0581,
+   "cdr": 0.9827
+  },
+  "kontrol (e\u015fit-PSNR, r=32)": {
+   "miou": 0.8204,
+   "psnr": 25.84,
+   "lpips": 0.1177,
+   "cdr": 0.9959
+  },
+  "kontrol (e\u015fit-LPIPS, r=32)": {
+   "miou": 0.8184,
+   "psnr": 22.33,
+   "lpips": 0.2009,
+   "cdr": 0.9939
+  }
+ }
+}

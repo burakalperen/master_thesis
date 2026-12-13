@@ -1,0 +1,110 @@
+[
+ {
+  "val_idx": 9,
+  "Baseline (yalnız MSE)": {
+   "iou": 0.0295,
+   "psnr": 24.37,
+   "lpips": 0.0848
+  },
+  "+ Consistency (pseudo-GT)": {
+   "iou": 0.9421,
+   "psnr": 26.09,
+   "lpips": 0.0798
+  },
+  "+ Consistency (kapalı döngü)": {
+   "iou": 0.2691,
+   "psnr": 25.84,
+   "lpips": 0.0835
+  }
+ },
+ {
+  "val_idx": 47,
+  "Baseline (yalnız MSE)": {
+   "iou": 0.0208,
+   "psnr": 16.19,
+   "lpips": 0.3256
+  },
+  "+ Consistency (pseudo-GT)": {
+   "iou": 0.9186,
+   "psnr": 17.09,
+   "lpips": 0.2943
+  },
+  "+ Consistency (kapalı döngü)": {
+   "iou": 0.899,
+   "psnr": 17.02,
+   "lpips": 0.2849
+  }
+ },
+ {
+  "val_idx": 88,
+  "Baseline (yalnız MSE)": {
+   "iou": 0.1095,
+   "psnr": 22.03,
+   "lpips": 0.3053
+  },
+  "+ Consistency (pseudo-GT)": {
+   "iou": 0.9486,
+   "psnr": 21.68,
+   "lpips": 0.3381
+  },
+  "+ Consistency (kapalı döngü)": {
+   "iou": 0.0646,
+   "psnr": 22.19,
+   "lpips": 0.3234
+  }
+ },
+ {
+  "val_idx": 94,
+  "Baseline (yalnız MSE)": {
+   "iou": 0.0181,
+   "psnr": 19.31,
+   "lpips": 0.2475
+  },
+  "+ Consistency (pseudo-GT)": {
+   "iou": 0.8552,
+   "psnr": 18.48,
+   "lpips": 0.2898
+  },
+  "+ Consistency (kapalı döngü)": {
+   "iou": 0.4799,
+   "psnr": 18.64,
+   "lpips": 0.3037
+  }
+ },
+ {
+  "val_idx": 54,
+  "Baseline (yalnız MSE)": {
+   "iou": 0.0995,
+   "psnr": 24.27,
+   "lpips": 0.1312
+  },
+  "+ Consistency (pseudo-GT)": {
+   "iou": 0.9003,
+   "psnr": 22.71,
+   "lpips": 0.1828
+  },
+  "+ Consistency (kapalı döngü)": {
+   "iou": 0.1183,
+   "psnr": 23.4,
+   "lpips": 0.1692
+  }
+ },
+ {
+  "val_idx": 18,
+  "Baseline (yalnız MSE)": {
+   "iou": 0.2015,
+   "psnr": 26.27,
+   "lpips": 0.109
+  },
+  "+ Consistency (pseudo-GT)": {
+   "iou": 0.9744,
+   "psnr": 29.33,
+   "lpips": 0.0501
+  },
+  "+ Consistency (kapalı döngü)": {
+   "iou": 0.9766,
+   "psnr": 29.11,
+   "lpips": 0.0532
+  }
+ }
+]

@@ -1,0 +1,46 @@
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+secili bolge 50 | dozlar [42.0, 38.0, 34.0, 30.0, 26.0] | olculecek bolge 30 | workers 2 | device mps
+/Users/burak.ayaz/Desktop/burak_ws/master/meeting5/duyarlilik_secicilik_v2/bolge_olcum.py:178: FutureWarning: `binary_dilation` is deprecated since version 0.26 and will be removed in version 0.28. Use `skimage.morphology.dilation` instead. Note the lack of mirroring for non-symmetric footprints (see docstring notes).
+  band = binary_dilation(region, disk(CDR_BAND)) & ~(region & ~binary_dilation(~region, disk(CDR_BAND)))
+[1/30] val0030_r02  35 hucre  93s  toplam 1.5dk  kalan ~45dk
+[2/30] val0031_r03  35 hucre  71s  toplam 2.7dk  kalan ~38dk
+[3/30] val0032_r05  35 hucre  68s  toplam 3.9dk  kalan ~35dk
+[4/30] val0034_r02  35 hucre  69s  toplam 5.0dk  kalan ~33dk
+[5/30] val0035_r08  35 hucre  63s  toplam 6.1dk  kalan ~30dk
+[6/30] val0036_r08  35 hucre  67s  toplam 7.2dk  kalan ~29dk
+[7/30] val0037_r10  35 hucre  70s  toplam 8.4dk  kalan ~27dk
+[8/30] val0038_r08  35 hucre  68s  toplam 9.5dk  kalan ~26dk
+[9/30] val0040_r07  35 hucre  67s  toplam 10.6dk  kalan ~25dk
+[10/30] val0042_r01  35 hucre  80s  toplam 11.9dk  kalan ~24dk
+[11/30] val0044_r02  35 hucre  61s  toplam 13.0dk  kalan ~22dk
+[12/30] val0045_r02  35 hucre  50s  toplam 13.8dk  kalan ~21dk
+[13/30] val0046_r03  35 hucre  54s  toplam 14.7dk  kalan ~19dk
+[14/30] val0047_r03  35 hucre  50s  toplam 15.6dk  kalan ~18dk
+[15/30] val0048_r04  35 hucre  52s  toplam 16.4dk  kalan ~16dk
+[16/30] val0049_r02  35 hucre  53s  toplam 17.3dk  kalan ~15dk
+[17/30] val0050_r10  35 hucre  49s  toplam 18.1dk  kalan ~14dk
+[18/30] val0051_r03  35 hucre  53s  toplam 19.0dk  kalan ~13dk
+[19/30] val0056_r02  35 hucre  53s  toplam 19.9dk  kalan ~12dk
+[20/30] val0057_r01  35 hucre  54s  toplam 20.8dk  kalan ~10dk
+[21/30] val0058_r01  35 hucre  54s  toplam 21.7dk  kalan ~9dk
+[22/30] val0060_r01  35 hucre  54s  toplam 22.6dk  kalan ~8dk
+[23/30] val0061_r04  35 hucre  55s  toplam 23.5dk  kalan ~7dk
+[24/30] val0063_r15  35 hucre  50s  toplam 24.3dk  kalan ~6dk
+[25/30] val0065_r01  35 hucre  51s  toplam 25.2dk  kalan ~5dk
+[26/30] val0066_r02  35 hucre  51s  toplam 26.0dk  kalan ~4dk
+[27/30] val0067_r01  35 hucre  56s  toplam 27.0dk  kalan ~3dk
+[28/30] val0068_r03  35 hucre  49s  toplam 27.8dk  kalan ~2dk
+[29/30] val0070_r09  35 hucre  50s  toplam 28.6dk  kalan ~1dk
+[30/30] val0071_r02  35 hucre  54s  toplam 29.5dk  kalan ~0dk
+[uyari] lpips yok (import of lpips halted; None in sys.modules); LPIPS sutunu nan
+[uyari] lpips yok (import of lpips halted; None in sys.modules); LPIPS sutunu nan
+[uyari] lpips yok (import of lpips halted; None in sys.modules); LPIPS sutunu nan
+[uyari] lpips yok (import of lpips halted; None in sys.modules); LPIPS sutunu nan
+DONE — /Users/burak.ayaz/Desktop/burak_ws/master/meeting5/duyarlilik_secicilik_v2/bolge_olcum_sonuc.json

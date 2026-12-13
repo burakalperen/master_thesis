@@ -1,0 +1,8 @@
+{
+  "kapali_dongu_loss": 0.18066711723804474,
+  "unet_gradyan_alan_parametre": "64/64",
+  "sam_cikti_dali_gradyanli_parametre": 0,
+  "sam_gri_dali_gradyanli_parametre": 0,
+  "mikro_gradcheck_bce_dice": true,
+  "beklenen": "U-Net 64/64, her iki SAM 0, gradcheck True"
+}

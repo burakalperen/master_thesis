@@ -1,0 +1,129 @@
+FastSAM gri-256 eksik goruntu: 92 (208..299); tekrar uretim kontrolu: ['0', '1', '2']
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+kayitli 0 | yapilacak 95 | device mps
+[1/95] val 0  2.9s  toplam 0.0dk  kalan ~5dk
+[2/95] val 1  1.0s  toplam 0.1dk  kalan ~3dk
+[3/95] val 2  1.0s  toplam 0.1dk  kalan ~3dk
+[4/95] val 208  0.8s  toplam 0.1dk  kalan ~2dk
+[5/95] val 209  0.9s  toplam 0.1dk  kalan ~2dk
+[6/95] val 210  0.7s  toplam 0.1dk  kalan ~2dk
+[7/95] val 211  1.3s  toplam 0.1dk  kalan ~2dk
+[8/95] val 212  0.8s  toplam 0.2dk  kalan ~2dk
+[9/95] val 213  0.7s  toplam 0.2dk  kalan ~2dk
+[10/95] val 214  0.7s  toplam 0.2dk  kalan ~2dk
+[11/95] val 215  0.8s  toplam 0.2dk  kalan ~1dk
+[12/95] val 216  0.8s  toplam 0.2dk  kalan ~1dk
+[13/95] val 217  0.9s  toplam 0.2dk  kalan ~1dk
+[14/95] val 218  0.9s  toplam 0.2dk  kalan ~1dk
+[15/95] val 219  1.0s  toplam 0.3dk  kalan ~1dk
+[16/95] val 220  1.3s  toplam 0.3dk  kalan ~1dk
+[17/95] val 221  0.8s  toplam 0.3dk  kalan ~1dk
+[18/95] val 222  0.7s  toplam 0.3dk  kalan ~1dk
+[19/95] val 223  1.4s  toplam 0.3dk  kalan ~1dk
+[20/95] val 224  1.0s  toplam 0.3dk  kalan ~1dk
+[21/95] val 225  0.7s  toplam 0.3dk  kalan ~1dk
+[22/95] val 226  0.7s  toplam 0.4dk  kalan ~1dk
+[23/95] val 227  1.2s  toplam 0.4dk  kalan ~1dk
+[24/95] val 228  0.6s  toplam 0.4dk  kalan ~1dk
+[25/95] val 229  0.8s  toplam 0.4dk  kalan ~1dk
+[26/95] val 230  1.3s  toplam 0.4dk  kalan ~1dk
+[27/95] val 231  1.0s  toplam 0.4dk  kalan ~1dk
+[28/95] val 232  1.0s  toplam 0.5dk  kalan ~1dk
+[29/95] val 233  0.6s  toplam 0.5dk  kalan ~1dk
+[30/95] val 234  0.8s  toplam 0.5dk  kalan ~1dk
+[31/95] val 235  0.7s  toplam 0.5dk  kalan ~1dk
+[32/95] val 236  0.8s  toplam 0.5dk  kalan ~1dk
+[33/95] val 237  0.8s  toplam 0.5dk  kalan ~1dk
+[34/95] val 238  0.8s  toplam 0.5dk  kalan ~1dk
+[35/95] val 239  0.8s  toplam 0.5dk  kalan ~1dk
+[36/95] val 240  0.7s  toplam 0.6dk  kalan ~1dk
+[37/95] val 241  0.8s  toplam 0.6dk  kalan ~1dk
+[38/95] val 242  0.7s  toplam 0.6dk  kalan ~1dk
+[39/95] val 243  0.7s  toplam 0.6dk  kalan ~1dk
+[40/95] val 244  0.7s  toplam 0.6dk  kalan ~1dk
+[41/95] val 245  0.9s  toplam 0.6dk  kalan ~1dk
+[42/95] val 246  1.1s  toplam 0.6dk  kalan ~1dk
+[43/95] val 247  0.8s  toplam 0.7dk  kalan ~1dk
+[44/95] val 248  0.9s  toplam 0.7dk  kalan ~1dk
+[45/95] val 249  0.7s  toplam 0.7dk  kalan ~1dk
+[46/95] val 250  1.2s  toplam 0.7dk  kalan ~1dk
+[47/95] val 251  1.0s  toplam 0.7dk  kalan ~1dk
+[48/95] val 252  0.7s  toplam 0.7dk  kalan ~1dk
+[49/95] val 253  1.1s  toplam 0.7dk  kalan ~1dk
+[50/95] val 254  0.9s  toplam 0.8dk  kalan ~1dk
+[51/95] val 255  0.8s  toplam 0.8dk  kalan ~1dk
+[52/95] val 256  0.7s  toplam 0.8dk  kalan ~1dk
+[53/95] val 257  0.8s  toplam 0.8dk  kalan ~1dk
+[54/95] val 258  0.8s  toplam 0.8dk  kalan ~1dk
+[55/95] val 259  0.7s  toplam 0.8dk  kalan ~1dk
+[56/95] val 260  0.9s  toplam 0.8dk  kalan ~1dk
+[57/95] val 261  0.7s  toplam 0.9dk  kalan ~1dk
+[58/95] val 262  0.9s  toplam 0.9dk  kalan ~1dk
+[59/95] val 263  0.7s  toplam 0.9dk  kalan ~1dk
+[60/95] val 264  0.8s  toplam 0.9dk  kalan ~1dk
+[61/95] val 265  0.8s  toplam 0.9dk  kalan ~1dk
+[62/95] val 266  0.7s  toplam 0.9dk  kalan ~0dk
+[63/95] val 267  0.7s  toplam 0.9dk  kalan ~0dk
+[64/95] val 268  0.7s  toplam 0.9dk  kalan ~0dk
+[65/95] val 269  0.9s  toplam 1.0dk  kalan ~0dk
+[66/95] val 270  1.0s  toplam 1.0dk  kalan ~0dk
+[67/95] val 271  0.9s  toplam 1.0dk  kalan ~0dk
+[68/95] val 272  0.8s  toplam 1.0dk  kalan ~0dk
+[69/95] val 273  0.9s  toplam 1.0dk  kalan ~0dk
+[70/95] val 274  0.7s  toplam 1.0dk  kalan ~0dk
+[71/95] val 275  0.8s  toplam 1.0dk  kalan ~0dk
+[72/95] val 276  0.8s  toplam 1.1dk  kalan ~0dk
+[73/95] val 277  0.7s  toplam 1.1dk  kalan ~0dk
+[74/95] val 278  0.8s  toplam 1.1dk  kalan ~0dk
+[75/95] val 279  0.8s  toplam 1.1dk  kalan ~0dk
+[76/95] val 280  0.7s  toplam 1.1dk  kalan ~0dk
+[77/95] val 281  1.3s  toplam 1.1dk  kalan ~0dk
+[78/95] val 282  0.7s  toplam 1.1dk  kalan ~0dk
+[79/95] val 283  1.1s  toplam 1.2dk  kalan ~0dk
+[80/95] val 284  1.1s  toplam 1.2dk  kalan ~0dk
+[81/95] val 285  0.7s  toplam 1.2dk  kalan ~0dk
+[82/95] val 286  0.6s  toplam 1.2dk  kalan ~0dk
+[83/95] val 287  0.7s  toplam 1.2dk  kalan ~0dk
+[84/95] val 288  0.8s  toplam 1.2dk  kalan ~0dk
+[85/95] val 289  0.8s  toplam 1.2dk  kalan ~0dk
+[86/95] val 290  1.1s  toplam 1.3dk  kalan ~0dk
+[87/95] val 291  0.7s  toplam 1.3dk  kalan ~0dk
+[88/95] val 292  0.7s  toplam 1.3dk  kalan ~0dk
+[89/95] val 293  0.6s  toplam 1.3dk  kalan ~0dk
+[90/95] val 294  0.8s  toplam 1.3dk  kalan ~0dk
+[91/95] val 295  0.6s  toplam 1.3dk  kalan ~0dk
+[92/95] val 296  0.7s  toplam 1.3dk  kalan ~0dk
+[93/95] val 297  0.8s  toplam 1.3dk  kalan ~0dk
+[94/95] val 298  0.7s  toplam 1.3dk  kalan ~0dk
+[95/95] val 299  0.8s  toplam 1.4dk  kalan ~0dk
+FastSAM tekrar uretim (3 goruntu) en buyuk fark: 0.00e+00
+yazildi: /Users/burak.ayaz/Desktop/burak_ws/master/rapor/duzeltmeler/cikti/c1_gri256_300_sonuc.json
+yazildi: /Users/burak.ayaz/Desktop/burak_ws/master/rapor/duzeltmeler/cikti/c1_gri256_300.md
+# C1 — model − gri-256, 300 val görüntüsü (görüntü düzeyi bootstrap %95 GA)
+
+Kaynak: SAM/M2F gri-256 değerleri ölçüm kaydındaki 'Gri giriş 256→1024' satırı (300 görüntü); FastSAM 0–207 kayıttan, 92 görüntü (208–299) bu scriptle ölçüldü.
+Kontroller: FastSAM tekrar üretim (3 görüntü) en büyük fark = 0.00e+00; eski 100 görüntülük gri-256 kaydıyla en büyük fark = 1.67e-01 (M2F MPS belirlenimsizliği), bölge kimliği uyuşmayan = 0.
+
+| ham bölge ortalaması | SAM-IoU | M2F SAM'siz | FastSAM SAM'siz | FastSAM nokta pGT | FastSAM en-iyi |
+|---|---|---|---|---|---|
+| gri-256 | 0.6592 | 0.7944 | 0.6310 | 0.3686 | 0.5201 |
+
+| model − gri-256 | SAM-IoU | M2F SAM'siz | FastSAM SAM'siz | FastSAM nokta pGT | FastSAM en-iyi |
+|---|---|---|---|---|---|
+| Baseline (yalnız MSE) | **-0.029 [-0.036, -0.023] | **-0.014 [-0.022, -0.006] | **-0.017 [-0.030, -0.004] | **-0.026 [-0.036, -0.016] | **-0.029 [-0.038, -0.020] |
+| + Consistency (pseudo-GT) | **+0.019 [+0.013, +0.027] | **-0.010 [-0.017, -0.003] | **-0.024 [-0.037, -0.011] | **-0.033 [-0.043, -0.022] | **-0.044 [-0.052, -0.036] |
+| + Consistency (kapalı döngü) | **+0.009 [+0.005, +0.014] | -0.006 [-0.013, +0.000] | **-0.019 [-0.032, -0.007] | **-0.023 [-0.032, -0.014] | **-0.029 [-0.038, -0.020] |
+| Tam tasarım, yalnız MSE | **-0.030 [-0.036, -0.023] | **-0.021 [-0.031, -0.012] | **-0.018 [-0.033, -0.003] | **-0.020 [-0.029, -0.010] | **-0.026 [-0.035, -0.017] |
+| Tam tasarım, yalnız MSE (seed 1) | **-0.032 [-0.038, -0.025] | **-0.024 [-0.033, -0.015] | **-0.014 [-0.027, -0.000] | **-0.017 [-0.027, -0.006] | **-0.024 [-0.033, -0.015] |
+| Tam tasarım, yalnız MSE (seed 2) | **-0.028 [-0.034, -0.021] | **-0.028 [-0.037, -0.018] | **-0.019 [-0.032, -0.006] | **-0.016 [-0.026, -0.007] | **-0.026 [-0.034, -0.017] |
+| Tam tasarım + SC v2 (hedef GT) | **-0.008 [-0.014, -0.001] | -0.003 [-0.010, +0.005] | -0.011 [-0.024, +0.001] | **-0.030 [-0.040, -0.020] | **-0.034 [-0.043, -0.026] |
+| Tam tasarım + SC v2 (seed 1) | **-0.021 [-0.030, -0.013] | **-0.013 [-0.021, -0.006] | **-0.033 [-0.046, -0.020] | **-0.032 [-0.042, -0.022] | **-0.048 [-0.057, -0.040] |
+| Tam tasarım + SC v2 (seed 2) | -0.005 [-0.013, +0.001] | **-0.011 [-0.019, -0.004] | -0.004 [-0.017, +0.010] | **-0.028 [-0.039, -0.019] | **-0.031 [-0.040, -0.021] |
+| Maskesiz, yalnız MSE | **-0.031 [-0.037, -0.024] | **-0.016 [-0.025, -0.007] | **-0.016 [-0.029, -0.002] | **-0.021 [-0.031, -0.010] | **-0.021 [-0.031, -0.011] |
+| Maskesiz + SC v2 (hedef GT) | **-0.006 [-0.011, -0.000] | -0.002 [-0.008, +0.005] | -0.012 [-0.024, +0.001] | **-0.028 [-0.038, -0.019] | **-0.032 [-0.041, -0.024] |
+| 3 seed yalnız-MSE ort. | **-0.030 [-0.036, -0.023] | **-0.024 [-0.032, -0.016] | **-0.017 [-0.029, -0.005] | **-0.017 [-0.026, -0.009] | **-0.025 [-0.033, -0.018] |
+| 3 seed v2 ort. | **-0.012 [-0.019, -0.005] | **-0.009 [-0.015, -0.003] | **-0.016 [-0.028, -0.004] | **-0.030 [-0.039, -0.021] | **-0.038 [-0.045, -0.031] |
+DONE

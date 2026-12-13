@@ -1,0 +1,360 @@
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+device mps | N_IMG 100 | yapilacak 100
+[1/100] val #0  8 bolge  15s  toplam 0.2dk  kalan ~25dk
+[2/100] val #1  8 bolge  15s  toplam 0.5dk  kalan ~24dk
+[3/100] val #2  8 bolge  13s  toplam 0.7dk  kalan ~23dk
+[4/100] val #3  8 bolge  12s  toplam 0.9dk  kalan ~22dk
+[5/100] val #4  8 bolge  12s  toplam 1.1dk  kalan ~21dk
+[6/100] val #5  8 bolge  13s  toplam 1.3dk  kalan ~21dk
+[7/100] val #6  8 bolge  12s  toplam 1.5dk  kalan ~20dk
+[8/100] val #7  8 bolge  14s  toplam 1.8dk  kalan ~20dk
+[9/100] val #8  8 bolge  13s  toplam 2.0dk  kalan ~20dk
+[10/100] val #9  8 bolge  12s  toplam 2.2dk  kalan ~20dk
+[11/100] val #10  8 bolge  13s  toplam 2.4dk  kalan ~19dk
+[12/100] val #11  8 bolge  11s  toplam 2.6dk  kalan ~19dk
+[13/100] val #12  8 bolge  15s  toplam 2.8dk  kalan ~19dk
+[14/100] val #13  8 bolge  14s  toplam 3.1dk  kalan ~19dk
+[15/100] val #14  8 bolge  13s  toplam 3.3dk  kalan ~19dk
+[16/100] val #15  8 bolge  20s  toplam 3.6dk  kalan ~19dk
+[17/100] val #16  8 bolge  17s  toplam 3.9dk  kalan ~19dk
+[18/100] val #17  8 bolge  11s  toplam 4.1dk  kalan ~19dk
+[19/100] val #18  8 bolge  12s  toplam 4.3dk  kalan ~18dk
+[20/100] val #19  8 bolge  13s  toplam 4.5dk  kalan ~18dk
+[21/100] val #20  8 bolge  26s  toplam 4.9dk  kalan ~18dk
+[22/100] val #21  8 bolge  17s  toplam 5.2dk  kalan ~18dk
+[23/100] val #22  8 bolge  15s  toplam 5.4dk  kalan ~18dk
+[24/100] val #23  3 bolge  12s  toplam 5.7dk  kalan ~18dk
+[25/100] val #24  8 bolge  21s  toplam 6.0dk  kalan ~18dk
+[26/100] val #25  8 bolge  14s  toplam 6.2dk  kalan ~18dk
+[27/100] val #26  8 bolge  13s  toplam 6.4dk  kalan ~17dk
+[28/100] val #27  8 bolge  26s  toplam 6.9dk  kalan ~18dk
+[29/100] val #28  8 bolge  26s  toplam 7.3dk  kalan ~18dk
+[30/100] val #29  8 bolge  16s  toplam 7.6dk  kalan ~18dk
+[31/100] val #30  8 bolge  16s  toplam 7.8dk  kalan ~17dk
+[32/100] val #31  8 bolge  18s  toplam 8.1dk  kalan ~17dk
+[33/100] val #32  8 bolge  28s  toplam 8.6dk  kalan ~17dk
+[34/100] val #33  8 bolge  31s  toplam 9.1dk  kalan ~18dk
+[35/100] val #34  8 bolge  29s  toplam 9.6dk  kalan ~18dk
+[36/100] val #35  8 bolge  20s  toplam 9.9dk  kalan ~18dk
+[37/100] val #36  8 bolge  26s  toplam 10.3dk  kalan ~18dk
+[38/100] val #37  8 bolge  21s  toplam 10.7dk  kalan ~17dk
+[39/100] val #38  8 bolge  13s  toplam 10.9dk  kalan ~17dk
+[40/100] val #39  8 bolge  12s  toplam 11.1dk  kalan ~17dk
+[41/100] val #40  8 bolge  28s  toplam 11.6dk  kalan ~17dk
+[42/100] val #41  8 bolge  21s  toplam 11.9dk  kalan ~16dk
+[43/100] val #42  8 bolge  12s  toplam 12.1dk  kalan ~16dk
+[44/100] val #43  8 bolge  12s  toplam 12.3dk  kalan ~16dk
+[45/100] val #44  8 bolge  22s  toplam 12.7dk  kalan ~16dk
+[46/100] val #45  8 bolge  14s  toplam 12.9dk  kalan ~15dk
+[47/100] val #46  8 bolge  14s  toplam 13.2dk  kalan ~15dk
+[48/100] val #47  8 bolge  15s  toplam 13.4dk  kalan ~15dk
+[49/100] val #48  8 bolge  18s  toplam 13.7dk  kalan ~14dk
+[50/100] val #49  8 bolge  12s  toplam 13.9dk  kalan ~14dk
+[51/100] val #50  8 bolge  18s  toplam 14.2dk  kalan ~14dk
+[52/100] val #51  8 bolge  19s  toplam 14.5dk  kalan ~13dk
+[53/100] val #52  8 bolge  28s  toplam 15.0dk  kalan ~13dk
+[54/100] val #53  8 bolge  20s  toplam 15.3dk  kalan ~13dk
+[55/100] val #54  8 bolge  16s  toplam 15.6dk  kalan ~13dk
+[56/100] val #55  8 bolge  32s  toplam 16.1dk  kalan ~13dk
+[57/100] val #56  8 bolge  20s  toplam 16.4dk  kalan ~12dk
+[58/100] val #57  8 bolge  12s  toplam 16.6dk  kalan ~12dk
+[59/100] val #58  4 bolge  12s  toplam 16.8dk  kalan ~12dk
+[60/100] val #59  8 bolge  13s  toplam 17.1dk  kalan ~11dk
+[61/100] val #60  8 bolge  311s  toplam 22.2dk  kalan ~14dk
+[62/100] val #61  8 bolge  21s  toplam 22.6dk  kalan ~14dk
+[63/100] val #62  8 bolge  17s  toplam 22.9dk  kalan ~13dk
+[64/100] val #63  8 bolge  448s  toplam 30.3dk  kalan ~17dk
+[65/100] val #64  8 bolge  33s  toplam 30.9dk  kalan ~17dk
+[66/100] val #65  8 bolge  15s  toplam 31.1dk  kalan ~16dk
+[67/100] val #66  8 bolge  17s  toplam 31.4dk  kalan ~15dk
+[68/100] val #67  8 bolge  16s  toplam 31.7dk  kalan ~15dk
+[69/100] val #68  8 bolge  17s  toplam 32.0dk  kalan ~14dk
+[70/100] val #69  8 bolge  19s  toplam 32.3dk  kalan ~14dk
+[71/100] val #70  8 bolge  24s  toplam 32.7dk  kalan ~13dk
+WARNING ⚠️ NMS time limit 0.550s exceeded
+[72/100] val #71  8 bolge  16s  toplam 32.9dk  kalan ~13dk
+[73/100] val #72  8 bolge  16s  toplam 33.2dk  kalan ~12dk
+[74/100] val #73  8 bolge  13s  toplam 33.4dk  kalan ~12dk
+[75/100] val #74  8 bolge  15s  toplam 33.7dk  kalan ~11dk
+[76/100] val #75  8 bolge  27s  toplam 34.1dk  kalan ~11dk
+[77/100] val #76  8 bolge  38s  toplam 34.8dk  kalan ~10dk
+[78/100] val #77  8 bolge  19s  toplam 35.1dk  kalan ~10dk
+[79/100] val #78  8 bolge  17s  toplam 35.4dk  kalan ~9dk
+[80/100] val #79  8 bolge  18s  toplam 35.7dk  kalan ~9dk
+[81/100] val #80  8 bolge  19s  toplam 36.0dk  kalan ~8dk
+[82/100] val #81  8 bolge  30s  toplam 36.5dk  kalan ~8dk
+[83/100] val #82  8 bolge  23s  toplam 36.8dk  kalan ~8dk
+[84/100] val #83  8 bolge  16s  toplam 37.1dk  kalan ~7dk
+[85/100] val #84  8 bolge  25s  toplam 37.5dk  kalan ~7dk
+[86/100] val #85  8 bolge  14s  toplam 37.8dk  kalan ~6dk
+[87/100] val #86  8 bolge  18s  toplam 38.1dk  kalan ~6dk
+[88/100] val #87  8 bolge  21s  toplam 38.4dk  kalan ~5dk
+[89/100] val #88  8 bolge  14s  toplam 38.6dk  kalan ~5dk
+[90/100] val #89  8 bolge  15s  toplam 38.9dk  kalan ~4dk
+[91/100] val #90  8 bolge  16s  toplam 39.2dk  kalan ~4dk
+[92/100] val #91  8 bolge  20s  toplam 39.5dk  kalan ~3dk
+[93/100] val #92  8 bolge  20s  toplam 39.8dk  kalan ~3dk
+[94/100] val #93  8 bolge  23s  toplam 40.2dk  kalan ~3dk
+[95/100] val #94  8 bolge  19s  toplam 40.5dk  kalan ~2dk
+[96/100] val #95  8 bolge  13s  toplam 40.8dk  kalan ~2dk
+[97/100] val #96  8 bolge  16s  toplam 41.0dk  kalan ~1dk
+[98/100] val #97  8 bolge  17s  toplam 41.3dk  kalan ~1dk
+[99/100] val #98  3 bolge  14s  toplam 41.5dk  kalan ~0dk
+[100/100] val #99  8 bolge  13s  toplam 41.7dk  kalan ~0dk
+DONE — /Users/burak.ayaz/Desktop/burak_ws/master/meeting5/bagimsiz_segmentor/bagimsiz_segmentor_fastsam_sonuc.json
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+device mps | N_IMG 300 | yapilacak 200
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+device mps | N_IMG 300 | yapilacak 200
+[1/200] val #100  8 bolge  12 model  25s  toplam 0.4dk  kalan ~82dk
+[2/200] val #101  8 bolge  12 model  23s  toplam 0.8dk  kalan ~78dk
+[3/200] val #102  8 bolge  12 model  24s  toplam 1.2dk  kalan ~78dk
+[4/200] val #103  8 bolge  12 model  24s  toplam 1.6dk  kalan ~78dk
+[5/200] val #104  8 bolge  12 model  26s  toplam 2.0dk  kalan ~78dk
+[6/200] val #105  8 bolge  12 model  23s  toplam 2.4dk  kalan ~77dk
+[7/200] val #106  7 bolge  12 model  23s  toplam 2.8dk  kalan ~77dk
+[8/200] val #107  8 bolge  12 model  23s  toplam 3.2dk  kalan ~76dk
+[9/200] val #108  8 bolge  12 model  24s  toplam 3.6dk  kalan ~76dk
+[10/200] val #109  8 bolge  12 model  24s  toplam 4.0dk  kalan ~75dk
+[11/200] val #110  8 bolge  12 model  24s  toplam 4.4dk  kalan ~75dk
+[12/200] val #111  8 bolge  12 model  26s  toplam 4.8dk  kalan ~75dk
+[13/200] val #112  8 bolge  12 model  24s  toplam 5.2dk  kalan ~75dk
+[14/200] val #113  8 bolge  12 model  24s  toplam 5.6dk  kalan ~74dk
+[15/200] val #114  8 bolge  12 model  24s  toplam 6.0dk  kalan ~74dk
+[16/200] val #115  8 bolge  12 model  26s  toplam 6.4dk  kalan ~74dk
+[17/200] val #116  8 bolge  12 model  24s  toplam 6.8dk  kalan ~74dk
+[18/200] val #117  8 bolge  12 model  24s  toplam 7.2dk  kalan ~73dk
+[19/200] val #118  8 bolge  12 model  30s  toplam 7.7dk  kalan ~74dk
+Traceback (most recent call last):
+  File "/Users/burak.ayaz/Desktop/burak_ws/master/meeting5/bagimsiz_segmentor/bagimsiz_segmentor_olcum_fastsam.py", line 156, in <module>
+    main()
+    ~~~~^^
+  File "/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/burak.ayaz/Desktop/burak_ws/master/meeting5/bagimsiz_segmentor/bagimsiz_segmentor_olcum_fastsam.py", line 128, in main
+    fs = {n: fsam.masks(imgs[n], h, w) for n in imgs}
+             ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/Users/burak.ayaz/Desktop/burak_ws/master/meeting5/bagimsiz_segmentor/bagimsiz_segmentor_olcum_fastsam.py", line 45, in masks
+    res = self.model(Image.fromarray(arr), device=str(DEVICE), retina_masks=True, imgsz=FSAM_IMGSZ,
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     conf=FSAM_CONF, iou=FSAM_IOU, verbose=False)[0]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/ultralytics/engine/model.py", line 101, in __call__
+    return self.predict(source, stream, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/ultralytics/engine/model.py", line 274, in predict
+    return self.predictor.predict_cli(source=source) if is_cli else self.predictor(source=source, stream=stream)
+                                                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/ultralytics/engine/predictor.py", line 204, in __call__
+    return list(self.stream_inference(source, model, *args, **kwargs))  # merge list of Result into one
+  File "/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torch/utils/_contextlib.py", line 40, in generator_context
+    response = gen.send(None)
+  File "/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/ultralytics/engine/predictor.py", line 290, in stream_inference
+    self.results = self.postprocess(preds, im, im0s)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/ultralytics/models/fastsam/predict.py", line 65, in postprocess
+    full_box[0][4] = p[0][critical_iou_index][:, 4]
+    ~~~~~~~~~~~^^^
+RuntimeError: expand(MPSFloatType{[2]}, size=[]): the number of sizes provided (0) must be greater or equal to the number of dimensions in the tensor (1)
+FSAM EXIT 1
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+device mps | N_IMG 300 | yapilacak 181
+[1/181] val #119  6 bolge  12 model  23s  toplam 0.4dk  kalan ~68dk
+[2/181] val #120  8 bolge  12 model  22s  toplam 0.7dk  kalan ~67dk
+[3/181] val #121  8 bolge  12 model  24s  toplam 1.1dk  kalan ~68dk
+[4/181] val #122  8 bolge  12 model  26s  toplam 1.6dk  kalan ~70dk
+[5/181] val #123  8 bolge  12 model  23s  toplam 2.0dk  kalan ~69dk
+[6/181] val #124  8 bolge  12 model  24s  toplam 2.4dk  kalan ~69dk
+[7/181] val #125  8 bolge  12 model  27s  toplam 2.8dk  kalan ~70dk
+[8/181] val #126  8 bolge  12 model  23s  toplam 3.2dk  kalan ~69dk
+[9/181] val #127  8 bolge  12 model  25s  toplam 3.6dk  kalan ~69dk
+[10/181] val #128  6 bolge  12 model  23s  toplam 4.0dk  kalan ~68dk
+[11/181] val #129  8 bolge  12 model  29s  toplam 4.5dk  kalan ~69dk
+[12/181] val #130  8 bolge  12 model  23s  toplam 4.9dk  kalan ~69dk
+[13/181] val #131  8 bolge  12 model  24s  toplam 5.3dk  kalan ~68dk
+[14/181] val #132  8 bolge  12 model  27s  toplam 5.7dk  kalan ~68dk
+[15/181] val #133  8 bolge  12 model  23s  toplam 6.1dk  kalan ~68dk
+[16/181] val #134  8 bolge  12 model  24s  toplam 6.5dk  kalan ~67dk
+[17/181] val #135  8 bolge  12 model  36s  toplam 7.1dk  kalan ~69dk
+[18/181] val #136  8 bolge  12 model  23s  toplam 7.5dk  kalan ~68dk
+[19/181] val #137  8 bolge  12 model  24s  toplam 7.9dk  kalan ~67dk
+[20/181] val #138  6 bolge  12 model  23s  toplam 8.3dk  kalan ~67dk
+[21/181] val #139  8 bolge  12 model  26s  toplam 8.7dk  kalan ~66dk
+[22/181] val #140  8 bolge  12 model  24s  toplam 9.1dk  kalan ~66dk
+[23/181] val #141  8 bolge  12 model  25s  toplam 9.5dk  kalan ~65dk
+[24/181] val #142  8 bolge  12 model  25s  toplam 9.9dk  kalan ~65dk
+[25/181] val #143  8 bolge  12 model  23s  toplam 10.3dk  kalan ~64dk
+[26/181] val #144  8 bolge  12 model  23s  toplam 10.7dk  kalan ~64dk
+[27/181] val #145  5 bolge  12 model  24s  toplam 11.1dk  kalan ~63dk
+[28/181] val #146  8 bolge  12 model  23s  toplam 11.5dk  kalan ~63dk
+[29/181] val #147  8 bolge  12 model  24s  toplam 11.9dk  kalan ~62dk
+[30/181] val #148  8 bolge  12 model  24s  toplam 12.3dk  kalan ~62dk
+[31/181] val #149  8 bolge  12 model  31s  toplam 12.8dk  kalan ~62dk
+[32/181] val #150  8 bolge  12 model  27s  toplam 13.2dk  kalan ~62dk
+[33/181] val #151  8 bolge  12 model  32s  toplam 13.8dk  kalan ~62dk
+[34/181] val #152  8 bolge  12 model  33s  toplam 14.3dk  kalan ~62dk
+[35/181] val #153  8 bolge  12 model  32s  toplam 14.9dk  kalan ~62dk
+[36/181] val #154  8 bolge  12 model  29s  toplam 15.4dk  kalan ~62dk
+[37/181] val #155  8 bolge  12 model  28s  toplam 15.8dk  kalan ~62dk
+[38/181] val #156  8 bolge  12 model  24s  toplam 16.2dk  kalan ~61dk
+[39/181] val #157  8 bolge  12 model  28s  toplam 16.7dk  kalan ~61dk
+[40/181] val #158  6 bolge  12 model  22s  toplam 17.1dk  kalan ~60dk
+[41/181] val #159  8 bolge  12 model  30s  toplam 17.6dk  kalan ~60dk
+[42/181] val #160  4 bolge  12 model  22s  toplam 17.9dk  kalan ~59dk
+[43/181] val #161  8 bolge  12 model  25s  toplam 18.3dk  kalan ~59dk
+[44/181] val #162  8 bolge  12 model  31s  toplam 18.9dk  kalan ~59dk
+[45/181] val #163  8 bolge  12 model  29s  toplam 19.3dk  kalan ~58dk
+[46/181] val #164  8 bolge  12 model  23s  toplam 19.7dk  kalan ~58dk
+[47/181] val #165  8 bolge  12 model  23s  toplam 20.1dk  kalan ~57dk
+[48/181] val #166  8 bolge  12 model  31s  toplam 20.6dk  kalan ~57dk
+[49/181] val #167  8 bolge  12 model  30s  toplam 21.1dk  kalan ~57dk
+[50/181] val #168  8 bolge  12 model  26s  toplam 21.6dk  kalan ~56dk
+[51/181] val #169  8 bolge  12 model  31s  toplam 22.1dk  kalan ~56dk
+[52/181] val #170  8 bolge  12 model  28s  toplam 22.5dk  kalan ~56dk
+[53/181] val #171  8 bolge  12 model  24s  toplam 22.9dk  kalan ~55dk
+[54/181] val #172  8 bolge  12 model  24s  toplam 23.4dk  kalan ~55dk
+[55/181] val #173  8 bolge  12 model  23s  toplam 23.7dk  kalan ~54dk
+[56/181] val #174  6 bolge  12 model  23s  toplam 24.1dk  kalan ~54dk
+[57/181] val #175  8 bolge  12 model  24s  toplam 24.5dk  kalan ~53dk
+[58/181] val #176  8 bolge  12 model  25s  toplam 24.9dk  kalan ~53dk
+[59/181] val #177  8 bolge  12 model  23s  toplam 25.3dk  kalan ~52dk
+[60/181] val #178  8 bolge  12 model  32s  toplam 25.9dk  kalan ~52dk
+[61/181] val #179  8 bolge  12 model  30s  toplam 26.4dk  kalan ~52dk
+[62/181] val #180  8 bolge  12 model  31s  toplam 26.9dk  kalan ~52dk
+[63/181] val #181  7 bolge  12 model  24s  toplam 27.3dk  kalan ~51dk
+[64/181] val #182  8 bolge  12 model  28s  toplam 27.7dk  kalan ~51dk
+[65/181] val #183  8 bolge  12 model  34s  toplam 28.3dk  kalan ~50dk
+[66/181] val #184  8 bolge  12 model  30s  toplam 28.8dk  kalan ~50dk
+[67/181] val #185  8 bolge  12 model  29s  toplam 29.3dk  kalan ~50dk
+[68/181] val #186  8 bolge  12 model  25s  toplam 29.7dk  kalan ~49dk
+[69/181] val #187  8 bolge  12 model  31s  toplam 30.2dk  kalan ~49dk
+[70/181] val #188  8 bolge  12 model  27s  toplam 30.6dk  kalan ~49dk
+[71/181] val #189  8 bolge  12 model  25s  toplam 31.1dk  kalan ~48dk
+[72/181] val #190  8 bolge  12 model  27s  toplam 31.5dk  kalan ~48dk
+[73/181] val #191  8 bolge  12 model  24s  toplam 31.9dk  kalan ~47dk
+[74/181] val #192  8 bolge  12 model  25s  toplam 32.3dk  kalan ~47dk
+[75/181] val #193  8 bolge  12 model  27s  toplam 32.8dk  kalan ~46dk
+[76/181] val #194  8 bolge  12 model  28s  toplam 33.3dk  kalan ~46dk
+[77/181] val #195  8 bolge  12 model  44s  toplam 34.0dk  kalan ~46dk
+[78/181] val #196  8 bolge  12 model  29s  toplam 34.5dk  kalan ~46dk
+[79/181] val #197  4 bolge  12 model  22s  toplam 34.8dk  kalan ~45dk
+[80/181] val #198  8 bolge  12 model  32s  toplam 35.4dk  kalan ~45dk
+[81/181] val #199  8 bolge  12 model  25s  toplam 35.8dk  kalan ~44dk
+[82/181] val #200  8 bolge  12 model  34s  toplam 36.3dk  kalan ~44dk
+[83/181] val #201  7 bolge  12 model  23s  toplam 36.7dk  kalan ~43dk
+[84/181] val #202  8 bolge  12 model  40s  toplam 37.4dk  kalan ~43dk
+[85/181] val #203  8 bolge  12 model  31s  toplam 37.9dk  kalan ~43dk
+[86/181] val #204  8 bolge  12 model  22s  toplam 38.3dk  kalan ~42dk
+[87/181] val #205  8 bolge  12 model  28s  toplam 38.8dk  kalan ~42dk
+[88/181] val #206  8 bolge  12 model  33s  toplam 39.3dk  kalan ~42dk
+[89/181] val #207  8 bolge  12 model  24s  toplam 39.7dk  kalan ~41dk
+[90/181] val #208  8 bolge  12 model  24s  toplam 40.1dk  kalan ~41dk
+[91/181] val #209  8 bolge  12 model  32s  toplam 40.6dk  kalan ~40dk
+[92/181] val #210  8 bolge  12 model  26s  toplam 41.1dk  kalan ~40dk
+[93/181] val #211  8 bolge  12 model  43s  toplam 41.8dk  kalan ~40dk
+[94/181] val #212  8 bolge  12 model  31s  toplam 42.3dk  kalan ~39dk
+[95/181] val #213  8 bolge  12 model  24s  toplam 42.7dk  kalan ~39dk
+[96/181] val #214  8 bolge  12 model  24s  toplam 43.1dk  kalan ~38dk
+[97/181] val #215  8 bolge  12 model  27s  toplam 43.6dk  kalan ~38dk
+[98/181] val #216  8 bolge  12 model  24s  toplam 44.0dk  kalan ~37dk
+[99/181] val #217  8 bolge  12 model  35s  toplam 44.5dk  kalan ~37dk
+[100/181] val #218  8 bolge  12 model  29s  toplam 45.0dk  kalan ~36dk
+[101/181] val #219  8 bolge  12 model  34s  toplam 45.6dk  kalan ~36dk
+[102/181] val #220  8 bolge  12 model  30s  toplam 46.1dk  kalan ~36dk
+[103/181] val #221  8 bolge  12 model  28s  toplam 46.6dk  kalan ~35dk
+[104/181] val #222  8 bolge  12 model  23s  toplam 46.9dk  kalan ~35dk
+[105/181] val #223  8 bolge  12 model  41s  toplam 47.6dk  kalan ~34dk
+[106/181] val #224  8 bolge  12 model  33s  toplam 48.2dk  kalan ~34dk
+[107/181] val #225  8 bolge  12 model  25s  toplam 48.6dk  kalan ~34dk
+[108/181] val #226  8 bolge  12 model  24s  toplam 49.0dk  kalan ~33dk
+[109/181] val #227  8 bolge  12 model  45s  toplam 49.8dk  kalan ~33dk
+[110/181] val #228  8 bolge  12 model  33s  toplam 50.3dk  kalan ~32dk
+[111/181] val #229  8 bolge  12 model  34s  toplam 50.9dk  kalan ~32dk
+[112/181] val #230  8 bolge  12 model  38s  toplam 51.5dk  kalan ~32dk
+[113/181] val #231  8 bolge  12 model  33s  toplam 52.0dk  kalan ~31dk
+[114/181] val #232  8 bolge  12 model  39s  toplam 52.7dk  kalan ~31dk
+[115/181] val #233  8 bolge  12 model  36s  toplam 53.3dk  kalan ~31dk
+[116/181] val #234  8 bolge  12 model  35s  toplam 53.9dk  kalan ~30dk
+[117/181] val #235  8 bolge  12 model  31s  toplam 54.4dk  kalan ~30dk
+[118/181] val #236  8 bolge  12 model  31s  toplam 54.9dk  kalan ~29dk
+[119/181] val #237  8 bolge  12 model  32s  toplam 55.4dk  kalan ~29dk
+[120/181] val #238  8 bolge  12 model  32s  toplam 56.0dk  kalan ~28dk
+[121/181] val #239  8 bolge  12 model  35s  toplam 56.6dk  kalan ~28dk
+[122/181] val #240  8 bolge  12 model  30s  toplam 57.1dk  kalan ~28dk
+[123/181] val #241  8 bolge  12 model  31s  toplam 57.6dk  kalan ~27dk
+[124/181] val #242  8 bolge  12 model  26s  toplam 58.0dk  kalan ~27dk
+[125/181] val #243  8 bolge  12 model  24s  toplam 58.4dk  kalan ~26dk
+[126/181] val #244  8 bolge  12 model  24s  toplam 58.8dk  kalan ~26dk
+[127/181] val #245  8 bolge  12 model  35s  toplam 59.4dk  kalan ~25dk
+[128/181] val #246  8 bolge  12 model  43s  toplam 60.1dk  kalan ~25dk
+[129/181] val #247  8 bolge  12 model  48s  toplam 60.9dk  kalan ~25dk
+[130/181] val #248  8 bolge  12 model  50s  toplam 61.8dk  kalan ~24dk
+[131/181] val #249  3 bolge  12 model  29s  toplam 62.2dk  kalan ~24dk
+[132/181] val #250  8 bolge  12 model  53s  toplam 63.1dk  kalan ~23dk
+WARNING ⚠️ NMS time limit 0.550s exceeded
+WARNING ⚠️ NMS time limit 0.550s exceeded
+[133/181] val #251  8 bolge  12 model  53s  toplam 64.0dk  kalan ~23dk
+[134/181] val #252  8 bolge  12 model  27s  toplam 64.5dk  kalan ~23dk
+[135/181] val #253  8 bolge  12 model  34s  toplam 65.0dk  kalan ~22dk
+[136/181] val #254  8 bolge  12 model  37s  toplam 65.6dk  kalan ~22dk
+[137/181] val #255  8 bolge  12 model  41s  toplam 66.3dk  kalan ~21dk
+[138/181] val #256  8 bolge  12 model  30s  toplam 66.8dk  kalan ~21dk
+[139/181] val #257  8 bolge  12 model  35s  toplam 67.4dk  kalan ~20dk
+[140/181] val #258  8 bolge  12 model  37s  toplam 68.0dk  kalan ~20dk
+[141/181] val #259  8 bolge  12 model  26s  toplam 68.4dk  kalan ~19dk
+[142/181] val #260  8 bolge  12 model  32s  toplam 69.0dk  kalan ~19dk
+[143/181] val #261  8 bolge  12 model  25s  toplam 69.4dk  kalan ~18dk
+[144/181] val #262  8 bolge  12 model  33s  toplam 69.9dk  kalan ~18dk
+[145/181] val #263  8 bolge  12 model  26s  toplam 70.4dk  kalan ~17dk
+[146/181] val #264  8 bolge  12 model  35s  toplam 70.9dk  kalan ~17dk
+[147/181] val #265  8 bolge  12 model  44s  toplam 71.7dk  kalan ~17dk
+[148/181] val #266  8 bolge  12 model  31s  toplam 72.2dk  kalan ~16dk
+[149/181] val #267  8 bolge  12 model  29s  toplam 72.7dk  kalan ~16dk
+[150/181] val #268  8 bolge  12 model  26s  toplam 73.1dk  kalan ~15dk
+[151/181] val #269  8 bolge  12 model  38s  toplam 73.7dk  kalan ~15dk
+[152/181] val #270  8 bolge  12 model  39s  toplam 74.4dk  kalan ~14dk
+[153/181] val #271  8 bolge  12 model  32s  toplam 74.9dk  kalan ~14dk
+[154/181] val #272  8 bolge  12 model  33s  toplam 75.5dk  kalan ~13dk
+[155/181] val #273  8 bolge  12 model  38s  toplam 76.1dk  kalan ~13dk
+[156/181] val #274  8 bolge  12 model  24s  toplam 76.5dk  kalan ~12dk
+[157/181] val #275  8 bolge  12 model  26s  toplam 76.9dk  kalan ~12dk
+[158/181] val #276  8 bolge  12 model  38s  toplam 77.6dk  kalan ~11dk
+[159/181] val #277  8 bolge  12 model  32s  toplam 78.1dk  kalan ~11dk
+[160/181] val #278  6 bolge  12 model  23s  toplam 78.5dk  kalan ~10dk
+[161/181] val #279  8 bolge  12 model  37s  toplam 79.1dk  kalan ~10dk
+[162/181] val #280  8 bolge  12 model  25s  toplam 79.5dk  kalan ~9dk
+[163/181] val #281  8 bolge  12 model  44s  toplam 80.3dk  kalan ~9dk
+[164/181] val #282  8 bolge  12 model  34s  toplam 80.8dk  kalan ~8dk
+[165/181] val #283  8 bolge  12 model  36s  toplam 81.4dk  kalan ~8dk
+[166/181] val #284  8 bolge  12 model  46s  toplam 82.2dk  kalan ~7dk
+[167/181] val #285  8 bolge  12 model  30s  toplam 82.7dk  kalan ~7dk
+[168/181] val #286  8 bolge  12 model  23s  toplam 83.1dk  kalan ~6dk
+[169/181] val #287  8 bolge  12 model  24s  toplam 83.5dk  kalan ~6dk
+[170/181] val #288  8 bolge  12 model  39s  toplam 84.1dk  kalan ~5dk
+[171/181] val #289  3 bolge  12 model  30s  toplam 84.6dk  kalan ~5dk
+[172/181] val #290  8 bolge  12 model  40s  toplam 85.3dk  kalan ~4dk
+[173/181] val #291  8 bolge  12 model  39s  toplam 85.9dk  kalan ~4dk
+[174/181] val #292  8 bolge  12 model  23s  toplam 86.3dk  kalan ~3dk
+[175/181] val #293  8 bolge  12 model  22s  toplam 86.7dk  kalan ~3dk
+[176/181] val #294  8 bolge  12 model  34s  toplam 87.2dk  kalan ~2dk
+[177/181] val #295  8 bolge  12 model  27s  toplam 87.7dk  kalan ~2dk
+[178/181] val #296  8 bolge  12 model  24s  toplam 88.1dk  kalan ~1dk
+[179/181] val #297  8 bolge  12 model  25s  toplam 88.5dk  kalan ~1dk
+[180/181] val #298  6 bolge  12 model  24s  toplam 88.9dk  kalan ~0dk
+[181/181] val #299  8 bolge  12 model  26s  toplam 89.3dk  kalan ~0dk
+DONE — /Users/burak.ayaz/Desktop/burak_ws/master/meeting5/bagimsiz_segmentor/bagimsiz_segmentor_fastsam_sonuc.json
+FSAM EXIT 0

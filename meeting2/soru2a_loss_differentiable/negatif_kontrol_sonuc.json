@@ -1,0 +1,14 @@
+{
+  "adim": 400,
+  "max|Δw| (kopuk - baseline)": 0.0,
+  "max|Δw| (gercek - baseline)": 0.041459038853645325,
+  "cons_loss gercek (ilk50 -> son50)": [
+    0.40275023624300954,
+    0.2782851945608854
+  ],
+  "cons_loss kopuk (ilk50 -> son50)": [
+    0.4025779481232166,
+    0.38343141913414003
+  ],
+  "beklenen": "kopuk-baseline ~0 (<1e-6); gercek-baseline >> 0; gercek cons duser, kopuk plato"
+}

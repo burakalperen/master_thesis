@@ -1,0 +1,61 @@
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+mod halka | bolge 50 | kayitli 0 | device mps
+[1/50] val0000_r03 72s  toplam 1.2dk  kalan ~59dk
+[2/50] val0001_r03 59s  toplam 2.0dk  kalan ~47dk
+[3/50] val0002_r02 59s  toplam 3.0dk  kalan ~46dk
+[4/50] val0007_r01 65s  toplam 4.3dk  kalan ~50dk
+[5/50] val0008_r01 61s  toplam 5.1dk  kalan ~46dk
+[6/50] val0011_r01 56s  toplam 5.6dk  kalan ~41dk
+[7/50] val0012_r10 56s  toplam 6.5dk  kalan ~40dk
+[8/50] val0013_r06 55s  toplam 7.4dk  kalan ~39dk
+[9/50] val0014_r01 54s  toplam 8.1dk  kalan ~37dk
+[10/50] val0015_r03 54s  toplam 9.1dk  kalan ~36dk
+[11/50] val0016_r03 54s  toplam 9.9dk  kalan ~35dk
+[12/50] val0017_r01 53s  toplam 10.6dk  kalan ~34dk
+[13/50] val0019_r03 53s  toplam 11.4dk  kalan ~32dk
+[14/50] val0020_r03 52s  toplam 12.2dk  kalan ~31dk
+[15/50] val0021_r04 53s  toplam 13.2dk  kalan ~31dk
+[16/50] val0022_r08 52s  toplam 13.9dk  kalan ~30dk
+[17/50] val0025_r02 52s  toplam 14.7dk  kalan ~29dk
+[18/50] val0027_r08 52s  toplam 15.6dk  kalan ~28dk
+[19/50] val0028_r03 53s  toplam 16.8dk  kalan ~27dk
+[20/50] val0029_r07 53s  toplam 17.6dk  kalan ~26dk
+[21/50] val0030_r02 52s  toplam 18.3dk  kalan ~25dk
+[22/50] val0031_r03 52s  toplam 19.2dk  kalan ~24dk
+[23/50] val0032_r05 52s  toplam 20.1dk  kalan ~24dk
+[24/50] val0034_r02 52s  toplam 21.0dk  kalan ~23dk
+[25/50] val0035_r08 52s  toplam 21.8dk  kalan ~22dk
+[26/50] val0036_r08 52s  toplam 22.7dk  kalan ~21dk
+[27/50] val0037_r10 52s  toplam 23.4dk  kalan ~20dk
+[28/50] val0038_r08 52s  toplam 24.3dk  kalan ~19dk
+[29/50] val0040_r07 52s  toplam 25.3dk  kalan ~18dk
+[30/50] val0042_r01 52s  toplam 25.9dk  kalan ~17dk
+[31/50] val0044_r02 52s  toplam 26.7dk  kalan ~16dk
+[32/50] val0045_r02 52s  toplam 27.5dk  kalan ~15dk
+[33/50] val0046_r03 51s  toplam 28.2dk  kalan ~15dk
+[34/50] val0047_r03 51s  toplam 28.9dk  kalan ~14dk
+[35/50] val0048_r04 51s  toplam 29.8dk  kalan ~13dk
+[36/50] val0049_r02 51s  toplam 30.6dk  kalan ~12dk
+[37/50] val0050_r10 51s  toplam 31.5dk  kalan ~11dk
+[38/50] val0051_r03 51s  toplam 32.3dk  kalan ~10dk
+[39/50] val0056_r02 51s  toplam 33.1dk  kalan ~9dk
+[40/50] val0057_r01 51s  toplam 33.8dk  kalan ~8dk
+[41/50] val0058_r01 50s  toplam 34.3dk  kalan ~8dk
+[42/50] val0060_r01 50s  toplam 35.2dk  kalan ~7dk
+[43/50] val0061_r04 50s  toplam 36.1dk  kalan ~6dk
+[44/50] val0063_r15 51s  toplam 37.2dk  kalan ~5dk
+[45/50] val0065_r01 50s  toplam 37.8dk  kalan ~4dk
+[46/50] val0066_r02 50s  toplam 38.6dk  kalan ~3dk
+[47/50] val0067_r01 50s  toplam 39.2dk  kalan ~3dk
+[48/50] val0068_r03 50s  toplam 40.0dk  kalan ~2dk
+[49/50] val0070_r09 50s  toplam 40.9dk  kalan ~1dk
+[50/50] val0071_r02 50s  toplam 41.5dk  kalan ~0dk
+yazildi: /Users/burak.ayaz/Desktop/burak_ws/master/rapor/duzeltmeler/cikti/b1_halka.json
+DONE

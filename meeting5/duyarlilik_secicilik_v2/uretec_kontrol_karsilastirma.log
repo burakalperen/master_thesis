@@ -1,0 +1,606 @@
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+baslangic: klasorde 8 panel, manifestte 8 uretilen, son_idx=14
+  val0014_r01 uretildi  sigma=13.2 fac=24.9 s=20.6 tavan=[False, False, False, False, False, False, False]
+  val0015_r03 uretildi  sigma=1.7 fac=3.1 s=2.1 tavan=[False, False, False, False, False, False, False]
+  val0016_r03 uretildi  sigma=3.5 fac=3.7 s=5.7 tavan=[False, False, False, False, False, False, False]
+  val0017_r01 uretildi  sigma=8.8 fac=14.2 s=12.0 tavan=[False, False, False, False, False, False, False]
+  val #18: aday yok
+  val0019_r03 uretildi  sigma=63.9 fac=41.8 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0020_r03 uretildi  sigma=20.8 fac=24.9 s=14.4 tavan=[False, False, False, False, False, False, False]
+  val0021_r04 uretildi  sigma=8.3 fac=13.5 s=4.0 tavan=[False, False, False, False, False, False, False]
+  val0022_r08 uretildi  sigma=2.1 fac=3.5 s=1.6 tavan=[False, False, False, False, False, False, False]
+  val #23: aday yok
+  val #24: aday yok
+  val0025_r02 uretildi  sigma=5.4 fac=8.3 s=6.4 tavan=[False, False, False, False, False, False, False]
+  val #26: aday yok
+  val0027_r08 uretildi  sigma=2.8 fac=5.1 s=4.1 tavan=[False, False, False, False, False, False, False]
+  val0028_r03 uretildi  sigma=4.2 fac=6.7 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0029_r07 uretildi  sigma=2.0 fac=3.1 s=3.0 tavan=[False, False, False, False, False, False, False]
+  val0030_r02 uretildi  sigma=2.8 fac=3.7 s=4.6 tavan=[False, False, False, False, False, False, False]
+  val0031_r03 uretildi  sigma=2.8 fac=3.6 s=6.4 tavan=[False, False, False, False, False, False, False]
+  val0032_r05 uretildi  sigma=9.0 fac=13.9 s=6.4 tavan=[False, False, False, False, False, False, False]
+  val #33: aday yok
+  val0034_r02 uretildi  sigma=3.6 fac=3.6 s=4.5 tavan=[False, False, False, False, False, False, False]
+  val0035_r08 uretildi  sigma=2.7 fac=3.7 s=4.5 tavan=[False, False, False, False, False, False, False]
+  val0036_r08 uretildi  sigma=3.1 fac=3.7 s=4.1 tavan=[False, False, False, False, False, False, False]
+  val0037_r10 uretildi  sigma=4.7 fac=3.7 s=3.7 tavan=[False, False, False, False, False, False, False]
+  val0038_r08 uretildi  sigma=5.3 fac=9.0 s=3.5 tavan=[False, False, False, False, False, False, False]
+  val #39: aday yok
+  val0040_r07 uretildi  sigma=3.4 fac=3.7 s=5.6 tavan=[False, False, False, False, False, False, False]
+  val #41: aday yok
+  val0042_r01 uretildi  sigma=43.3 fac=42.8 s=14.9 tavan=[False, False, False, False, False, False, False]
+  val #43: aday yok
+  val0044_r02 uretildi  sigma=2.4 fac=3.7 s=5.3 tavan=[False, False, False, False, False, False, False]
+  val0045_r02 uretildi  sigma=2.9 fac=3.7 s=3.1 tavan=[False, False, False, False, False, False, False]
+  val0046_r03 uretildi  sigma=3.3 fac=3.7 s=2.1 tavan=[False, False, False, False, False, False, False]
+  val0047_r03 uretildi  sigma=3.9 fac=6.7 s=2.4 tavan=[False, False, False, False, False, False, False]
+  val0048_r04 uretildi  sigma=5.8 fac=10.0 s=88.4 tavan=[False, False, False, False, False, False, False]
+  val0049_r02 uretildi  sigma=29.3 fac=41.8 s=10.6 tavan=[False, False, False, False, False, False, False]
+  val0050_r10 uretildi  sigma=1.8 fac=3.1 s=2.1 tavan=[False, False, False, False, False, False, False]
+  val0051_r03 uretildi  sigma=6.2 fac=9.7 s=10.6 tavan=[False, False, False, False, False, False, False]
+  val #52: aday yok
+  val #53: aday yok
+  val #54: aday yok
+  val #55: aday yok
+  val0056_r02 uretildi  sigma=14.2 fac=14.3 s=9.8 tavan=[False, False, False, False, False, False, False]
+  val0057_r01 uretildi  sigma=6.9 fac=11.0 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0058_r01 uretildi  sigma=1.9 fac=3.1 s=14.8 tavan=[False, False, False, False, False, False, False]
+  val #59: aday yok
+  val0060_r01 uretildi  sigma=4.2 fac=6.7 s=31.0 tavan=[False, False, False, False, False, False, False]
+  val0061_r04 uretildi  sigma=22.8 fac=19.4 s=19.7 tavan=[False, False, False, False, False, False, False]
+  val #62: aday yok
+  val0063_r15 uretildi  sigma=3.6 fac=6.6 s=2.9 tavan=[False, False, False, False, False, False, False]
+  val #64: aday yok
+  val0065_r01 uretildi  sigma=7.8 fac=13.5 s=7.7 tavan=[False, False, False, False, False, False, False]
+  val0066_r02 uretildi  sigma=5.7 fac=9.5 s=7.3 tavan=[False, False, False, False, False, False, False]
+  val0067_r01 uretildi  sigma=32.8 fac=16.9 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0068_r03 uretildi  sigma=2.2 fac=3.5 s=3.1 tavan=[False, False, False, False, False, False, False]
+  val #69: aday yok
+  val0070_r09 uretildi  sigma=4.4 fac=6.7 s=4.6 tavan=[False, False, False, False, False, False, False]
+  val0071_r02 uretildi  sigma=2.6 fac=3.7 s=2.5 tavan=[False, False, False, False, False, False, False]
+  val0072_r01 uretildi  sigma=6.4 fac=9.5 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0073_r05 uretildi  sigma=5.1 fac=9.5 s=3.3 tavan=[False, False, False, False, False, False, False]
+  val0074_r04 uretildi  sigma=4.4 fac=6.4 s=7.1 tavan=[False, False, False, False, False, False, False]
+  val0075_r04 uretildi  sigma=24.8 fac=24.9 s=23.2 tavan=[False, False, False, False, False, False, False]
+  val0076_r07 uretildi  sigma=4.5 fac=9.0 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0077_r01 uretildi  sigma=37.6 fac=41.1 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0078_r03 uretildi  sigma=13.0 fac=14.3 s=10.5 tavan=[False, False, False, False, False, False, False]
+  val0079_r09 uretildi  sigma=15.9 fac=24.9 s=10.1 tavan=[False, False, False, False, False, False, False]
+  val0080_r12 uretildi  sigma=3.5 fac=6.7 s=5.2 tavan=[False, False, False, False, False, False, False]
+  val #81: aday yok
+  val #82: aday yok
+  val #83: aday yok
+  val #84: aday yok
+  val0085_r01 uretildi  sigma=28.4 fac=35.9 s=35.8 tavan=[False, False, False, False, False, False, False]
+  val0086_r03 uretildi  sigma=8.3 fac=13.2 s=7.4 tavan=[False, False, False, False, False, False, False]
+  val0087_r10 uretildi  sigma=5.2 fac=8.3 s=8.1 tavan=[False, False, False, False, False, False, False]
+  val0088_r06 uretildi  sigma=2.6 fac=3.7 s=2.8 tavan=[False, False, False, False, False, False, False]
+  val0089_r05 uretildi  sigma=2.8 fac=3.7 s=1.8 tavan=[False, False, False, False, False, False, False]
+  val0090_r06 uretildi  sigma=19.6 fac=32.9 s=11.9 tavan=[False, False, False, False, False, False, False]
+  val0091_r01 uretildi  sigma=7.8 fac=13.9 s=8.8 tavan=[False, False, False, False, False, False, False]
+  val0092_r01 uretildi  sigma=4.8 fac=5.0 s=10.3 tavan=[False, False, False, False, False, False, False]
+  val0093_r12 uretildi  sigma=5.1 fac=6.9 s=12.7 tavan=[False, False, False, False, False, False, False]
+  val0094_r07 uretildi  sigma=2.2 fac=3.1 s=4.7 tavan=[False, False, False, False, False, False, False]
+  val #95: aday yok
+  val0096_r01 uretildi  sigma=13.0 fac=19.4 s=11.0 tavan=[False, False, False, False, False, False, False]
+  val #97: aday yok
+  val0098_r01 uretildi  sigma=80.0 fac=256.0 s=96.0 tavan=[True, True, True, False, False, False, False]
+  val0099_r05 uretildi  sigma=9.0 fac=13.5 s=10.7 tavan=[False, False, False, False, False, False, False]
+  val #100: aday yok
+  val #101: aday yok
+  val0102_r04 uretildi  sigma=2.5 fac=3.6 s=4.4 tavan=[False, False, False, False, False, False, False]
+  val0103_r01 uretildi  sigma=44.4 fac=32.9 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0104_r03 uretildi  sigma=3.2 fac=5.1 s=3.9 tavan=[False, False, False, False, False, False, False]
+  val0105_r01 uretildi  sigma=33.2 fac=42.8 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val #106: aday yok
+  val #107: aday yok
+  val #108: aday yok
+  val0109_r11 uretildi  sigma=2.6 fac=3.7 s=1.5 tavan=[False, False, False, False, False, False, False]
+  val #110: aday yok
+  val0111_r02 uretildi  sigma=2.2 fac=3.6 s=5.2 tavan=[False, False, False, False, False, False, False]
+  val0112_r01 uretildi  sigma=26.8 fac=35.9 s=27.4 tavan=[False, False, False, False, False, False, False]
+  val0113_r02 uretildi  sigma=26.6 fac=32.9 s=11.4 tavan=[False, False, False, False, False, False, False]
+  val0114_r03 uretildi  sigma=2.8 fac=4.0 s=2.5 tavan=[False, False, False, False, False, False, False]
+  val0115_r02 uretildi  sigma=22.0 fac=41.0 s=12.6 tavan=[False, False, False, False, False, False, False]
+  val0116_r04 uretildi  sigma=23.9 fac=35.2 s=21.1 tavan=[False, False, False, False, False, False, False]
+  val #117: aday yok
+  val0118_r01 uretildi  sigma=1.8 fac=3.1 s=2.4 tavan=[False, False, False, False, False, False, False]
+  val0119_r01 uretildi  sigma=18.0 fac=19.2 s=13.9 tavan=[False, False, False, False, False, False, False]
+  val0120_r03 uretildi  sigma=21.2 fac=33.0 s=16.0 tavan=[False, False, False, False, False, False, False]
+  val0121_r08 uretildi  sigma=3.4 fac=6.0 s=10.0 tavan=[False, False, False, False, False, False, False]
+  val0122_r02 uretildi  sigma=2.9 fac=5.0 s=5.4 tavan=[False, False, False, False, False, False, False]
+  val0123_r01 uretildi  sigma=3.2 fac=5.0 s=4.9 tavan=[False, False, False, False, False, False, False]
+  val0124_r06 uretildi  sigma=3.6 fac=3.7 s=2.5 tavan=[False, False, False, False, False, False, False]
+  val0125_r01 uretildi  sigma=61.9 fac=80.7 s=85.1 tavan=[False, False, False, False, False, False, False]
+  val0126_r03 uretildi  sigma=7.8 fac=13.5 s=4.8 tavan=[False, False, False, False, False, False, False]
+  val0127_r02 uretildi  sigma=54.8 fac=44.8 s=61.3 tavan=[False, False, False, False, False, False, False]
+  val0128_r02 uretildi  sigma=9.3 fac=11.6 s=14.3 tavan=[False, False, False, False, False, False, False]
+  val #129: aday yok
+  val #130: aday yok
+  val #131: aday yok
+  val0132_r02 uretildi  sigma=6.5 fac=9.7 s=9.8 tavan=[False, False, False, False, False, False, False]
+  val #133: aday yok
+  val #134: aday yok
+  val0135_r02 uretildi  sigma=13.7 fac=19.9 s=7.1 tavan=[False, False, False, False, False, False, False]
+  val0136_r02 uretildi  sigma=35.7 fac=20.7 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0137_r01 uretildi  sigma=80.0 fac=120.5 s=96.0 tavan=[True, False, True, False, False, False, False]
+  val #138: aday yok
+  val0139_r03 uretildi  sigma=6.5 fac=6.9 s=8.2 tavan=[False, False, False, False, False, False, False]
+  val0140_r02 uretildi  sigma=17.2 fac=20.9 s=14.1 tavan=[False, False, False, False, False, False, False]
+  val0141_r04 uretildi  sigma=8.7 fac=12.7 s=18.8 tavan=[False, False, False, False, False, False, False]
+  val0142_r02 uretildi  sigma=6.2 fac=9.5 s=8.7 tavan=[False, False, False, False, False, False, False]
+  val0143_r01 uretildi  sigma=1.9 fac=3.5 s=1.5 tavan=[False, False, False, False, False, False, False]
+  val #144: aday yok
+  val0145_r02 uretildi  sigma=1.8 fac=3.1 s=1.8 tavan=[False, False, False, False, False, False, False]
+  val0146_r02 uretildi  sigma=44.3 fac=62.6 s=43.0 tavan=[False, False, False, False, False, False, False]
+  val0147_r01 uretildi  sigma=15.4 fac=26.9 s=14.1 tavan=[False, False, False, False, False, False, False]
+  val0148_r08 uretildi  sigma=11.5 fac=14.9 s=8.4 tavan=[False, False, False, False, False, False, False]
+  val0149_r01 uretildi  sigma=3.2 fac=5.0 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0150_r01 uretildi  sigma=40.6 fac=41.8 s=50.0 tavan=[False, False, False, False, False, False, False]
+  val0151_r04 uretildi  sigma=9.6 fac=13.9 s=6.8 tavan=[False, False, False, False, False, False, False]
+  val0152_r04 uretildi  sigma=2.5 fac=3.9 s=5.2 tavan=[False, False, False, False, False, False, False]
+  val0153_r03 uretildi  sigma=1.7 fac=3.1 s=3.2 tavan=[False, False, False, False, False, False, False]
+  val0154_r04 uretildi  sigma=4.9 fac=6.7 s=7.6 tavan=[False, False, False, False, False, False, False]
+  val0155_r02 uretildi  sigma=7.2 fac=13.5 s=5.5 tavan=[False, False, False, False, False, False, False]
+  val0156_r02 uretildi  sigma=45.7 fac=37.2 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0157_r02 uretildi  sigma=9.8 fac=13.9 s=5.8 tavan=[False, False, False, False, False, False, False]
+  val #158: aday yok
+  val #159: aday yok
+  val #160: aday yok
+  val0161_r13 uretildi  sigma=4.9 fac=6.9 s=4.3 tavan=[False, False, False, False, False, False, False]
+  val #162: aday yok
+  val0163_r02 uretildi  sigma=2.1 fac=3.1 s=3.2 tavan=[False, False, False, False, False, False, False]
+  val0164_r09 uretildi  sigma=2.4 fac=3.5 s=9.3 tavan=[False, False, False, False, False, False, False]
+  val #165: aday yok
+  val0166_r01 uretildi  sigma=4.3 fac=6.6 s=7.2 tavan=[False, False, False, False, False, False, False]
+  val0167_r02 uretildi  sigma=11.7 fac=13.9 s=6.3 tavan=[False, False, False, False, False, False, False]
+  val0168_r02 uretildi  sigma=0.9 fac=1.7 s=9.3 tavan=[False, False, False, False, False, False, False]
+  val0169_r01 uretildi  sigma=1.6 fac=3.1 s=1.8 tavan=[False, False, False, False, False, False, False]
+  val0170_r04 uretildi  sigma=4.0 fac=3.7 s=10.2 tavan=[False, False, False, False, False, False, False]
+  val0171_r03 uretildi  sigma=3.6 fac=6.7 s=3.2 tavan=[False, False, False, False, False, False, False]
+  val0172_r04 uretildi  sigma=11.4 fac=14.3 s=7.2 tavan=[False, False, False, False, False, False, False]
+  val0173_r01 uretildi  sigma=2.7 fac=5.0 s=34.0 tavan=[False, False, False, False, False, False, False]
+  val0174_r01 uretildi  sigma=4.0 fac=6.0 s=15.3 tavan=[False, False, False, False, False, False, False]
+  val #175: aday yok
+  val0176_r06 uretildi  sigma=2.2 fac=4.2 s=2.9 tavan=[False, False, False, False, False, False, False]
+  val0177_r02 uretildi  sigma=21.4 fac=31.9 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val #178: aday yok
+  val #179: aday yok
+  val0180_r14 uretildi  sigma=6.1 fac=9.5 s=8.2 tavan=[False, False, False, False, False, False, False]
+  val #181: aday yok
+  val0182_r02 uretildi  sigma=7.5 fac=13.5 s=3.4 tavan=[False, False, False, False, False, False, False]
+  val #183: aday yok
+  val0184_r09 uretildi  sigma=4.9 fac=5.0 s=3.9 tavan=[False, False, False, False, False, False, False]
+  val #185: aday yok
+  val0186_r01 uretildi  sigma=3.7 fac=6.8 s=3.6 tavan=[False, False, False, False, False, False, False]
+  val0187_r03 uretildi  sigma=15.5 fac=29.2 s=12.8 tavan=[False, False, False, False, False, False, False]
+  val0188_r01 uretildi  sigma=23.1 fac=33.9 s=38.4 tavan=[False, False, False, False, False, False, False]
+  val #189: aday yok
+  val0190_r03 uretildi  sigma=5.9 fac=9.5 s=3.9 tavan=[False, False, False, False, False, False, False]
+  val0191_r06 uretildi  sigma=0.9 fac=1.0 s=1.1 tavan=[False, False, False, False, False, False, False]
+  val0192_r04 uretildi  sigma=6.6 fac=9.9 s=5.0 tavan=[False, False, False, False, False, False, False]
+  val0193_r05 uretildi  sigma=2.0 fac=3.5 s=4.1 tavan=[False, False, False, False, False, False, False]
+  val #194: aday yok
+  val0195_r02 uretildi  sigma=3.8 fac=6.7 s=3.2 tavan=[False, False, False, False, False, False, False]
+  val0196_r01 uretildi  sigma=1.2 fac=2.4 s=3.4 tavan=[False, False, False, False, False, False, False]
+  val0197_r03 uretildi  sigma=4.3 fac=3.7 s=6.0 tavan=[False, False, False, False, False, False, False]
+  val0198_r01 uretildi  sigma=55.2 fac=41.8 s=59.6 tavan=[False, False, False, False, False, False, False]
+  val0199_r04 uretildi  sigma=9.7 fac=14.2 s=11.0 tavan=[False, False, False, False, False, False, False]
+  val #200: aday yok
+  val0201_r02 uretildi  sigma=8.2 fac=13.5 s=8.2 tavan=[False, False, False, False, False, False, False]
+  val #202: aday yok
+  val #203: aday yok
+  val0204_r02 uretildi  sigma=1.1 fac=2.0 s=15.4 tavan=[False, False, False, False, False, False, False]
+  val0205_r04 uretildi  sigma=9.1 fac=13.0 s=7.3 tavan=[False, False, False, False, False, False, False]
+  val0206_r05 uretildi  sigma=20.2 fac=39.4 s=8.8 tavan=[False, False, False, False, False, False, False]
+  val #207: aday yok
+  val0208_r04 uretildi  sigma=3.9 fac=3.7 s=3.6 tavan=[False, False, False, False, False, False, False]
+  val0209_r04 uretildi  sigma=4.4 fac=6.7 s=5.1 tavan=[False, False, False, False, False, False, False]
+  val #210: aday yok
+  val0211_r04 uretildi  sigma=11.9 fac=16.9 s=9.6 tavan=[False, False, False, False, False, False, False]
+  val0212_r03 uretildi  sigma=0.9 fac=1.5 s=2.0 tavan=[False, False, False, False, False, False, False]
+  val0213_r03 uretildi  sigma=13.8 fac=24.9 s=12.4 tavan=[False, False, False, False, False, False, False]
+  val #214: aday yok
+  val0215_r02 uretildi  sigma=15.1 fac=19.2 s=25.9 tavan=[False, False, False, False, False, False, False]
+  val0216_r06 uretildi  sigma=10.1 fac=18.0 s=6.0 tavan=[False, False, False, False, False, False, False]
+  val0217_r13 uretildi  sigma=6.7 fac=13.0 s=5.4 tavan=[False, False, False, False, False, False, False]
+  val #218: aday yok
+  val0219_r01 uretildi  sigma=50.8 fac=64.8 s=33.1 tavan=[False, False, False, False, False, False, False]
+  val #220: aday yok
+  val0221_r04 uretildi  sigma=13.1 fac=14.9 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0222_r03 uretildi  sigma=1.1 fac=2.2 s=1.1 tavan=[False, False, False, False, False, False, False]
+  val0223_r02 uretildi  sigma=4.4 fac=6.8 s=4.5 tavan=[False, False, False, False, False, False, False]
+  val #224: aday yok
+  val0225_r01 uretildi  sigma=8.0 fac=13.5 s=10.5 tavan=[False, False, False, False, False, False, False]
+  val0226_r06 uretildi  sigma=2.9 fac=5.0 s=2.4 tavan=[False, False, False, False, False, False, False]
+  val0227_r05 uretildi  sigma=5.8 fac=9.5 s=6.0 tavan=[False, False, False, False, False, False, False]
+  val0228_r01 uretildi  sigma=23.4 fac=31.0 s=29.6 tavan=[False, False, False, False, False, False, False]
+  val0229_r03 uretildi  sigma=16.0 fac=19.9 s=13.5 tavan=[False, False, False, False, False, False, False]
+  val0230_r01 uretildi  sigma=33.0 fac=50.3 s=19.9 tavan=[False, False, False, False, False, False, False]
+  val0231_r01 uretildi  sigma=10.0 fac=17.9 s=7.6 tavan=[False, False, False, False, False, False, False]
+  val0232_r01 uretildi  sigma=80.0 fac=256.0 s=96.0 tavan=[True, True, True, False, False, False, False]
+  val #233: aday yok
+  val0234_r01 uretildi  sigma=2.1 fac=3.1 s=4.0 tavan=[False, False, False, False, False, False, False]
+  val0235_r02 uretildi  sigma=23.1 fac=40.8 s=15.6 tavan=[False, False, False, False, False, False, False]
+  val0236_r02 uretildi  sigma=80.0 fac=256.0 s=96.0 tavan=[True, True, True, False, False, False, False]
+  val0237_r02 uretildi  sigma=5.6 fac=9.5 s=4.6 tavan=[False, False, False, False, False, False, False]
+  val0238_r01 uretildi  sigma=5.8 fac=9.0 s=7.2 tavan=[False, False, False, False, False, False, False]
+  val0239_r02 uretildi  sigma=6.5 fac=9.7 s=5.0 tavan=[False, False, False, False, False, False, False]
+  val #240: aday yok
+  val0241_r02 uretildi  sigma=10.0 fac=14.3 s=9.2 tavan=[False, False, False, False, False, False, False]
+  val0242_r10 uretildi  sigma=3.1 fac=3.5 s=2.9 tavan=[False, False, False, False, False, False, False]
+  val0243_r04 uretildi  sigma=2.4 fac=3.5 s=1.5 tavan=[False, False, False, False, False, False, False]
+  val0244_r04 uretildi  sigma=6.2 fac=9.0 s=19.6 tavan=[False, False, False, False, False, False, False]
+  val0245_r01 uretildi  sigma=2.0 fac=3.7 s=4.3 tavan=[False, False, False, False, False, False, False]
+  val0246_r02 uretildi  sigma=60.2 fac=195.2 s=56.4 tavan=[False, False, False, False, False, False, False]
+  val0247_r01 uretildi  sigma=10.3 fac=15.9 s=7.1 tavan=[False, False, False, False, False, False, False]
+  val0248_r02 uretildi  sigma=5.2 fac=6.5 s=4.7 tavan=[False, False, False, False, False, False, False]
+  val0249_r01 uretildi  sigma=12.1 fac=19.9 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val #250: aday yok
+  val0251_r01 uretildi  sigma=2.0 fac=3.1 s=4.9 tavan=[False, False, False, False, False, False, False]
+  val0252_r03 uretildi  sigma=5.0 fac=6.9 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0253_r06 uretildi  sigma=6.9 fac=12.8 s=7.5 tavan=[False, False, False, False, False, False, False]
+  val0254_r02 uretildi  sigma=5.2 fac=9.0 s=4.6 tavan=[False, False, False, False, False, False, False]
+  val0255_r02 uretildi  sigma=5.5 fac=9.3 s=16.5 tavan=[False, False, False, False, False, False, False]
+  val0256_r02 uretildi  sigma=5.8 fac=6.9 s=10.8 tavan=[False, False, False, False, False, False, False]
+  val #257: aday yok
+  val #258: aday yok
+  val0259_r06 uretildi  sigma=34.4 fac=41.8 s=25.0 tavan=[False, False, False, False, False, False, False]
+  val0260_r01 uretildi  sigma=4.7 fac=6.9 s=4.5 tavan=[False, False, False, False, False, False, False]
+  val0261_r01 uretildi  sigma=17.0 fac=28.9 s=11.4 tavan=[False, False, False, False, False, False, False]
+  val0262_r02 uretildi  sigma=16.3 fac=14.3 s=8.0 tavan=[False, False, False, False, False, False, False]
+  val0263_r01 uretildi  sigma=28.4 fac=32.9 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0264_r08 uretildi  sigma=1.1 fac=2.0 s=1.7 tavan=[False, False, False, False, False, False, False]
+  val0265_r02 uretildi  sigma=5.7 fac=9.7 s=6.0 tavan=[False, False, False, False, False, False, False]
+  val #266: aday yok
+  val #267: aday yok
+  val #268: aday yok
+  val0269_r04 uretildi  sigma=1.4 fac=2.4 s=2.6 tavan=[False, False, False, False, False, False, False]
+  val0270_r03 uretildi  sigma=7.3 fac=6.8 s=12.5 tavan=[False, False, False, False, False, False, False]
+  val #271: aday yok
+  val #272: aday yok
+  val0273_r01 uretildi  sigma=62.6 fac=78.5 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0274_r07 uretildi  sigma=3.0 fac=5.0 s=2.7 tavan=[False, False, False, False, False, False, False]
+  val0275_r06 uretildi  sigma=3.2 fac=6.0 s=5.6 tavan=[False, False, False, False, False, False, False]
+  val0276_r02 uretildi  sigma=2.6 fac=3.6 s=2.1 tavan=[False, False, False, False, False, False, False]
+  val0277_r11 uretildi  sigma=4.3 fac=6.9 s=3.0 tavan=[False, False, False, False, False, False, False]
+  val0278_r02 uretildi  sigma=31.6 fac=40.9 s=17.2 tavan=[False, False, False, False, False, False, False]
+  val0279_r13 uretildi  sigma=3.7 fac=5.1 s=14.1 tavan=[False, False, False, False, False, False, False]
+  val0280_r01 uretildi  sigma=4.7 fac=4.8 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0281_r04 uretildi  sigma=14.2 fac=16.8 s=11.7 tavan=[False, False, False, False, False, False, False]
+  val #282: aday yok
+  val0283_r05 uretildi  sigma=3.6 fac=6.0 s=2.9 tavan=[False, False, False, False, False, False, False]
+  val0284_r01 uretildi  sigma=45.5 fac=40.8 s=24.4 tavan=[False, False, False, False, False, False, False]
+  val0285_r03 uretildi  sigma=0.9 fac=1.1 s=1.6 tavan=[False, False, False, False, False, False, False]
+  val #286: aday yok
+  val0287_r04 uretildi  sigma=1.6 fac=3.1 s=4.6 tavan=[False, False, False, False, False, False, False]
+  val0288_r06 uretildi  sigma=8.0 fac=9.9 s=10.8 tavan=[False, False, False, False, False, False, False]
+  val #289: aday yok
+  val0290_r10 uretildi  sigma=3.8 fac=7.0 s=3.8 tavan=[False, False, False, False, False, False, False]
+  val0291_r06 uretildi  sigma=13.3 fac=20.1 s=11.3 tavan=[False, False, False, False, False, False, False]
+  val0292_r02 uretildi  sigma=4.5 fac=6.7 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0293_r02 uretildi  sigma=1.2 fac=2.2 s=2.8 tavan=[False, False, False, False, False, False, False]
+  val #294: aday yok
+  val0295_r02 uretildi  sigma=25.1 fac=38.9 s=77.8 tavan=[False, False, False, False, False, False, False]
+  val0296_r03 uretildi  sigma=3.5 fac=6.7 s=3.1 tavan=[False, False, False, False, False, False, False]
+  val #297: aday yok
+  val #298: aday yok
+  val0299_r03 uretildi  sigma=2.5 fac=3.7 s=17.6 tavan=[False, False, False, False, False, False, False]
+  val0300_r02 uretildi  sigma=3.8 fac=6.0 s=5.5 tavan=[False, False, False, False, False, False, False]
+  val0301_r11 uretildi  sigma=6.0 fac=9.5 s=7.4 tavan=[False, False, False, False, False, False, False]
+  val #302: aday yok
+  val #303: aday yok
+  val #304: aday yok
+  val #305: aday yok
+  val0306_r01 uretildi  sigma=4.0 fac=3.7 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0307_r01 uretildi  sigma=17.0 fac=24.9 s=16.4 tavan=[False, False, False, False, False, False, False]
+  val #308: aday yok
+  val0309_r02 uretildi  sigma=21.2 fac=28.2 s=16.7 tavan=[False, False, False, False, False, False, False]
+  val #310: aday yok
+  val #311: aday yok
+  val0312_r09 uretildi  sigma=1.4 fac=2.5 s=2.7 tavan=[False, False, False, False, False, False, False]
+  val #313: aday yok
+  val0314_r01 uretildi  sigma=14.2 fac=20.2 s=37.9 tavan=[False, False, False, False, False, False, False]
+  val0315_r02 uretildi  sigma=14.9 fac=16.9 s=10.4 tavan=[False, False, False, False, False, False, False]
+  val #316: aday yok
+  val0317_r01 uretildi  sigma=2.8 fac=3.7 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0318_r03 uretildi  sigma=1.4 fac=2.4 s=2.2 tavan=[False, False, False, False, False, False, False]
+  val #319: aday yok
+  val #320: aday yok
+  val0321_r01 uretildi  sigma=6.4 fac=9.7 s=4.6 tavan=[False, False, False, False, False, False, False]
+  val0322_r11 uretildi  sigma=4.7 fac=6.9 s=3.1 tavan=[False, False, False, False, False, False, False]
+  val0323_r03 uretildi  sigma=25.4 fac=32.7 s=23.9 tavan=[False, False, False, False, False, False, False]
+  val0324_r01 uretildi  sigma=0.7 fac=1.1 s=2.9 tavan=[False, False, False, False, False, False, False]
+  val0325_r06 uretildi  sigma=2.0 fac=3.2 s=6.7 tavan=[False, False, False, False, False, False, False]
+  val0326_r07 uretildi  sigma=14.0 fac=13.9 s=6.5 tavan=[False, False, False, False, False, False, False]
+  val #327: aday yok
+  val0328_r05 uretildi  sigma=15.7 fac=17.0 s=18.0 tavan=[False, False, False, False, False, False, False]
+  val0329_r02 uretildi  sigma=3.5 fac=5.2 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0330_r01 uretildi  sigma=1.7 fac=3.1 s=3.2 tavan=[False, False, False, False, False, False, False]
+  val0331_r02 uretildi  sigma=2.2 fac=3.5 s=2.5 tavan=[False, False, False, False, False, False, False]
+  val0332_r02 uretildi  sigma=5.0 fac=6.9 s=9.9 tavan=[False, False, False, False, False, False, False]
+  val0333_r02 uretildi  sigma=19.3 fac=33.0 s=8.3 tavan=[False, False, False, False, False, False, False]
+  val0334_r01 uretildi  sigma=12.3 fac=23.4 s=8.0 tavan=[False, False, False, False, False, False, False]
+  val0335_r02 uretildi  sigma=1.1 fac=2.0 s=1.3 tavan=[False, False, False, False, False, False, False]
+  val0336_r01 uretildi  sigma=6.1 fac=9.9 s=8.1 tavan=[False, False, False, False, False, False, False]
+  val0337_r03 uretildi  sigma=7.9 fac=13.5 s=6.6 tavan=[False, False, False, False, False, False, False]
+  val0338_r03 uretildi  sigma=3.5 fac=6.7 s=2.5 tavan=[False, False, False, False, False, False, False]
+  val #339: aday yok
+  val0340_r10 uretildi  sigma=3.6 fac=5.9 s=6.1 tavan=[False, False, False, False, False, False, False]
+  val0341_r01 uretildi  sigma=10.1 fac=13.9 s=9.3 tavan=[False, False, False, False, False, False, False]
+  val0342_r05 uretildi  sigma=1.7 fac=3.1 s=2.1 tavan=[False, False, False, False, False, False, False]
+  val0343_r02 uretildi  sigma=1.4 fac=2.4 s=2.6 tavan=[False, False, False, False, False, False, False]
+  val #344: aday yok
+  val0345_r08 uretildi  sigma=4.8 fac=9.0 s=7.7 tavan=[False, False, False, False, False, False, False]
+  val0346_r05 uretildi  sigma=2.6 fac=3.7 s=1.6 tavan=[False, False, False, False, False, False, False]
+  val0347_r06 uretildi  sigma=1.1 fac=2.0 s=8.1 tavan=[False, False, False, False, False, False, False]
+  val0348_r03 uretildi  sigma=5.3 fac=9.5 s=3.2 tavan=[False, False, False, False, False, False, False]
+  val0349_r01 uretildi  sigma=11.9 fac=18.9 s=7.1 tavan=[False, False, False, False, False, False, False]
+  val0350_r03 uretildi  sigma=71.6 fac=96.7 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0351_r02 uretildi  sigma=5.7 fac=9.7 s=3.5 tavan=[False, False, False, False, False, False, False]
+  val0352_r01 uretildi  sigma=7.6 fac=11.0 s=9.8 tavan=[False, False, False, False, False, False, False]
+  val0353_r01 uretildi  sigma=23.5 fac=27.4 s=13.1 tavan=[False, False, False, False, False, False, False]
+  val0354_r06 uretildi  sigma=2.7 fac=3.1 s=4.4 tavan=[False, False, False, False, False, False, False]
+  val0355_r05 uretildi  sigma=4.7 fac=9.0 s=3.4 tavan=[False, False, False, False, False, False, False]
+  val0356_r03 uretildi  sigma=9.2 fac=13.9 s=6.0 tavan=[False, False, False, False, False, False, False]
+  val0357_r08 uretildi  sigma=1.4 fac=2.4 s=2.0 tavan=[False, False, False, False, False, False, False]
+  val0358_r06 uretildi  sigma=3.2 fac=6.5 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0359_r01 uretildi  sigma=21.1 fac=28.9 s=29.0 tavan=[False, False, False, False, False, False, False]
+  val0360_r08 uretildi  sigma=4.1 fac=6.9 s=3.4 tavan=[False, False, False, False, False, False, False]
+  val0361_r02 uretildi  sigma=4.7 fac=5.0 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0362_r09 uretildi  sigma=5.6 fac=9.0 s=5.7 tavan=[False, False, False, False, False, False, False]
+  val0363_r02 uretildi  sigma=10.5 fac=16.9 s=80.7 tavan=[False, False, False, False, False, False, False]
+  val0364_r05 uretildi  sigma=2.5 fac=3.6 s=2.1 tavan=[False, False, False, False, False, False, False]
+  val0365_r03 uretildi  sigma=1.5 fac=2.4 s=4.7 tavan=[False, False, False, False, False, False, False]
+  val0366_r01 uretildi  sigma=18.5 fac=27.4 s=18.6 tavan=[False, False, False, False, False, False, False]
+  val #367: aday yok
+  val #368: aday yok
+  val0369_r05 uretildi  sigma=28.1 fac=42.3 s=16.3 tavan=[False, False, False, False, False, False, False]
+  val0370_r06 uretildi  sigma=5.9 fac=9.9 s=4.8 tavan=[False, False, False, False, False, False, False]
+  val0371_r01 uretildi  sigma=10.4 fac=14.9 s=6.6 tavan=[False, False, False, False, False, False, False]
+  val #372: aday yok
+  val0373_r01 uretildi  sigma=3.8 fac=3.7 s=9.2 tavan=[False, False, False, False, False, False, False]
+  val0374_r03 uretildi  sigma=8.0 fac=13.1 s=8.0 tavan=[False, False, False, False, False, False, False]
+  val0375_r01 uretildi  sigma=37.5 fac=42.8 s=90.1 tavan=[False, False, False, False, False, False, False]
+  val0376_r05 uretildi  sigma=4.0 fac=6.7 s=3.7 tavan=[False, False, False, False, False, False, False]
+  val0377_r04 uretildi  sigma=9.3 fac=15.9 s=6.5 tavan=[False, False, False, False, False, False, False]
+  val #378: aday yok
+  val0379_r16 uretildi  sigma=3.8 fac=3.7 s=2.2 tavan=[False, False, False, False, False, False, False]
+  val #380: aday yok
+  val #381: aday yok
+  val0382_r07 uretildi  sigma=5.0 fac=9.0 s=4.7 tavan=[False, False, False, False, False, False, False]
+  val0383_r02 uretildi  sigma=3.3 fac=3.7 s=8.8 tavan=[False, False, False, False, False, False, False]
+  val0384_r03 uretildi  sigma=1.9 fac=3.1 s=2.4 tavan=[False, False, False, False, False, False, False]
+  val0385_r02 uretildi  sigma=7.5 fac=13.5 s=4.4 tavan=[False, False, False, False, False, False, False]
+  val0386_r07 uretildi  sigma=16.9 fac=26.9 s=7.4 tavan=[False, False, False, False, False, False, False]
+  val0387_r04 uretildi  sigma=4.4 fac=6.5 s=3.7 tavan=[False, False, False, False, False, False, False]
+  val0388_r06 uretildi  sigma=8.0 fac=12.0 s=6.0 tavan=[False, False, False, False, False, False, False]
+  val0389_r01 uretildi  sigma=11.8 fac=18.2 s=11.4 tavan=[False, False, False, False, False, False, False]
+  val0390_r01 uretildi  sigma=12.9 fac=19.2 s=12.7 tavan=[False, False, False, False, False, False, False]
+  val #391: aday yok
+  val #392: aday yok
+  val0393_r08 uretildi  sigma=2.2 fac=3.6 s=1.8 tavan=[False, False, False, False, False, False, False]
+  val0394_r06 uretildi  sigma=19.2 fac=23.9 s=20.7 tavan=[False, False, False, False, False, False, False]
+  val0395_r03 uretildi  sigma=3.0 fac=5.0 s=2.7 tavan=[False, False, False, False, False, False, False]
+  val #396: aday yok
+  val0397_r06 uretildi  sigma=5.7 fac=9.5 s=5.1 tavan=[False, False, False, False, False, False, False]
+  val #398: aday yok
+  val0399_r04 uretildi  sigma=1.4 fac=2.4 s=4.6 tavan=[False, False, False, False, False, False, False]
+  val0400_r14 uretildi  sigma=6.0 fac=9.3 s=5.1 tavan=[False, False, False, False, False, False, False]
+  val0401_r03 uretildi  sigma=32.0 fac=64.8 s=23.4 tavan=[False, False, False, False, False, False, False]
+  val0402_r01 uretildi  sigma=1.8 fac=3.1 s=1.5 tavan=[False, False, False, False, False, False, False]
+  val0403_r02 uretildi  sigma=3.1 fac=5.2 s=10.8 tavan=[False, False, False, False, False, False, False]
+  val0404_r03 uretildi  sigma=4.6 fac=6.4 s=11.4 tavan=[False, False, False, False, False, False, False]
+  val0405_r02 uretildi  sigma=7.5 fac=9.7 s=7.5 tavan=[False, False, False, False, False, False, False]
+  val0406_r08 uretildi  sigma=29.1 fac=40.8 s=22.2 tavan=[False, False, False, False, False, False, False]
+  val #407: aday yok
+  val #408: aday yok
+  val0409_r04 uretildi  sigma=12.2 fac=13.9 s=9.4 tavan=[False, False, False, False, False, False, False]
+  val0410_r05 uretildi  sigma=2.5 fac=3.7 s=2.3 tavan=[False, False, False, False, False, False, False]
+  val #411: aday yok
+  val0412_r08 uretildi  sigma=19.1 fac=26.9 s=13.5 tavan=[False, False, False, False, False, False, False]
+  val0413_r01 uretildi  sigma=35.3 fac=59.4 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val #414: aday yok
+  val0415_r12 uretildi  sigma=2.5 fac=4.8 s=3.2 tavan=[False, False, False, False, False, False, False]
+  val0416_r03 uretildi  sigma=7.1 fac=13.0 s=6.0 tavan=[False, False, False, False, False, False, False]
+  val #417: aday yok
+  val #418: aday yok
+  val #419: aday yok
+  val #420: aday yok
+  val0421_r03 uretildi  sigma=3.0 fac=3.6 s=3.0 tavan=[False, False, False, False, False, False, False]
+  val0422_r08 uretildi  sigma=2.1 fac=3.1 s=7.9 tavan=[False, False, False, False, False, False, False]
+  val0423_r05 uretildi  sigma=2.9 fac=5.0 s=5.6 tavan=[False, False, False, False, False, False, False]
+  val #424: aday yok
+  val0425_r04 uretildi  sigma=7.1 fac=13.5 s=5.9 tavan=[False, False, False, False, False, False, False]
+  val #426: aday yok
+  val #427: aday yok
+  val0428_r04 uretildi  sigma=1.3 fac=2.4 s=2.0 tavan=[False, False, False, False, False, False, False]
+  val #429: aday yok
+  val #430: aday yok
+  val0431_r03 uretildi  sigma=13.7 fac=14.3 s=6.5 tavan=[False, False, False, False, False, False, False]
+  val0432_r06 uretildi  sigma=1.6 fac=2.4 s=3.0 tavan=[False, False, False, False, False, False, False]
+  val0433_r05 uretildi  sigma=4.4 fac=6.9 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0434_r13 uretildi  sigma=12.2 fac=13.6 s=11.7 tavan=[False, False, False, False, False, False, False]
+  val0435_r12 uretildi  sigma=2.1 fac=3.6 s=2.7 tavan=[False, False, False, False, False, False, False]
+  val0436_r06 uretildi  sigma=34.1 fac=44.8 s=22.4 tavan=[False, False, False, False, False, False, False]
+  val0437_r02 uretildi  sigma=1.8 fac=3.1 s=2.0 tavan=[False, False, False, False, False, False, False]
+  val0438_r01 uretildi  sigma=80.0 fac=138.7 s=38.6 tavan=[True, False, False, False, False, False, False]
+  val0439_r03 uretildi  sigma=1.5 fac=2.5 s=1.5 tavan=[False, False, False, False, False, False, False]
+  val0440_r07 uretildi  sigma=4.6 fac=8.4 s=5.1 tavan=[False, False, False, False, False, False, False]
+  val0441_r16 uretildi  sigma=9.8 fac=11.7 s=6.9 tavan=[False, False, False, False, False, False, False]
+  val0442_r02 uretildi  sigma=2.7 fac=3.6 s=3.4 tavan=[False, False, False, False, False, False, False]
+  val #443: aday yok
+  val0444_r04 uretildi  sigma=1.6 fac=3.0 s=1.5 tavan=[False, False, False, False, False, False, False]
+  val0445_r03 uretildi  sigma=11.3 fac=19.3 s=6.5 tavan=[False, False, False, False, False, False, False]
+  val0446_r02 uretildi  sigma=6.9 fac=9.5 s=5.5 tavan=[False, False, False, False, False, False, False]
+  val0447_r05 uretildi  sigma=6.3 fac=9.7 s=6.8 tavan=[False, False, False, False, False, False, False]
+  val0448_r03 uretildi  sigma=2.1 fac=3.7 s=4.0 tavan=[False, False, False, False, False, False, False]
+  val #449: aday yok
+  val0450_r04 uretildi  sigma=2.7 fac=4.8 s=2.4 tavan=[False, False, False, False, False, False, False]
+  val0451_r04 uretildi  sigma=14.1 fac=20.9 s=8.1 tavan=[False, False, False, False, False, False, False]
+  val0452_r05 uretildi  sigma=1.7 fac=3.1 s=1.7 tavan=[False, False, False, False, False, False, False]
+  val0453_r02 uretildi  sigma=14.4 fac=25.4 s=13.0 tavan=[False, False, False, False, False, False, False]
+  val0454_r01 uretildi  sigma=6.0 fac=6.8 s=8.6 tavan=[False, False, False, False, False, False, False]
+  val0455_r08 uretildi  sigma=5.5 fac=6.9 s=8.4 tavan=[False, False, False, False, False, False, False]
+  val0456_r08 uretildi  sigma=4.0 fac=6.2 s=8.8 tavan=[False, False, False, False, False, False, False]
+  val0457_r01 uretildi  sigma=1.3 fac=2.4 s=6.9 tavan=[False, False, False, False, False, False, False]
+  val #458: aday yok
+  val0459_r01 uretildi  sigma=58.5 fac=185.8 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0460_r01 uretildi  sigma=1.7 fac=3.0 s=33.5 tavan=[False, False, False, False, False, False, False]
+  val0461_r06 uretildi  sigma=1.2 fac=2.2 s=1.5 tavan=[False, False, False, False, False, False, False]
+  val0462_r03 uretildi  sigma=1.2 fac=2.4 s=2.0 tavan=[False, False, False, False, False, False, False]
+  val0463_r01 uretildi  sigma=7.9 fac=13.9 s=10.2 tavan=[False, False, False, False, False, False, False]
+  val #464: aday yok
+  val0465_r10 uretildi  sigma=5.1 fac=9.0 s=2.7 tavan=[False, False, False, False, False, False, False]
+  val0466_r01 uretildi  sigma=6.7 fac=9.7 s=5.0 tavan=[False, False, False, False, False, False, False]
+  val0467_r02 uretildi  sigma=52.8 fac=42.7 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0468_r01 uretildi  sigma=44.1 fac=41.8 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0469_r03 uretildi  sigma=18.4 fac=26.9 s=16.6 tavan=[False, False, False, False, False, False, False]
+  val0470_r04 uretildi  sigma=4.2 fac=6.9 s=5.9 tavan=[False, False, False, False, False, False, False]
+  val0471_r04 uretildi  sigma=2.6 fac=3.7 s=5.5 tavan=[False, False, False, False, False, False, False]
+  val0472_r05 uretildi  sigma=4.5 fac=6.7 s=5.2 tavan=[False, False, False, False, False, False, False]
+  val0473_r05 uretildi  sigma=23.4 fac=40.8 s=13.8 tavan=[False, False, False, False, False, False, False]
+  val #474: aday yok
+  val0475_r02 uretildi  sigma=46.1 fac=41.8 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0476_r06 uretildi  sigma=3.6 fac=6.5 s=10.6 tavan=[False, False, False, False, False, False, False]
+  val #477: aday yok
+  val #478: aday yok
+  val #479: aday yok
+  val #480: aday yok
+  val0481_r04 uretildi  sigma=2.1 fac=3.5 s=2.0 tavan=[False, False, False, False, False, False, False]
+  val0482_r01 uretildi  sigma=4.7 fac=6.4 s=10.1 tavan=[False, False, False, False, False, False, False]
+  val0483_r04 uretildi  sigma=4.0 fac=6.5 s=4.1 tavan=[False, False, False, False, False, False, False]
+  val0484_r06 uretildi  sigma=3.9 fac=6.8 s=4.8 tavan=[False, False, False, False, False, False, False]
+  val0485_r11 uretildi  sigma=11.4 fac=16.9 s=7.4 tavan=[False, False, False, False, False, False, False]
+  val0486_r01 uretildi  sigma=2.4 fac=3.6 s=3.6 tavan=[False, False, False, False, False, False, False]
+  val0487_r08 uretildi  sigma=2.8 fac=3.7 s=2.1 tavan=[False, False, False, False, False, False, False]
+  val #488: aday yok
+  val #489: aday yok
+  val0490_r10 uretildi  sigma=1.9 fac=3.1 s=2.0 tavan=[False, False, False, False, False, False, False]
+  val0491_r09 uretildi  sigma=4.5 fac=6.7 s=4.7 tavan=[False, False, False, False, False, False, False]
+  val #492: aday yok
+  val #493: aday yok
+  val0494_r06 uretildi  sigma=1.3 fac=2.4 s=3.2 tavan=[False, False, False, False, False, False, False]
+  val0495_r13 uretildi  sigma=7.0 fac=13.1 s=3.5 tavan=[False, False, False, False, False, False, False]
+  val #496: aday yok
+  val #497: aday yok
+  val0498_r06 uretildi  sigma=2.7 fac=4.0 s=1.7 tavan=[False, False, False, False, False, False, False]
+  val0499_r04 uretildi  sigma=3.3 fac=3.6 s=3.4 tavan=[False, False, False, False, False, False, False]
+  val0500_r05 uretildi  sigma=2.9 fac=3.7 s=2.4 tavan=[False, False, False, False, False, False, False]
+  val0501_r05 uretildi  sigma=7.8 fac=9.7 s=8.2 tavan=[False, False, False, False, False, False, False]
+  val0502_r01 uretildi  sigma=28.4 fac=41.2 s=45.3 tavan=[False, False, False, False, False, False, False]
+  val0503_r03 uretildi  sigma=7.2 fac=12.0 s=5.7 tavan=[False, False, False, False, False, False, False]
+  val0504_r01 uretildi  sigma=4.1 fac=5.2 s=24.4 tavan=[False, False, False, False, False, False, False]
+  val0505_r04 uretildi  sigma=2.5 fac=4.7 s=2.0 tavan=[False, False, False, False, False, False, False]
+  val0506_r02 uretildi  sigma=2.0 fac=3.1 s=5.6 tavan=[False, False, False, False, False, False, False]
+  val0507_r10 uretildi  sigma=1.8 fac=3.1 s=1.9 tavan=[False, False, False, False, False, False, False]
+  val0508_r03 uretildi  sigma=24.3 fac=33.0 s=54.2 tavan=[False, False, False, False, False, False, False]
+  val0509_r03 uretildi  sigma=8.5 fac=13.5 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0510_r08 uretildi  sigma=2.6 fac=3.7 s=1.9 tavan=[False, False, False, False, False, False, False]
+  val0511_r05 uretildi  sigma=4.5 fac=6.5 s=3.6 tavan=[False, False, False, False, False, False, False]
+  val0512_r01 uretildi  sigma=15.5 fac=14.9 s=12.4 tavan=[False, False, False, False, False, False, False]
+  val #513: aday yok
+  val0514_r01 uretildi  sigma=7.8 fac=9.9 s=21.1 tavan=[False, False, False, False, False, False, False]
+  val0515_r03 uretildi  sigma=1.7 fac=3.1 s=33.4 tavan=[False, False, False, False, False, False, False]
+  val0516_r01 uretildi  sigma=36.0 fac=40.9 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val #517: aday yok
+  val #518: aday yok
+  val0519_r05 uretildi  sigma=2.8 fac=3.7 s=2.4 tavan=[False, False, False, False, False, False, False]
+  val0520_r01 uretildi  sigma=15.0 fac=24.9 s=6.6 tavan=[False, False, False, False, False, False, False]
+  val #521: aday yok
+  val0522_r06 uretildi  sigma=9.6 fac=14.3 s=6.8 tavan=[False, False, False, False, False, False, False]
+  val #523: aday yok
+  val0524_r03 uretildi  sigma=4.0 fac=6.7 s=2.9 tavan=[False, False, False, False, False, False, False]
+  val0525_r11 uretildi  sigma=5.6 fac=9.5 s=8.8 tavan=[False, False, False, False, False, False, False]
+  val0526_r01 uretildi  sigma=4.7 fac=6.9 s=7.9 tavan=[False, False, False, False, False, False, False]
+  val0527_r03 uretildi  sigma=2.7 fac=3.7 s=2.1 tavan=[False, False, False, False, False, False, False]
+  val0528_r05 uretildi  sigma=6.9 fac=13.0 s=7.3 tavan=[False, False, False, False, False, False, False]
+  val0529_r04 uretildi  sigma=2.2 fac=3.5 s=3.3 tavan=[False, False, False, False, False, False, False]
+  val0530_r08 uretildi  sigma=3.9 fac=6.7 s=3.3 tavan=[False, False, False, False, False, False, False]
+  val #531: aday yok
+  val0532_r01 uretildi  sigma=24.9 fac=35.3 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val #533: aday yok
+  val #534: aday yok
+  val0535_r09 uretildi  sigma=14.6 fac=24.9 s=16.2 tavan=[False, False, False, False, False, False, False]
+  val0536_r03 uretildi  sigma=14.8 fac=19.9 s=16.9 tavan=[False, False, False, False, False, False, False]
+  val0537_r01 uretildi  sigma=11.4 fac=16.9 s=9.5 tavan=[False, False, False, False, False, False, False]
+  val0538_r01 uretildi  sigma=39.1 fac=41.8 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val #539: aday yok
+  val #540: aday yok
+  val #541: aday yok
+  val #542: aday yok
+  val #543: aday yok
+  val0544_r01 uretildi  sigma=12.3 fac=18.4 s=10.0 tavan=[False, False, False, False, False, False, False]
+  val0545_r04 uretildi  sigma=1.6 fac=3.0 s=3.8 tavan=[False, False, False, False, False, False, False]
+  val0546_r02 uretildi  sigma=1.7 fac=3.1 s=3.2 tavan=[False, False, False, False, False, False, False]
+  val0547_r03 uretildi  sigma=24.5 fac=40.8 s=23.1 tavan=[False, False, False, False, False, False, False]
+  val0548_r01 uretildi  sigma=5.2 fac=9.2 s=4.7 tavan=[False, False, False, False, False, False, False]
+  val0549_r01 uretildi  sigma=7.3 fac=13.5 s=4.8 tavan=[False, False, False, False, False, False, False]
+  val0550_r01 uretildi  sigma=6.0 fac=13.5 s=11.6 tavan=[False, False, False, False, False, False, False]
+  val0551_r04 uretildi  sigma=3.2 fac=6.0 s=4.3 tavan=[False, False, False, False, False, False, False]
+  val0552_r01 uretildi  sigma=2.0 fac=3.5 s=2.5 tavan=[False, False, False, False, False, False, False]
+  val0553_r01 uretildi  sigma=1.7 fac=3.1 s=6.5 tavan=[False, False, False, False, False, False, False]
+  val0554_r09 uretildi  sigma=3.3 fac=6.6 s=5.7 tavan=[False, False, False, False, False, False, False]
+  val0555_r05 uretildi  sigma=3.0 fac=3.7 s=3.8 tavan=[False, False, False, False, False, False, False]
+  val #556: aday yok
+  val0557_r02 uretildi  sigma=5.7 fac=9.5 s=5.0 tavan=[False, False, False, False, False, False, False]
+  val #558: aday yok
+  val0559_r03 uretildi  sigma=1.3 fac=2.4 s=1.6 tavan=[False, False, False, False, False, False, False]
+  val #560: aday yok
+  val0561_r07 uretildi  sigma=1.2 fac=2.2 s=2.6 tavan=[False, False, False, False, False, False, False]
+  val0562_r03 uretildi  sigma=23.0 fac=32.9 s=13.9 tavan=[False, False, False, False, False, False, False]
+  val0563_r02 uretildi  sigma=80.0 fac=256.0 s=96.0 tavan=[True, True, True, False, False, False, False]
+  val0564_r02 uretildi  sigma=5.4 fac=9.5 s=24.1 tavan=[False, False, False, False, False, False, False]
+  val0565_r02 uretildi  sigma=8.8 fac=13.5 s=15.5 tavan=[False, False, False, False, False, False, False]
+  val0566_r02 uretildi  sigma=2.0 fac=3.6 s=5.1 tavan=[False, False, False, False, False, False, False]
+  val0567_r03 uretildi  sigma=19.2 fac=27.4 s=9.8 tavan=[False, False, False, False, False, False, False]
+  val0568_r05 uretildi  sigma=6.2 fac=11.0 s=6.5 tavan=[False, False, False, False, False, False, False]
+  val0569_r02 uretildi  sigma=1.2 fac=2.2 s=1.2 tavan=[False, False, False, False, False, False, False]
+  val0570_r03 uretildi  sigma=8.4 fac=13.9 s=6.1 tavan=[False, False, False, False, False, False, False]
+  val0571_r06 uretildi  sigma=2.2 fac=3.5 s=1.5 tavan=[False, False, False, False, False, False, False]
+  val0572_r01 uretildi  sigma=3.0 fac=6.5 s=5.7 tavan=[False, False, False, False, False, False, False]
+  val0573_r01 uretildi  sigma=53.7 fac=256.0 s=96.0 tavan=[False, True, True, False, False, False, False]
+  val0574_r04 uretildi  sigma=6.1 fac=9.5 s=5.9 tavan=[False, False, False, False, False, False, False]
+  val0575_r03 uretildi  sigma=41.9 fac=40.9 s=96.0 tavan=[False, False, True, False, False, False, False]
+  val0576_r02 uretildi  sigma=5.1 fac=9.0 s=3.3 tavan=[False, False, False, False, False, False, False]
+  val0577_r01 uretildi  sigma=3.5 fac=6.6 s=3.0 tavan=[False, False, False, False, False, False, False]
+  val0578_r08 uretildi  sigma=1.8 fac=3.5 s=5.4 tavan=[False, False, False, False, False, False, False]
+  val0579_r02 uretildi  sigma=5.7 fac=9.0 s=7.7 tavan=[False, False, False, False, False, False, False]
+  val0580_r05 uretildi  sigma=10.6 fac=13.1 s=23.8 tavan=[False, False, False, False, False, False, False]
+  val0581_r03 uretildi  sigma=2.3 fac=3.7 s=1.5 tavan=[False, False, False, False, False, False, False]
+  val0582_r04 uretildi  sigma=7.5 fac=11.2 s=9.0 tavan=[False, False, False, False, False, False, False]
+  val0583_r06 uretildi  sigma=0.9 fac=1.1 s=18.0 tavan=[False, False, False, False, False, False, False]
+  val0584_r02 uretildi  sigma=17.6 fac=24.9 s=10.5 tavan=[False, False, False, False, False, False, False]
+  val0585_r02 uretildi  sigma=9.2 fac=13.5 s=9.5 tavan=[False, False, False, False, False, False, False]
+  val0586_r03 uretildi  sigma=8.1 fac=13.5 s=8.9 tavan=[False, False, False, False, False, False, False]
+  val0587_r01 uretildi  sigma=3.2 fac=5.0 s=70.7 tavan=[False, False, False, False, False, False, False]
+  val0588_r03 uretildi  sigma=2.8 fac=3.7 s=4.2 tavan=[False, False, False, False, False, False, False]
+  val0589_r04 uretildi  sigma=1.8 fac=3.1 s=5.9 tavan=[False, False, False, False, False, False, False]
+  val0590_r01 uretildi  sigma=12.9 fac=20.4 s=22.3 tavan=[False, False, False, False, False, False, False]
+  val0591_r03 uretildi  sigma=10.4 fac=13.9 s=5.8 tavan=[False, False, False, False, False, False, False]
+  val #592: aday yok
+  val0593_r01 uretildi  sigma=5.0 fac=8.2 s=5.4 tavan=[False, False, False, False, False, False, False]
+  val0594_r04 uretildi  sigma=2.2 fac=3.5 s=4.6 tavan=[False, False, False, False, False, False, False]
+  val #595: aday yok
+  val0596_r04 uretildi  sigma=13.5 fac=24.9 s=12.8 tavan=[False, False, False, False, False, False, False]
+  val #597: aday yok
+  val0598_r02 uretildi  sigma=2.0 fac=3.1 s=6.6 tavan=[False, False, False, False, False, False, False]
+  val0599_r01 uretildi  sigma=53.1 fac=44.8 s=53.8 tavan=[False, False, False, False, False, False, False]
+  val0600_r04 uretildi  sigma=4.3 fac=6.9 s=5.3 tavan=[False, False, False, False, False, False, False]
+  val0601_r06 uretildi  sigma=2.2 fac=3.5 s=7.4 tavan=[False, False, False, False, False, False, False]
+  val0602_r02 uretildi  sigma=1.3 fac=2.4 s=3.4 tavan=[False, False, False, False, False, False, False]
+  val #603: aday yok
+  val0604_r07 uretildi  sigma=1.0 fac=2.0 s=2.9 tavan=[False, False, False, False, False, False, False]
+  val0605_r04 uretildi  sigma=4.8 fac=8.2 s=3.3 tavan=[False, False, False, False, False, False, False]
+  val0606_r01 uretildi  sigma=3.4 fac=3.6 s=42.5 tavan=[False, False, False, False, False, False, False]
+  val0607_r07 uretildi  sigma=7.0 fac=9.5 s=5.1 tavan=[False, False, False, False, False, False, False]
+  val0608_r07 uretildi  sigma=2.1 fac=3.1 s=2.7 tavan=[False, False, False, False, False, False, False]
+  val0609_r06 uretildi  sigma=2.2 fac=3.8 s=5.9 tavan=[False, False, False, False, False, False, False]
+DONE — bu kosuda 450 uretildi; klasorde kalan 458, toplam uretilen 458, silinen 0, son_idx=610

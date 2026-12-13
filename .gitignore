@@ -1,0 +1,36 @@
+# veri, agirlik, onbellek
+raw_dataset/
+dataset/
+checkpoints/
+*.pth
+*.pt
+*.zip
+hf_cache/
+torch_cache/
+# anahtarlar
+.runpod_env
+*.env
+.aws/
+# gecici
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+seri/log/
+seri/log_*.txt
+seri/yedek/
+seri/smoke_bs/
+rapor/*.aux
+rapor/*.log
+rapor/*.out
+# buyuk goruntu dokumleri (JSON/md/py ayni dizinlerde kalir)
+papers/
+meeting5/duyarlilik_secicilik_v2/**/*.png
+meeting5/duyarlilik_secicilik_v2/**/*.jpg
+meeting2/soru1b_gorseller/
+meeting2/soru3_metrik_vaka/**/*.png
+meeting4/zhang_cikti/
+meeting4/uretec_karsilastirma/
+meeting4/örnek_sentetik_bozulma_katalogları/*.png
+meeting4/zhang_onay_*.png
+/download*.png
+/figs.png

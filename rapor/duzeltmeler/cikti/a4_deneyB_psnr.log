@@ -1,0 +1,14 @@
+device: mps
+val: 1000 images with pseudo-GT masks
+50 43s
+100 121s
+150 164s
+200 261s
+250 389s
+300 523s
+350 700s
+400 906s
+450 1089s
+500 1291s
+yazildi: /Users/burak.ayaz/Desktop/burak_ws/master/rapor/duzeltmeler/cikti/a4_deneyB_psnr.md
+yazildi: /Users/burak.ayaz/Desktop/burak_ws/master/rapor/duzeltmeler/cikti/a4_deneyB_psnr.json

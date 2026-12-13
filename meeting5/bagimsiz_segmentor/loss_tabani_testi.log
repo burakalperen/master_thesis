@@ -1,0 +1,62 @@
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/burak.ayaz/Library/Python/3.13/lib/python/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+gri dal LoRA ep7: 48 tensor
+/Users/burak.ayaz/Desktop/burak_ws/master/meeting5/bagimsiz_segmentor/loss_tabani_testi.py:40: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:823.)
+  return float(((mx - mn) / mx.clamp(min=1e-6)).mean())
+[1/40] Gri giriş 0.332 | GT-RGB 0.299 | Baseline (ya 0.467 | + Consistenc 0.335 | + Consistenc 0.405 | Tam tasarım, 0.517 | Tam tasarım  0.418 | Tam tasarım  0.370
+[2/40] Gri giriş 0.488 | GT-RGB 0.549 | Baseline (ya 0.544 | + Consistenc 0.551 | + Consistenc 0.506 | Tam tasarım, 0.529 | Tam tasarım  0.502 | Tam tasarım  0.497
+[3/40] Gri giriş 0.580 | GT-RGB 0.468 | Baseline (ya 0.688 | + Consistenc 0.514 | + Consistenc 0.597 | Tam tasarım, 0.607 | Tam tasarım  0.655 | Tam tasarım  0.595
+[4/40] Gri giriş 0.292 | GT-RGB 0.332 | Baseline (ya 0.595 | + Consistenc 0.519 | + Consistenc 0.526 | Tam tasarım, 0.596 | Tam tasarım  0.512 | Tam tasarım  0.539
+[5/40] Gri giriş 0.422 | GT-RGB 0.460 | Baseline (ya 0.488 | + Consistenc 0.372 | + Consistenc 0.403 | Tam tasarım, 0.490 | Tam tasarım  0.405 | Tam tasarım  0.427
+[6/40] Gri giriş 0.547 | GT-RGB 0.533 | Baseline (ya 0.545 | + Consistenc 0.563 | + Consistenc 0.539 | Tam tasarım, 0.553 | Tam tasarım  0.538 | Tam tasarım  0.538
+[7/40] Gri giriş 0.745 | GT-RGB 0.749 | Baseline (ya 0.728 | + Consistenc 0.732 | + Consistenc 0.675 | Tam tasarım, 0.721 | Tam tasarım  0.695 | Tam tasarım  0.746
+[8/40] Gri giriş 0.451 | GT-RGB 0.474 | Baseline (ya 0.674 | + Consistenc 0.554 | + Consistenc 0.575 | Tam tasarım, 0.647 | Tam tasarım  0.585 | Tam tasarım  0.616
+[9/40] Gri giriş 0.379 | GT-RGB 0.375 | Baseline (ya 0.561 | + Consistenc 0.598 | + Consistenc 0.559 | Tam tasarım, 0.570 | Tam tasarım  0.533 | Tam tasarım  0.512
+[10/40] Gri giriş 0.693 | GT-RGB 0.700 | Baseline (ya 0.944 | + Consistenc 0.743 | + Consistenc 0.836 | Tam tasarım, 0.896 | Tam tasarım  0.860 | Tam tasarım  0.871
+[11/40] Gri giriş 0.397 | GT-RGB 0.399 | Baseline (ya 0.488 | + Consistenc 0.399 | + Consistenc 0.425 | Tam tasarım, 0.484 | Tam tasarım  0.440 | Tam tasarım  0.450
+[12/40] Gri giriş 0.633 | GT-RGB 0.736 | Baseline (ya 0.838 | + Consistenc 0.614 | + Consistenc 0.592 | Tam tasarım, 0.725 | Tam tasarım  0.631 | Tam tasarım  0.769
+[13/40] Gri giriş 0.235 | GT-RGB 0.253 | Baseline (ya 0.353 | + Consistenc 0.267 | + Consistenc 0.281 | Tam tasarım, 0.357 | Tam tasarım  0.310 | Tam tasarım  0.289
+[14/40] Gri giriş 0.253 | GT-RGB 0.268 | Baseline (ya 0.451 | + Consistenc 0.370 | + Consistenc 0.414 | Tam tasarım, 0.464 | Tam tasarım  0.413 | Tam tasarım  0.381
+[15/40] Gri giriş 0.490 | GT-RGB 0.480 | Baseline (ya 0.620 | + Consistenc 0.567 | + Consistenc 0.592 | Tam tasarım, 0.619 | Tam tasarım  0.604 | Tam tasarım  0.629
+[16/40] Gri giriş 0.257 | GT-RGB 0.305 | Baseline (ya 0.345 | + Consistenc 0.304 | + Consistenc 0.314 | Tam tasarım, 0.338 | Tam tasarım  0.314 | Tam tasarım  0.310
+[17/40] Gri giriş 0.447 | GT-RGB 0.427 | Baseline (ya 0.581 | + Consistenc 0.414 | + Consistenc 0.489 | Tam tasarım, 0.593 | Tam tasarım  0.529 | Tam tasarım  0.485
+[18/40] Gri giriş 0.369 | GT-RGB 0.418 | Baseline (ya 0.577 | + Consistenc 0.723 | + Consistenc 0.525 | Tam tasarım, 0.611 | Tam tasarım  0.504 | Tam tasarım  0.526
+[19/40] Gri giriş 0.430 | GT-RGB 0.428 | Baseline (ya 0.580 | + Consistenc 0.367 | + Consistenc 0.431 | Tam tasarım, 0.553 | Tam tasarım  0.477 | Tam tasarım  0.491
+[20/40] Gri giriş 0.436 | GT-RGB 0.417 | Baseline (ya 0.581 | + Consistenc 0.483 | + Consistenc 0.523 | Tam tasarım, 0.634 | Tam tasarım  0.537 | Tam tasarım  0.535
+[21/40] Gri giriş 0.364 | GT-RGB 0.391 | Baseline (ya 0.399 | + Consistenc 0.382 | + Consistenc 0.373 | Tam tasarım, 0.388 | Tam tasarım  0.389 | Tam tasarım  0.357
+[22/40] Gri giriş 0.362 | GT-RGB 0.395 | Baseline (ya 0.477 | + Consistenc 0.371 | + Consistenc 0.380 | Tam tasarım, 0.458 | Tam tasarım  0.396 | Tam tasarım  0.444
+[23/40] Gri giriş 0.404 | GT-RGB 0.452 | Baseline (ya 0.551 | + Consistenc 0.566 | + Consistenc 0.565 | Tam tasarım, 0.511 | Tam tasarım  0.548 | Tam tasarım  0.523
+[24/40] Gri giriş 0.932 | GT-RGB 0.862 | Baseline (ya 0.967 | + Consistenc 1.282 | + Consistenc 1.145 | Tam tasarım, 1.042 | Tam tasarım  1.014 | Tam tasarım  0.972
+[25/40] Gri giriş 0.381 | GT-RGB 0.393 | Baseline (ya 0.621 | + Consistenc 0.499 | + Consistenc 0.512 | Tam tasarım, 0.619 | Tam tasarım  0.549 | Tam tasarım  0.559
+[26/40] Gri giriş 0.436 | GT-RGB 0.503 | Baseline (ya 0.537 | + Consistenc 0.462 | + Consistenc 0.450 | Tam tasarım, 0.534 | Tam tasarım  0.461 | Tam tasarım  0.480
+[27/40] Gri giriş 0.639 | GT-RGB 0.633 | Baseline (ya 0.710 | + Consistenc 0.628 | + Consistenc 0.653 | Tam tasarım, 0.693 | Tam tasarım  0.706 | Tam tasarım  0.673
+[28/40] Gri giriş 0.234 | GT-RGB 0.252 | Baseline (ya 0.321 | + Consistenc 0.287 | + Consistenc 0.283 | Tam tasarım, 0.325 | Tam tasarım  0.281 | Tam tasarım  0.277
+[29/40] Gri giriş 0.450 | GT-RGB 0.448 | Baseline (ya 0.527 | + Consistenc 0.444 | + Consistenc 0.467 | Tam tasarım, 0.508 | Tam tasarım  0.484 | Tam tasarım  0.488
+[30/40] Gri giriş 0.396 | GT-RGB 0.406 | Baseline (ya 0.470 | + Consistenc 0.422 | + Consistenc 0.431 | Tam tasarım, 0.468 | Tam tasarım  0.412 | Tam tasarım  0.425
+[31/40] Gri giriş 0.545 | GT-RGB 0.526 | Baseline (ya 0.651 | + Consistenc 0.499 | + Consistenc 0.535 | Tam tasarım, 0.656 | Tam tasarım  0.569 | Tam tasarım  0.563
+[32/40] Gri giriş 0.462 | GT-RGB 0.464 | Baseline (ya 0.626 | + Consistenc 0.427 | + Consistenc 0.515 | Tam tasarım, 0.602 | Tam tasarım  0.563 | Tam tasarım  0.532
+[33/40] Gri giriş 0.283 | GT-RGB 0.329 | Baseline (ya 0.476 | + Consistenc 0.377 | + Consistenc 0.440 | Tam tasarım, 0.472 | Tam tasarım  0.435 | Tam tasarım  0.417
+[34/40] Gri giriş 0.417 | GT-RGB 0.477 | Baseline (ya 0.598 | + Consistenc 0.528 | + Consistenc 0.543 | Tam tasarım, 0.576 | Tam tasarım  0.546 | Tam tasarım  0.560
+[35/40] Gri giriş 0.388 | GT-RGB 0.407 | Baseline (ya 0.577 | + Consistenc 0.400 | + Consistenc 0.479 | Tam tasarım, 0.561 | Tam tasarım  0.519 | Tam tasarım  0.493
+[36/40] Gri giriş 0.438 | GT-RGB 0.451 | Baseline (ya 0.572 | + Consistenc 0.467 | + Consistenc 0.480 | Tam tasarım, 0.546 | Tam tasarım  0.502 | Tam tasarım  0.457
+[37/40] Gri giriş 0.267 | GT-RGB 0.293 | Baseline (ya 0.348 | + Consistenc 0.278 | + Consistenc 0.329 | Tam tasarım, 0.342 | Tam tasarım  0.328 | Tam tasarım  0.308
+[38/40] Gri giriş 0.449 | GT-RGB 0.449 | Baseline (ya 0.478 | + Consistenc 0.429 | + Consistenc 0.458 | Tam tasarım, 0.483 | Tam tasarım  0.462 | Tam tasarım  0.459
+[39/40] Gri giriş 0.326 | GT-RGB 0.393 | Baseline (ya 0.519 | + Consistenc 0.441 | + Consistenc 0.416 | Tam tasarım, 0.533 | Tam tasarım  0.441 | Tam tasarım  0.476
+[40/40] Gri giriş 0.610 | GT-RGB 0.628 | Baseline (ya 0.667 | + Consistenc 0.626 | + Consistenc 0.738 | Tam tasarım, 0.643 | Tam tasarım  0.690 | Tam tasarım  0.631
+# Tam-tasarım loss tabanı — n=40 val görüntüsü, 8×8 ızgara, BCE+Dice (low-res 256)
+
+| görüntü | loss (hedef: LoRA ep7 gri dal = notebook) | loss (hedef: orijinal SAM @ gri) | doygunluk (HSV S) |
+|---|---|---|---|
+| Gri giriş | 0.4415 | 0.4746 | 0.000 |
+| GT-RGB | 0.4555 | 0.5370 | 0.272 |
+| Baseline (yalnız MSE) | 0.5685 | 0.6228 | 0.228 |
+| + Consistency (pseudo-GT) | 0.4951 | 0.6225 | 0.265 |
+| + Consistency (kapalı döngü) | 0.5099 | 0.6198 | 0.259 |
+| Tam tasarım, yalnız MSE | 0.5616 | 0.6251 | 0.177 |
+| Tam tasarım + SC | 0.5190 | 0.6078 | 0.179 |
+| Tam tasarım + SC v2 (hedef GT) | 0.5167 | 0.5902 | 0.232 |
+DONE
+ZINCIR BITTI rc=0

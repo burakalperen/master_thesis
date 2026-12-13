@@ -1,0 +1,12 @@
+#!/bin/bash
+# RunPod volume'dan (S3 API) sonuclari lokale ceker: checkpoints/zhang, olcum JSON'lari, loglar. Pod kapaliyken de calisir.
+# Kullanim: bash seri/bulut_indir.sh   (aws s3 sync; yalniz degisenler iner). Anahtar .runpod_env (ekrana yazilmaz).
+set -o pipefail
+cd /Users/burak.ayaz/Desktop/burak_ws/master
+set -a; source .runpod_env; set +a
+EP="--region eu-ro-1 --endpoint-url https://s3api-eu-ro-1.runpod.io"; B="s3://w1gmo6dodh/master"
+echo "=== checkpoints/zhang"; aws s3 sync $EP "$B/checkpoints/zhang" checkpoints/zhang --exclude "*_last.pt" --only-show-errors
+echo "=== olcum json";       aws s3 sync $EP "$B/meeting5/bagimsiz_segmentor" meeting5/bagimsiz_segmentor --exclude "*" --include "*_sonuc*.json" --only-show-errors
+echo "=== loglar";           aws s3 sync $EP "$B/seri/log" seri/log --exclude "*" --include "zhang_*.log" --include "*_k1.log" --only-show-errors
+aws s3 cp $EP "$B/seri/log_kos_k1.txt" seri/log_kos_k1.txt --only-show-errors 2>/dev/null
+echo "=== BITTI"; tail -3 seri/log_kos_k1.txt 2>/dev/null
