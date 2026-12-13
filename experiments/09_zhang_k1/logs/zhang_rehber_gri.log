@@ -1,0 +1,71 @@
+[rehber_gri] cuda mode=rehber lam=0.0 n_sc=0 lr=1e-05 seed=42 n=5000
+/workspace/master/experiments/08_local_series/train_zhang.py:111: RuntimeWarning: Mean of empty slice
+  print(f"[{a.tag}] ep {ep} adim {step} zhang {np.mean(hist['zhang'][-50:]):.3f} ek {np.nanmean(hist['ek'][-50:] or [np.nan]):.4f} {(time.time()-t0)/60:.1f}dk", flush=True)
+[rehber_gri] ep 1 adim 50 zhang 3.605 ek nan 0.2dk
+[rehber_gri] ep 1 adim 100 zhang 3.618 ek nan 0.4dk
+[rehber_gri] ep 1 adim 150 zhang 3.809 ek nan 0.6dk
+[rehber_gri] ep 1 adim 200 zhang 3.676 ek nan 0.8dk
+[rehber_gri] ep 1 adim 250 zhang 3.825 ek nan 1.0dk
+[rehber_gri] ep 1 adim 300 zhang 3.842 ek nan 1.2dk
+[rehber_gri] ep 1 adim 350 zhang 3.655 ek nan 1.4dk
+[rehber_gri] ep 1 adim 400 zhang 3.380 ek nan 1.6dk
+[rehber_gri] ep 1 adim 450 zhang 3.789 ek nan 1.8dk
+[rehber_gri] ep 1 adim 500 zhang 3.750 ek nan 2.0dk
+[rehber_gri] ep 1 adim 550 zhang 3.556 ek nan 2.2dk
+[rehber_gri] ep 1 adim 600 zhang 3.704 ek nan 2.4dk
+[rehber_gri] epoch 1/5 kaydedildi (2.5 dk)
+[rehber_gri] ep 2 adim 650 zhang 3.784 ek nan 2.6dk
+[rehber_gri] ep 2 adim 700 zhang 3.729 ek nan 2.8dk
+[rehber_gri] ep 2 adim 750 zhang 3.683 ek nan 3.0dk
+[rehber_gri] ep 2 adim 800 zhang 3.598 ek nan 3.2dk
+[rehber_gri] ep 2 adim 850 zhang 3.553 ek nan 3.4dk
+[rehber_gri] ep 2 adim 900 zhang 3.648 ek nan 3.6dk
+[rehber_gri] ep 2 adim 950 zhang 3.730 ek nan 3.8dk
+[rehber_gri] ep 2 adim 1000 zhang 3.471 ek nan 3.9dk
+[rehber_gri] ep 2 adim 1050 zhang 3.469 ek nan 4.1dk
+[rehber_gri] ep 2 adim 1100 zhang 3.607 ek nan 4.3dk
+[rehber_gri] ep 2 adim 1150 zhang 3.664 ek nan 4.5dk
+[rehber_gri] ep 2 adim 1200 zhang 3.278 ek nan 4.7dk
+[rehber_gri] ep 2 adim 1250 zhang 3.489 ek nan 4.9dk
+[rehber_gri] epoch 2/5 kaydedildi (4.9 dk)
+[rehber_gri] ep 3 adim 1300 zhang 4.020 ek nan 5.1dk
+[rehber_gri] ep 3 adim 1350 zhang 3.411 ek nan 5.3dk
+[rehber_gri] ep 3 adim 1400 zhang 3.306 ek nan 5.5dk
+[rehber_gri] ep 3 adim 1450 zhang 3.725 ek nan 5.7dk
+[rehber_gri] ep 3 adim 1500 zhang 3.507 ek nan 5.9dk
+[rehber_gri] ep 3 adim 1550 zhang 3.362 ek nan 6.1dk
+[rehber_gri] ep 3 adim 1600 zhang 3.387 ek nan 6.3dk
+[rehber_gri] ep 3 adim 1650 zhang 3.486 ek nan 6.5dk
+[rehber_gri] ep 3 adim 1700 zhang 3.428 ek nan 6.7dk
+[rehber_gri] ep 3 adim 1750 zhang 3.566 ek nan 6.9dk
+[rehber_gri] ep 3 adim 1800 zhang 3.653 ek nan 7.1dk
+[rehber_gri] ep 3 adim 1850 zhang 3.637 ek nan 7.2dk
+[rehber_gri] epoch 3/5 kaydedildi (7.3 dk)
+[rehber_gri] ep 4 adim 1900 zhang 3.318 ek nan 7.4dk
+[rehber_gri] ep 4 adim 1950 zhang 3.309 ek nan 7.6dk
+[rehber_gri] ep 4 adim 2000 zhang 3.463 ek nan 7.8dk
+[rehber_gri] ep 4 adim 2050 zhang 3.539 ek nan 8.0dk
+[rehber_gri] ep 4 adim 2100 zhang 3.219 ek nan 8.1dk
+[rehber_gri] ep 4 adim 2150 zhang 3.555 ek nan 8.3dk
+[rehber_gri] ep 4 adim 2200 zhang 3.700 ek nan 8.5dk
+[rehber_gri] ep 4 adim 2250 zhang 3.485 ek nan 8.7dk
+[rehber_gri] ep 4 adim 2300 zhang 3.298 ek nan 8.9dk
+[rehber_gri] ep 4 adim 2350 zhang 3.392 ek nan 9.1dk
+[rehber_gri] ep 4 adim 2400 zhang 3.705 ek nan 9.3dk
+[rehber_gri] ep 4 adim 2450 zhang 3.825 ek nan 9.4dk
+[rehber_gri] ep 4 adim 2500 zhang 3.496 ek nan 9.6dk
+[rehber_gri] epoch 4/5 kaydedildi (9.6 dk)
+[rehber_gri] ep 5 adim 2550 zhang 3.445 ek nan 9.8dk
+[rehber_gri] ep 5 adim 2600 zhang 3.330 ek nan 10.0dk
+[rehber_gri] ep 5 adim 2650 zhang 3.736 ek nan 10.1dk
+[rehber_gri] ep 5 adim 2700 zhang 3.779 ek nan 10.3dk
+[rehber_gri] ep 5 adim 2750 zhang 3.493 ek nan 10.5dk
+[rehber_gri] ep 5 adim 2800 zhang 3.347 ek nan 10.7dk
+[rehber_gri] ep 5 adim 2850 zhang 3.444 ek nan 10.8dk
+[rehber_gri] ep 5 adim 2900 zhang 3.457 ek nan 11.0dk
+[rehber_gri] ep 5 adim 2950 zhang 3.390 ek nan 11.2dk
+[rehber_gri] ep 5 adim 3000 zhang 3.310 ek nan 11.4dk
+[rehber_gri] ep 5 adim 3050 zhang 3.551 ek nan 11.6dk
+[rehber_gri] ep 5 adim 3100 zhang 3.210 ek nan 11.8dk
+[rehber_gri] epoch 5/5 kaydedildi (11.9 dk)
+[rehber_gri] DONE

@@ -1,0 +1,7 @@
+=== EGIT rehber_gri_injlr inj_lr=1e-3 Sun Dec 13 22:04:37 UTC 2026
+[rehber_gri_injlr] enjeksiyon |W|=6.7919 maks=0.2260
+[rehber_gri_injlr] DONE
+=== CDR Sun Dec 13 22:16:11 UTC 2026
+=== COCO Sun Dec 13 22:19:56 UTC 2026
+=== SAMM2F Sun Dec 13 22:21:00 UTC 2026
+=== BITTI Sun Dec 13 22:25:41 UTC 2026

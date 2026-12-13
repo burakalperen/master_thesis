@@ -1,0 +1,909 @@
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+device cuda | val [0,300) | yapilacak 300 | modeller 3 | cikti /workspace/master/experiments/06_independent_segmentors/bagimsiz_segmentor_sonuc.json
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py:172: UserWarning: The following named arguments are not valid for `Mask2FormerImageProcessor.__init__` and were ignored: '_max_size'
+  return func(*args, **kwargs)
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[1/300] val #0  8 bolge  1 model (eksik)  1s  toplam 0.0dk  kalan ~7dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[2/300] val #1  8 bolge  1 model (eksik)  1s  toplam 0.0dk  kalan ~6dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[3/300] val #2  8 bolge  1 model (eksik)  1s  toplam 0.1dk  kalan ~5dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[4/300] val #3  8 bolge  1 model (eksik)  1s  toplam 0.1dk  kalan ~5dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[5/300] val #4  8 bolge  1 model (eksik)  1s  toplam 0.1dk  kalan ~5dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[6/300] val #5  8 bolge  1 model (eksik)  1s  toplam 0.1dk  kalan ~5dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[7/300] val #6  8 bolge  1 model (eksik)  1s  toplam 0.1dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[8/300] val #7  8 bolge  1 model (eksik)  1s  toplam 0.1dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[9/300] val #8  8 bolge  1 model (eksik)  1s  toplam 0.1dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[10/300] val #9  8 bolge  1 model (eksik)  1s  toplam 0.1dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[11/300] val #10  8 bolge  1 model (eksik)  1s  toplam 0.2dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[12/300] val #11  8 bolge  1 model (eksik)  1s  toplam 0.2dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[13/300] val #12  8 bolge  1 model (eksik)  1s  toplam 0.2dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[14/300] val #13  8 bolge  1 model (eksik)  1s  toplam 0.2dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[15/300] val #14  8 bolge  1 model (eksik)  1s  toplam 0.2dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[16/300] val #15  8 bolge  1 model (eksik)  1s  toplam 0.2dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[17/300] val #16  8 bolge  1 model (eksik)  1s  toplam 0.2dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[18/300] val #17  8 bolge  1 model (eksik)  1s  toplam 0.3dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[19/300] val #18  8 bolge  1 model (eksik)  1s  toplam 0.3dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[20/300] val #19  8 bolge  1 model (eksik)  1s  toplam 0.3dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[21/300] val #20  8 bolge  1 model (eksik)  1s  toplam 0.3dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[22/300] val #21  8 bolge  1 model (eksik)  1s  toplam 0.3dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[23/300] val #22  8 bolge  1 model (eksik)  1s  toplam 0.3dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[24/300] val #23  3 bolge  1 model (eksik)  1s  toplam 0.3dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[25/300] val #24  8 bolge  1 model (eksik)  1s  toplam 0.4dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[26/300] val #25  8 bolge  1 model (eksik)  1s  toplam 0.4dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[27/300] val #26  8 bolge  1 model (eksik)  1s  toplam 0.4dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[28/300] val #27  8 bolge  1 model (eksik)  1s  toplam 0.4dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[29/300] val #28  8 bolge  1 model (eksik)  1s  toplam 0.4dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[30/300] val #29  8 bolge  1 model (eksik)  1s  toplam 0.4dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[31/300] val #30  8 bolge  1 model (eksik)  1s  toplam 0.4dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[32/300] val #31  8 bolge  1 model (eksik)  1s  toplam 0.5dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[33/300] val #32  8 bolge  1 model (eksik)  1s  toplam 0.5dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[34/300] val #33  8 bolge  1 model (eksik)  1s  toplam 0.5dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[35/300] val #34  8 bolge  1 model (eksik)  1s  toplam 0.5dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[36/300] val #35  8 bolge  1 model (eksik)  1s  toplam 0.5dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[37/300] val #36  8 bolge  1 model (eksik)  1s  toplam 0.5dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[38/300] val #37  8 bolge  1 model (eksik)  1s  toplam 0.5dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[39/300] val #38  8 bolge  1 model (eksik)  1s  toplam 0.6dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[40/300] val #39  8 bolge  1 model (eksik)  1s  toplam 0.6dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[41/300] val #40  8 bolge  1 model (eksik)  1s  toplam 0.6dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[42/300] val #41  8 bolge  1 model (eksik)  1s  toplam 0.6dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[43/300] val #42  8 bolge  1 model (eksik)  1s  toplam 0.6dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[44/300] val #43  8 bolge  1 model (eksik)  1s  toplam 0.6dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[45/300] val #44  8 bolge  1 model (eksik)  1s  toplam 0.6dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[46/300] val #45  8 bolge  1 model (eksik)  1s  toplam 0.7dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[47/300] val #46  8 bolge  1 model (eksik)  1s  toplam 0.7dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[48/300] val #47  8 bolge  1 model (eksik)  1s  toplam 0.7dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[49/300] val #48  8 bolge  1 model (eksik)  1s  toplam 0.7dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[50/300] val #49  8 bolge  1 model (eksik)  1s  toplam 0.7dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[51/300] val #50  8 bolge  1 model (eksik)  1s  toplam 0.7dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[52/300] val #51  8 bolge  1 model (eksik)  1s  toplam 0.7dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[53/300] val #52  8 bolge  1 model (eksik)  1s  toplam 0.8dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[54/300] val #53  8 bolge  1 model (eksik)  1s  toplam 0.8dk  kalan ~4dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[55/300] val #54  8 bolge  1 model (eksik)  1s  toplam 0.8dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[56/300] val #55  8 bolge  1 model (eksik)  1s  toplam 0.8dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[57/300] val #56  8 bolge  1 model (eksik)  1s  toplam 0.8dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[58/300] val #57  8 bolge  1 model (eksik)  1s  toplam 0.8dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[59/300] val #58  4 bolge  1 model (eksik)  1s  toplam 0.8dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[60/300] val #59  8 bolge  1 model (eksik)  1s  toplam 0.9dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[61/300] val #60  8 bolge  1 model (eksik)  1s  toplam 0.9dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[62/300] val #61  8 bolge  1 model (eksik)  1s  toplam 0.9dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[63/300] val #62  8 bolge  1 model (eksik)  1s  toplam 0.9dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[64/300] val #63  8 bolge  1 model (eksik)  1s  toplam 0.9dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[65/300] val #64  8 bolge  1 model (eksik)  1s  toplam 0.9dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[66/300] val #65  8 bolge  1 model (eksik)  1s  toplam 0.9dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[67/300] val #66  8 bolge  1 model (eksik)  1s  toplam 1.0dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[68/300] val #67  8 bolge  1 model (eksik)  1s  toplam 1.0dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[69/300] val #68  8 bolge  1 model (eksik)  1s  toplam 1.0dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[70/300] val #69  8 bolge  1 model (eksik)  1s  toplam 1.0dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[71/300] val #70  8 bolge  1 model (eksik)  1s  toplam 1.0dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[72/300] val #71  8 bolge  1 model (eksik)  1s  toplam 1.0dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[73/300] val #72  8 bolge  1 model (eksik)  1s  toplam 1.0dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[74/300] val #73  8 bolge  1 model (eksik)  1s  toplam 1.1dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[75/300] val #74  8 bolge  1 model (eksik)  1s  toplam 1.1dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[76/300] val #75  8 bolge  1 model (eksik)  1s  toplam 1.1dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[77/300] val #76  8 bolge  1 model (eksik)  1s  toplam 1.1dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[78/300] val #77  8 bolge  1 model (eksik)  1s  toplam 1.1dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[79/300] val #78  8 bolge  1 model (eksik)  1s  toplam 1.1dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[80/300] val #79  8 bolge  1 model (eksik)  1s  toplam 1.1dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[81/300] val #80  8 bolge  1 model (eksik)  1s  toplam 1.2dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[82/300] val #81  8 bolge  1 model (eksik)  1s  toplam 1.2dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[83/300] val #82  8 bolge  1 model (eksik)  1s  toplam 1.2dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[84/300] val #83  8 bolge  1 model (eksik)  1s  toplam 1.2dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[85/300] val #84  8 bolge  1 model (eksik)  1s  toplam 1.2dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[86/300] val #85  8 bolge  1 model (eksik)  1s  toplam 1.2dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[87/300] val #86  8 bolge  1 model (eksik)  1s  toplam 1.2dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[88/300] val #87  8 bolge  1 model (eksik)  1s  toplam 1.3dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[89/300] val #88  8 bolge  1 model (eksik)  1s  toplam 1.3dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[90/300] val #89  8 bolge  1 model (eksik)  1s  toplam 1.3dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[91/300] val #90  8 bolge  1 model (eksik)  1s  toplam 1.3dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[92/300] val #91  8 bolge  1 model (eksik)  1s  toplam 1.3dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[93/300] val #92  8 bolge  1 model (eksik)  1s  toplam 1.3dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[94/300] val #93  8 bolge  1 model (eksik)  1s  toplam 1.3dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[95/300] val #94  8 bolge  1 model (eksik)  1s  toplam 1.4dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[96/300] val #95  8 bolge  1 model (eksik)  1s  toplam 1.4dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[97/300] val #96  8 bolge  1 model (eksik)  1s  toplam 1.4dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[98/300] val #97  8 bolge  1 model (eksik)  1s  toplam 1.4dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[99/300] val #98  3 bolge  1 model (eksik)  1s  toplam 1.4dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[100/300] val #99  8 bolge  1 model (eksik)  1s  toplam 1.4dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[101/300] val #100  8 bolge  1 model (eksik)  1s  toplam 1.4dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[102/300] val #101  8 bolge  1 model (eksik)  1s  toplam 1.5dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[103/300] val #102  8 bolge  1 model (eksik)  1s  toplam 1.5dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[104/300] val #103  8 bolge  1 model (eksik)  1s  toplam 1.5dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[105/300] val #104  8 bolge  1 model (eksik)  1s  toplam 1.5dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[106/300] val #105  8 bolge  1 model (eksik)  1s  toplam 1.5dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[107/300] val #106  7 bolge  1 model (eksik)  1s  toplam 1.5dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[108/300] val #107  8 bolge  1 model (eksik)  1s  toplam 1.5dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[109/300] val #108  8 bolge  1 model (eksik)  1s  toplam 1.6dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[110/300] val #109  8 bolge  1 model (eksik)  1s  toplam 1.6dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[111/300] val #110  8 bolge  1 model (eksik)  1s  toplam 1.6dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[112/300] val #111  8 bolge  1 model (eksik)  1s  toplam 1.6dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[113/300] val #112  8 bolge  1 model (eksik)  1s  toplam 1.6dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[114/300] val #113  8 bolge  1 model (eksik)  1s  toplam 1.6dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[115/300] val #114  8 bolge  1 model (eksik)  1s  toplam 1.6dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[116/300] val #115  8 bolge  1 model (eksik)  1s  toplam 1.7dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[117/300] val #116  8 bolge  1 model (eksik)  1s  toplam 1.7dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[118/300] val #117  8 bolge  1 model (eksik)  1s  toplam 1.7dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[119/300] val #118  8 bolge  1 model (eksik)  1s  toplam 1.7dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[120/300] val #119  6 bolge  1 model (eksik)  1s  toplam 1.7dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[121/300] val #120  8 bolge  1 model (eksik)  1s  toplam 1.7dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[122/300] val #121  8 bolge  1 model (eksik)  1s  toplam 1.7dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[123/300] val #122  8 bolge  1 model (eksik)  1s  toplam 1.7dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[124/300] val #123  8 bolge  1 model (eksik)  1s  toplam 1.8dk  kalan ~3dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[125/300] val #124  8 bolge  1 model (eksik)  1s  toplam 1.8dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[126/300] val #125  8 bolge  1 model (eksik)  1s  toplam 1.8dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[127/300] val #126  8 bolge  1 model (eksik)  1s  toplam 1.8dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[128/300] val #127  8 bolge  1 model (eksik)  1s  toplam 1.8dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[129/300] val #128  6 bolge  1 model (eksik)  1s  toplam 1.8dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[130/300] val #129  8 bolge  1 model (eksik)  1s  toplam 1.8dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[131/300] val #130  8 bolge  1 model (eksik)  1s  toplam 1.9dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[132/300] val #131  8 bolge  1 model (eksik)  1s  toplam 1.9dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[133/300] val #132  8 bolge  1 model (eksik)  1s  toplam 1.9dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[134/300] val #133  8 bolge  1 model (eksik)  1s  toplam 1.9dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[135/300] val #134  8 bolge  1 model (eksik)  1s  toplam 1.9dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[136/300] val #135  8 bolge  1 model (eksik)  1s  toplam 1.9dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[137/300] val #136  8 bolge  1 model (eksik)  1s  toplam 1.9dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[138/300] val #137  8 bolge  1 model (eksik)  1s  toplam 2.0dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[139/300] val #138  6 bolge  1 model (eksik)  1s  toplam 2.0dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[140/300] val #139  8 bolge  1 model (eksik)  1s  toplam 2.0dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[141/300] val #140  8 bolge  1 model (eksik)  1s  toplam 2.0dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[142/300] val #141  8 bolge  1 model (eksik)  1s  toplam 2.0dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[143/300] val #142  8 bolge  1 model (eksik)  1s  toplam 2.0dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[144/300] val #143  8 bolge  1 model (eksik)  1s  toplam 2.0dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[145/300] val #144  8 bolge  1 model (eksik)  1s  toplam 2.1dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[146/300] val #145  5 bolge  1 model (eksik)  1s  toplam 2.1dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[147/300] val #146  8 bolge  1 model (eksik)  1s  toplam 2.1dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[148/300] val #147  8 bolge  1 model (eksik)  1s  toplam 2.1dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[149/300] val #148  8 bolge  1 model (eksik)  1s  toplam 2.1dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[150/300] val #149  8 bolge  1 model (eksik)  1s  toplam 2.1dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[151/300] val #150  8 bolge  1 model (eksik)  1s  toplam 2.1dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[152/300] val #151  8 bolge  1 model (eksik)  1s  toplam 2.2dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[153/300] val #152  8 bolge  1 model (eksik)  1s  toplam 2.2dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[154/300] val #153  8 bolge  1 model (eksik)  1s  toplam 2.2dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[155/300] val #154  8 bolge  1 model (eksik)  1s  toplam 2.2dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[156/300] val #155  8 bolge  1 model (eksik)  1s  toplam 2.2dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[157/300] val #156  8 bolge  1 model (eksik)  1s  toplam 2.2dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[158/300] val #157  8 bolge  1 model (eksik)  1s  toplam 2.2dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[159/300] val #158  6 bolge  1 model (eksik)  1s  toplam 2.3dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[160/300] val #159  8 bolge  1 model (eksik)  1s  toplam 2.3dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[161/300] val #160  4 bolge  1 model (eksik)  1s  toplam 2.3dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[162/300] val #161  8 bolge  1 model (eksik)  1s  toplam 2.3dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[163/300] val #162  8 bolge  1 model (eksik)  1s  toplam 2.3dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[164/300] val #163  8 bolge  1 model (eksik)  1s  toplam 2.3dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[165/300] val #164  8 bolge  1 model (eksik)  1s  toplam 2.3dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[166/300] val #165  8 bolge  1 model (eksik)  1s  toplam 2.4dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[167/300] val #166  8 bolge  1 model (eksik)  1s  toplam 2.4dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[168/300] val #167  8 bolge  1 model (eksik)  1s  toplam 2.4dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[169/300] val #168  8 bolge  1 model (eksik)  1s  toplam 2.4dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[170/300] val #169  8 bolge  1 model (eksik)  1s  toplam 2.4dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[171/300] val #170  8 bolge  1 model (eksik)  1s  toplam 2.4dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[172/300] val #171  8 bolge  1 model (eksik)  1s  toplam 2.4dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[173/300] val #172  8 bolge  1 model (eksik)  1s  toplam 2.5dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[174/300] val #173  8 bolge  1 model (eksik)  1s  toplam 2.5dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[175/300] val #174  6 bolge  1 model (eksik)  1s  toplam 2.5dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[176/300] val #175  8 bolge  1 model (eksik)  1s  toplam 2.5dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[177/300] val #176  8 bolge  1 model (eksik)  1s  toplam 2.5dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[178/300] val #177  8 bolge  1 model (eksik)  1s  toplam 2.5dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[179/300] val #178  8 bolge  1 model (eksik)  1s  toplam 2.5dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[180/300] val #179  8 bolge  1 model (eksik)  1s  toplam 2.5dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[181/300] val #180  8 bolge  1 model (eksik)  1s  toplam 2.6dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[182/300] val #181  7 bolge  1 model (eksik)  1s  toplam 2.6dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[183/300] val #182  8 bolge  1 model (eksik)  1s  toplam 2.6dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[184/300] val #183  8 bolge  1 model (eksik)  1s  toplam 2.6dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[185/300] val #184  8 bolge  1 model (eksik)  1s  toplam 2.6dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[186/300] val #185  8 bolge  1 model (eksik)  1s  toplam 2.6dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[187/300] val #186  8 bolge  1 model (eksik)  1s  toplam 2.7dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[188/300] val #187  8 bolge  1 model (eksik)  1s  toplam 2.7dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[189/300] val #188  8 bolge  1 model (eksik)  1s  toplam 2.7dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[190/300] val #189  8 bolge  1 model (eksik)  1s  toplam 2.7dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[191/300] val #190  8 bolge  1 model (eksik)  1s  toplam 2.7dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[192/300] val #191  8 bolge  1 model (eksik)  1s  toplam 2.7dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[193/300] val #192  8 bolge  1 model (eksik)  1s  toplam 2.7dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[194/300] val #193  8 bolge  1 model (eksik)  1s  toplam 2.7dk  kalan ~2dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[195/300] val #194  8 bolge  1 model (eksik)  1s  toplam 2.8dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[196/300] val #195  8 bolge  1 model (eksik)  1s  toplam 2.8dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[197/300] val #196  8 bolge  1 model (eksik)  1s  toplam 2.8dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[198/300] val #197  4 bolge  1 model (eksik)  1s  toplam 2.8dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[199/300] val #198  8 bolge  1 model (eksik)  1s  toplam 2.8dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[200/300] val #199  8 bolge  1 model (eksik)  1s  toplam 2.8dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[201/300] val #200  8 bolge  1 model (eksik)  1s  toplam 2.8dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[202/300] val #201  7 bolge  1 model (eksik)  1s  toplam 2.9dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[203/300] val #202  8 bolge  1 model (eksik)  1s  toplam 2.9dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[204/300] val #203  8 bolge  1 model (eksik)  1s  toplam 2.9dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[205/300] val #204  8 bolge  1 model (eksik)  1s  toplam 2.9dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[206/300] val #205  8 bolge  1 model (eksik)  1s  toplam 2.9dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[207/300] val #206  8 bolge  1 model (eksik)  1s  toplam 2.9dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[208/300] val #207  8 bolge  1 model (eksik)  1s  toplam 2.9dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[209/300] val #208  8 bolge  1 model (eksik)  1s  toplam 3.0dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[210/300] val #209  8 bolge  1 model (eksik)  1s  toplam 3.0dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[211/300] val #210  8 bolge  1 model (eksik)  1s  toplam 3.0dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[212/300] val #211  8 bolge  1 model (eksik)  1s  toplam 3.0dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[213/300] val #212  8 bolge  1 model (eksik)  1s  toplam 3.0dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[214/300] val #213  8 bolge  1 model (eksik)  1s  toplam 3.0dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[215/300] val #214  8 bolge  1 model (eksik)  1s  toplam 3.0dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[216/300] val #215  8 bolge  1 model (eksik)  1s  toplam 3.1dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[217/300] val #216  8 bolge  1 model (eksik)  1s  toplam 3.1dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[218/300] val #217  8 bolge  1 model (eksik)  1s  toplam 3.1dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[219/300] val #218  8 bolge  1 model (eksik)  1s  toplam 3.1dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[220/300] val #219  8 bolge  1 model (eksik)  1s  toplam 3.1dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[221/300] val #220  8 bolge  1 model (eksik)  1s  toplam 3.1dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[222/300] val #221  8 bolge  1 model (eksik)  1s  toplam 3.1dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[223/300] val #222  8 bolge  1 model (eksik)  1s  toplam 3.2dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[224/300] val #223  8 bolge  1 model (eksik)  1s  toplam 3.2dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[225/300] val #224  8 bolge  1 model (eksik)  1s  toplam 3.2dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[226/300] val #225  8 bolge  1 model (eksik)  1s  toplam 3.2dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[227/300] val #226  8 bolge  1 model (eksik)  1s  toplam 3.2dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[228/300] val #227  8 bolge  1 model (eksik)  1s  toplam 3.2dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[229/300] val #228  8 bolge  1 model (eksik)  1s  toplam 3.2dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[230/300] val #229  8 bolge  1 model (eksik)  1s  toplam 3.3dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[231/300] val #230  8 bolge  1 model (eksik)  1s  toplam 3.3dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[232/300] val #231  8 bolge  1 model (eksik)  1s  toplam 3.3dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[233/300] val #232  8 bolge  1 model (eksik)  1s  toplam 3.3dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[234/300] val #233  8 bolge  1 model (eksik)  1s  toplam 3.3dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[235/300] val #234  8 bolge  1 model (eksik)  1s  toplam 3.3dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[236/300] val #235  8 bolge  1 model (eksik)  1s  toplam 3.3dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[237/300] val #236  8 bolge  1 model (eksik)  1s  toplam 3.4dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[238/300] val #237  8 bolge  1 model (eksik)  1s  toplam 3.4dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[239/300] val #238  8 bolge  1 model (eksik)  1s  toplam 3.4dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[240/300] val #239  8 bolge  1 model (eksik)  1s  toplam 3.4dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[241/300] val #240  8 bolge  1 model (eksik)  1s  toplam 3.4dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[242/300] val #241  8 bolge  1 model (eksik)  1s  toplam 3.4dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[243/300] val #242  8 bolge  1 model (eksik)  1s  toplam 3.4dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[244/300] val #243  8 bolge  1 model (eksik)  1s  toplam 3.5dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[245/300] val #244  8 bolge  1 model (eksik)  1s  toplam 3.5dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[246/300] val #245  8 bolge  1 model (eksik)  1s  toplam 3.5dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[247/300] val #246  8 bolge  1 model (eksik)  1s  toplam 3.5dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[248/300] val #247  8 bolge  1 model (eksik)  1s  toplam 3.5dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[249/300] val #248  8 bolge  1 model (eksik)  1s  toplam 3.5dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[250/300] val #249  3 bolge  1 model (eksik)  1s  toplam 3.5dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[251/300] val #250  8 bolge  1 model (eksik)  1s  toplam 3.6dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[252/300] val #251  8 bolge  1 model (eksik)  1s  toplam 3.6dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[253/300] val #252  8 bolge  1 model (eksik)  1s  toplam 3.6dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[254/300] val #253  8 bolge  1 model (eksik)  1s  toplam 3.6dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[255/300] val #254  8 bolge  1 model (eksik)  1s  toplam 3.6dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[256/300] val #255  8 bolge  1 model (eksik)  1s  toplam 3.6dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[257/300] val #256  8 bolge  1 model (eksik)  1s  toplam 3.6dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[258/300] val #257  8 bolge  1 model (eksik)  1s  toplam 3.7dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[259/300] val #258  8 bolge  1 model (eksik)  1s  toplam 3.7dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[260/300] val #259  8 bolge  1 model (eksik)  1s  toplam 3.7dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[261/300] val #260  8 bolge  1 model (eksik)  1s  toplam 3.7dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[262/300] val #261  8 bolge  1 model (eksik)  1s  toplam 3.7dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[263/300] val #262  8 bolge  1 model (eksik)  1s  toplam 3.7dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[264/300] val #263  8 bolge  1 model (eksik)  1s  toplam 3.7dk  kalan ~1dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[265/300] val #264  8 bolge  1 model (eksik)  1s  toplam 3.8dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[266/300] val #265  8 bolge  1 model (eksik)  1s  toplam 3.8dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[267/300] val #266  8 bolge  1 model (eksik)  1s  toplam 3.8dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[268/300] val #267  8 bolge  1 model (eksik)  1s  toplam 3.8dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[269/300] val #268  8 bolge  1 model (eksik)  1s  toplam 3.8dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[270/300] val #269  8 bolge  1 model (eksik)  1s  toplam 3.8dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[271/300] val #270  8 bolge  1 model (eksik)  1s  toplam 3.8dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[272/300] val #271  8 bolge  1 model (eksik)  1s  toplam 3.9dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[273/300] val #272  8 bolge  1 model (eksik)  1s  toplam 3.9dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[274/300] val #273  8 bolge  1 model (eksik)  1s  toplam 3.9dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[275/300] val #274  8 bolge  1 model (eksik)  1s  toplam 3.9dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[276/300] val #275  8 bolge  1 model (eksik)  1s  toplam 3.9dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[277/300] val #276  8 bolge  1 model (eksik)  1s  toplam 3.9dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[278/300] val #277  8 bolge  1 model (eksik)  1s  toplam 3.9dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[279/300] val #278  6 bolge  1 model (eksik)  1s  toplam 4.0dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[280/300] val #279  8 bolge  1 model (eksik)  1s  toplam 4.0dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[281/300] val #280  8 bolge  1 model (eksik)  1s  toplam 4.0dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[282/300] val #281  8 bolge  1 model (eksik)  1s  toplam 4.0dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[283/300] val #282  8 bolge  1 model (eksik)  1s  toplam 4.0dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[284/300] val #283  8 bolge  1 model (eksik)  1s  toplam 4.0dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[285/300] val #284  8 bolge  1 model (eksik)  1s  toplam 4.0dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[286/300] val #285  8 bolge  1 model (eksik)  1s  toplam 4.1dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[287/300] val #286  8 bolge  1 model (eksik)  1s  toplam 4.1dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[288/300] val #287  8 bolge  1 model (eksik)  1s  toplam 4.1dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[289/300] val #288  8 bolge  1 model (eksik)  1s  toplam 4.1dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[290/300] val #289  3 bolge  1 model (eksik)  1s  toplam 4.1dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[291/300] val #290  8 bolge  1 model (eksik)  1s  toplam 4.1dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[292/300] val #291  8 bolge  1 model (eksik)  1s  toplam 4.1dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[293/300] val #292  8 bolge  1 model (eksik)  1s  toplam 4.2dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[294/300] val #293  8 bolge  1 model (eksik)  1s  toplam 4.2dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[295/300] val #294  8 bolge  1 model (eksik)  1s  toplam 4.2dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[296/300] val #295  8 bolge  1 model (eksik)  1s  toplam 4.2dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[297/300] val #296  8 bolge  1 model (eksik)  1s  toplam 4.2dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[298/300] val #297  8 bolge  1 model (eksik)  1s  toplam 4.2dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[299/300] val #298  6 bolge  1 model (eksik)  1s  toplam 4.2dk  kalan ~0dk
+`label_ids_to_fuse` unset. No instance will be fused.
+`label_ids_to_fuse` unset. No instance will be fused.
+[300/300] val #299  8 bolge  1 model (eksik)  1s  toplam 4.3dk  kalan ~0dk
+DONE — /workspace/master/experiments/06_independent_segmentors/bagimsiz_segmentor_sonuc.json

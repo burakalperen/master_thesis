@@ -1,0 +1,40 @@
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+N_IMG 300 | yapilacak 300 | modeller 3
+[10/300] toplam 0.1dk kalan ~4dk
+[20/300] toplam 0.3dk kalan ~4dk
+[30/300] toplam 0.4dk kalan ~3dk
+[40/300] toplam 0.5dk kalan ~3dk
+[50/300] toplam 0.6dk kalan ~3dk
+[60/300] toplam 0.7dk kalan ~3dk
+[70/300] toplam 0.9dk kalan ~3dk
+[80/300] toplam 1.0dk kalan ~3dk
+[90/300] toplam 1.1dk kalan ~3dk
+[100/300] toplam 1.2dk kalan ~2dk
+[110/300] toplam 1.3dk kalan ~2dk
+[120/300] toplam 1.5dk kalan ~2dk
+[130/300] toplam 1.6dk kalan ~2dk
+[140/300] toplam 1.7dk kalan ~2dk
+[150/300] toplam 1.8dk kalan ~2dk
+[160/300] toplam 1.9dk kalan ~2dk
+[170/300] toplam 2.1dk kalan ~2dk
+[180/300] toplam 2.2dk kalan ~1dk
+[190/300] toplam 2.3dk kalan ~1dk
+[200/300] toplam 2.4dk kalan ~1dk
+[210/300] toplam 2.5dk kalan ~1dk
+[220/300] toplam 2.7dk kalan ~1dk
+[230/300] toplam 2.8dk kalan ~1dk
+[240/300] toplam 2.9dk kalan ~1dk
+[250/300] toplam 3.0dk kalan ~1dk
+[260/300] toplam 3.2dk kalan ~0dk
+[270/300] toplam 3.3dk kalan ~0dk
+[280/300] toplam 3.4dk kalan ~0dk
+[290/300] toplam 3.5dk kalan ~0dk
+[300/300] toplam 3.6dk kalan ~0dk
+DONE

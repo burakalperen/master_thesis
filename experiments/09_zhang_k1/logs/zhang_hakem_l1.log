@@ -1,0 +1,69 @@
+[hakem_l1] cuda mode=hakem lam=1.0 n_sc=4 lr=1e-05 seed=42 n=5000
+[hakem_l1] ep 1 adim 50 zhang 3.603 ek 0.6246 1.5dk
+[hakem_l1] ep 1 adim 100 zhang 3.618 ek 0.6114 2.9dk
+[hakem_l1] ep 1 adim 150 zhang 3.805 ek 0.6217 4.4dk
+[hakem_l1] ep 1 adim 200 zhang 3.673 ek 0.6194 5.9dk
+[hakem_l1] ep 1 adim 250 zhang 3.821 ek 0.6253 7.4dk
+[hakem_l1] ep 1 adim 300 zhang 3.841 ek 0.6156 8.8dk
+[hakem_l1] ep 1 adim 350 zhang 3.655 ek 0.6147 10.3dk
+[hakem_l1] ep 1 adim 400 zhang 3.379 ek 0.6054 11.8dk
+[hakem_l1] ep 1 adim 450 zhang 3.788 ek 0.6233 13.3dk
+[hakem_l1] ep 1 adim 500 zhang 3.753 ek 0.6135 14.8dk
+[hakem_l1] ep 1 adim 550 zhang 3.555 ek 0.6213 16.3dk
+[hakem_l1] ep 1 adim 600 zhang 3.703 ek 0.6353 17.8dk
+[hakem_l1] epoch 1/5 kaydedildi (18.6 dk)
+[hakem_l1] ep 2 adim 650 zhang 3.787 ek 0.6141 19.3dk
+[hakem_l1] ep 2 adim 700 zhang 3.728 ek 0.6274 20.8dk
+[hakem_l1] ep 2 adim 750 zhang 3.689 ek 0.6153 22.3dk
+[hakem_l1] ep 2 adim 800 zhang 3.600 ek 0.6178 23.8dk
+[hakem_l1] ep 2 adim 850 zhang 3.560 ek 0.6191 25.3dk
+[hakem_l1] ep 2 adim 900 zhang 3.650 ek 0.6193 26.9dk
+[hakem_l1] ep 2 adim 950 zhang 3.730 ek 0.6133 28.4dk
+[hakem_l1] ep 2 adim 1000 zhang 3.472 ek 0.6179 29.9dk
+[hakem_l1] ep 2 adim 1050 zhang 3.470 ek 0.6138 31.4dk
+[hakem_l1] ep 2 adim 1100 zhang 3.611 ek 0.6035 33.0dk
+[hakem_l1] ep 2 adim 1150 zhang 3.663 ek 0.6100 34.5dk
+[hakem_l1] ep 2 adim 1200 zhang 3.279 ek 0.5980 36.0dk
+[hakem_l1] ep 2 adim 1250 zhang 3.493 ek 0.6126 37.6dk
+[hakem_l1] epoch 2/5 kaydedildi (37.6 dk)
+[hakem_l1] ep 3 adim 1300 zhang 4.026 ek 0.6052 39.1dk
+[hakem_l1] ep 3 adim 1350 zhang 3.417 ek 0.6233 40.6dk
+[hakem_l1] ep 3 adim 1400 zhang 3.306 ek 0.6105 42.2dk
+[hakem_l1] ep 3 adim 1450 zhang 3.731 ek 0.6235 43.7dk
+[hakem_l1] ep 3 adim 1500 zhang 3.511 ek 0.6050 45.2dk
+[hakem_l1] ep 3 adim 1550 zhang 3.362 ek 0.6157 46.7dk
+[hakem_l1] ep 3 adim 1600 zhang 3.392 ek 0.6017 48.2dk
+[hakem_l1] ep 3 adim 1650 zhang 3.485 ek 0.6061 49.8dk
+[hakem_l1] ep 3 adim 1700 zhang 3.433 ek 0.6153 51.3dk
+[hakem_l1] ep 3 adim 1750 zhang 3.569 ek 0.5965 52.8dk
+[hakem_l1] ep 3 adim 1800 zhang 3.656 ek 0.6138 54.3dk
+[hakem_l1] ep 3 adim 1850 zhang 3.641 ek 0.5989 55.8dk
+[hakem_l1] epoch 3/5 kaydedildi (56.6 dk)
+[hakem_l1] ep 4 adim 1900 zhang 3.325 ek 0.5995 57.3dk
+[hakem_l1] ep 4 adim 1950 zhang 3.315 ek 0.6049 58.8dk
+[hakem_l1] ep 4 adim 2000 zhang 3.472 ek 0.6214 60.3dk
+[hakem_l1] ep 4 adim 2050 zhang 3.547 ek 0.6137 61.9dk
+[hakem_l1] ep 4 adim 2100 zhang 3.224 ek 0.6026 63.4dk
+[hakem_l1] ep 4 adim 2150 zhang 3.560 ek 0.6404 64.9dk
+[hakem_l1] ep 4 adim 2200 zhang 3.711 ek 0.6022 66.4dk
+[hakem_l1] ep 4 adim 2250 zhang 3.485 ek 0.6366 68.0dk
+[hakem_l1] ep 4 adim 2300 zhang 3.299 ek 0.6022 69.5dk
+[hakem_l1] ep 4 adim 2350 zhang 3.404 ek 0.5851 71.0dk
+[hakem_l1] ep 4 adim 2400 zhang 3.714 ek 0.6116 72.5dk
+[hakem_l1] ep 4 adim 2450 zhang 3.830 ek 0.5845 74.0dk
+[hakem_l1] ep 4 adim 2500 zhang 3.502 ek 0.5997 75.5dk
+[hakem_l1] epoch 4/5 kaydedildi (75.5 dk)
+[hakem_l1] ep 5 adim 2550 zhang 3.452 ek 0.6077 77.0dk
+[hakem_l1] ep 5 adim 2600 zhang 3.337 ek 0.6029 78.5dk
+[hakem_l1] ep 5 adim 2650 zhang 3.747 ek 0.6052 79.9dk
+[hakem_l1] ep 5 adim 2700 zhang 3.789 ek 0.6114 81.4dk
+[hakem_l1] ep 5 adim 2750 zhang 3.503 ek 0.6088 82.9dk
+[hakem_l1] ep 5 adim 2800 zhang 3.355 ek 0.5987 84.4dk
+[hakem_l1] ep 5 adim 2850 zhang 3.450 ek 0.6086 85.9dk
+[hakem_l1] ep 5 adim 2900 zhang 3.467 ek 0.6145 87.4dk
+[hakem_l1] ep 5 adim 2950 zhang 3.402 ek 0.6217 88.9dk
+[hakem_l1] ep 5 adim 3000 zhang 3.314 ek 0.6179 90.3dk
+[hakem_l1] ep 5 adim 3050 zhang 3.557 ek 0.6243 91.8dk
+[hakem_l1] ep 5 adim 3100 zhang 3.219 ek 0.5943 93.3dk
+[hakem_l1] epoch 5/5 kaydedildi (94.1 dk)
+[hakem_l1] DONE

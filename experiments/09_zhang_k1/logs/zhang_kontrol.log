@@ -1,0 +1,73 @@
+[prior] train setinden kutu onceligi hesaplaniyor...
+[prior] 136 s
+[kontrol] cuda mode=kontrol lam=0.0 n_sc=0 lr=1e-05 seed=42 n=5000
+/workspace/master/experiments/08_local_series/train_zhang.py:111: RuntimeWarning: Mean of empty slice
+  print(f"[{a.tag}] ep {ep} adim {step} zhang {np.mean(hist['zhang'][-50:]):.3f} ek {np.nanmean(hist['ek'][-50:] or [np.nan]):.4f} {(time.time()-t0)/60:.1f}dk", flush=True)
+[kontrol] ep 1 adim 50 zhang 3.604 ek nan 0.2dk
+[kontrol] ep 1 adim 100 zhang 3.618 ek nan 0.3dk
+[kontrol] ep 1 adim 150 zhang 3.808 ek nan 0.5dk
+[kontrol] ep 1 adim 200 zhang 3.676 ek nan 0.7dk
+[kontrol] ep 1 adim 250 zhang 3.825 ek nan 0.9dk
+[kontrol] ep 1 adim 300 zhang 3.842 ek nan 1.0dk
+[kontrol] ep 1 adim 350 zhang 3.656 ek nan 1.2dk
+[kontrol] ep 1 adim 400 zhang 3.379 ek nan 1.4dk
+[kontrol] ep 1 adim 450 zhang 3.789 ek nan 1.6dk
+[kontrol] ep 1 adim 500 zhang 3.751 ek nan 1.8dk
+[kontrol] ep 1 adim 550 zhang 3.554 ek nan 2.0dk
+[kontrol] ep 1 adim 600 zhang 3.705 ek nan 2.2dk
+[kontrol] epoch 1/5 kaydedildi (2.3 dk)
+[kontrol] ep 2 adim 650 zhang 3.786 ek nan 2.4dk
+[kontrol] ep 2 adim 700 zhang 3.730 ek nan 2.5dk
+[kontrol] ep 2 adim 750 zhang 3.685 ek nan 2.7dk
+[kontrol] ep 2 adim 800 zhang 3.597 ek nan 2.9dk
+[kontrol] ep 2 adim 850 zhang 3.554 ek nan 3.0dk
+[kontrol] ep 2 adim 900 zhang 3.649 ek nan 3.2dk
+[kontrol] ep 2 adim 950 zhang 3.730 ek nan 3.4dk
+[kontrol] ep 2 adim 1000 zhang 3.471 ek nan 3.5dk
+[kontrol] ep 2 adim 1050 zhang 3.471 ek nan 3.7dk
+[kontrol] ep 2 adim 1100 zhang 3.608 ek nan 3.9dk
+[kontrol] ep 2 adim 1150 zhang 3.666 ek nan 4.0dk
+[kontrol] ep 2 adim 1200 zhang 3.279 ek nan 4.2dk
+[kontrol] ep 2 adim 1250 zhang 3.491 ek nan 4.4dk
+[kontrol] epoch 2/5 kaydedildi (4.4 dk)
+[kontrol] ep 3 adim 1300 zhang 4.024 ek nan 4.6dk
+[kontrol] ep 3 adim 1350 zhang 3.413 ek nan 4.7dk
+[kontrol] ep 3 adim 1400 zhang 3.305 ek nan 4.9dk
+[kontrol] ep 3 adim 1450 zhang 3.728 ek nan 5.1dk
+[kontrol] ep 3 adim 1500 zhang 3.508 ek nan 5.3dk
+[kontrol] ep 3 adim 1550 zhang 3.365 ek nan 5.4dk
+[kontrol] ep 3 adim 1600 zhang 3.389 ek nan 5.6dk
+[kontrol] ep 3 adim 1650 zhang 3.489 ek nan 5.8dk
+[kontrol] ep 3 adim 1700 zhang 3.430 ek nan 6.0dk
+[kontrol] ep 3 adim 1750 zhang 3.567 ek nan 6.1dk
+[kontrol] ep 3 adim 1800 zhang 3.655 ek nan 6.3dk
+[kontrol] ep 3 adim 1850 zhang 3.640 ek nan 6.5dk
+[kontrol] epoch 3/5 kaydedildi (6.6 dk)
+[kontrol] ep 4 adim 1900 zhang 3.320 ek nan 6.6dk
+[kontrol] ep 4 adim 1950 zhang 3.313 ek nan 6.8dk
+[kontrol] ep 4 adim 2000 zhang 3.466 ek nan 7.0dk
+[kontrol] ep 4 adim 2050 zhang 3.543 ek nan 7.2dk
+[kontrol] ep 4 adim 2100 zhang 3.222 ek nan 7.3dk
+[kontrol] ep 4 adim 2150 zhang 3.557 ek nan 7.5dk
+[kontrol] ep 4 adim 2200 zhang 3.702 ek nan 7.7dk
+[kontrol] ep 4 adim 2250 zhang 3.487 ek nan 7.9dk
+[kontrol] ep 4 adim 2300 zhang 3.299 ek nan 8.1dk
+[kontrol] ep 4 adim 2350 zhang 3.398 ek nan 8.3dk
+[kontrol] ep 4 adim 2400 zhang 3.708 ek nan 8.5dk
+[kontrol] ep 4 adim 2450 zhang 3.829 ek nan 8.7dk
+[kontrol] ep 4 adim 2500 zhang 3.499 ek nan 8.9dk
+[kontrol] epoch 4/5 kaydedildi (8.9 dk)
+[kontrol] ep 5 adim 2550 zhang 3.453 ek nan 9.1dk
+[kontrol] ep 5 adim 2600 zhang 3.335 ek nan 9.2dk
+[kontrol] ep 5 adim 2650 zhang 3.740 ek nan 9.4dk
+[kontrol] ep 5 adim 2700 zhang 3.782 ek nan 9.6dk
+[kontrol] ep 5 adim 2750 zhang 3.498 ek nan 9.8dk
+[kontrol] ep 5 adim 2800 zhang 3.349 ek nan 9.9dk
+[kontrol] ep 5 adim 2850 zhang 3.446 ek nan 10.1dk
+[kontrol] ep 5 adim 2900 zhang 3.460 ek nan 10.4dk
+[kontrol] ep 5 adim 2950 zhang 3.395 ek nan 10.5dk
+[kontrol] ep 5 adim 3000 zhang 3.313 ek nan 10.7dk
+[kontrol] ep 5 adim 3050 zhang 3.556 ek nan 11.0dk
+[kontrol] ep 5 adim 3100 zhang 3.213 ek nan 11.2dk
+[kontrol] epoch 5/5 kaydedildi (11.3 dk)
+[kontrol] DONE
