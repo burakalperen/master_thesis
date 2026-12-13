@@ -20,36 +20,67 @@
 \begin{document}
 \maketitle
 
+\section*{Arka plan: yöntem ve bugüne kadarki durum}
+Tezin fikri, dondurulmuş bir segmentasyon modelini (SAM) renklendirme eğitiminde ``semantik gözlemci''
+olarak kullanmak: renklendirici nesne sınırlarını bozmasın, bir nesnenin rengi komşusuna taşmasın. SAM'in
+bölge bilgisi üç biçimde kullanılabilir ve raporda üçü de denendi:
+\begin{itemize}
+  \item \textbf{Hakem (loss):} renklendiricinin çıktısı SAM'den geçirilir, SAM'in bulduğu maske hedef
+        maskeyle karşılaştırılır, fark ceza olarak modele geri verilir (raporda v1--v3).
+  \item \textbf{Rehber (mimari):} SAM'in gri görüntüden çıkardığı bölge haritası ağın içine verilir; her
+        piksel kendi nesnesinin ortalama özelliğini görür, renk kararını nesne bütününe göre verebilir
+        (raporda Seri~J, ``bölge enjeksiyonu'').
+  \item \textbf{Son-işlem:} eğitim yok; çıktıda her SAM bölgesinin rengi bölge medyanına eşitlenir. Bu bir
+        yöntem adayı değil, turnusol: eğitilmiş mekanizma basit düzleştirmeden fazlasını yapıyor mu?
+\end{itemize}
+Kazancın gerçek olup olmadığını SAM'in kendisiyle ölçmek döngüsel olur (öğretmen ve sınav aynı model); bu
+yüzden raporda bağımsız hakemler kuruldu: COCO'nun insan çizimi nesne maskeleri, eğitimde kullanılmayan
+Mask2Former segmentörü ve literatürün taşma metriği CDR. Raporun bulgusu, küçük bir U-Net'te üç yolun da
+yalnız SAM'in kendi puanını yükselttiği, bağımsız hakemlerde kazancın küçük ya da sıfır kaldığıydı.
+
 \section*{Neden bu test}
-Gönderdiğim raporun son bölümlerindeki teşhis şuydu: bütün deneyler sepya basan küçük bir MSE U-Net'inde
-yapıldı; renk basmayan bir modelde taşacak renk olmadığından ``semantik tutarlılık'' kazancının tavanı küçük
-kalıyor ve eğitimsiz bir bölge medyanı bile eğitilmiş mekanizmayı geçiyordu. Raporda ``sıradaki tek test''
-olarak yazdığım şeyi yaptım: gerçekten renk basan bir renklendiricide (Zhang vd.\ ECCV 2016, 32M parametre,
-313 ab kutusu üzerinde sınıflandırma) aynı kontrol mantığıyla dört satır.
+Raporun son bölümündeki teşhis şuydu: bütün deneyler sepya basan küçük bir MSE U-Net'inde yapıldı;
+renk basmayan bir modelde taşacak renk olmadığından ``semantik tutarlılık'' kazancının tavanı küçük kalıyor,
+eğitimsiz bir bölge medyanı bile eğitilmiş mekanizmayı geçiyordu. Yani kazancın küçüklüğü yöntemden mi,
+zeminden mi geliyor, ayırt edilemiyordu. Raporda ``sıradaki tek test'' olarak yazdığım şeyi yaptım: gerçekten
+renk basan bir renklendiricide (Zhang vd.\ ECCV 2016; 32M parametre, ab rengini 313 kutu üzerinde
+sınıflandırarak tahmin eder, bu yüzden MSE'nin aksine soluk değil canlı renk üretir) aynı üç kullanım
+biçimini, aynı kontrol mantığıyla, yan yana ölçmek.
 
 \section*{Ne yapıldı}
 Zhang'ın önceden eğitilmiş ağırlığı, raporla aynı 5000 COCO görüntüsünde kısa fine-tune edildi (5 epoch,
-batch 8, seed 42, lr $10^{-5}$, BN istatistikleri donuk, Zhang'ın kendi sınıflandırma loss'u). Dört satır:
+batch 8, seed 42, lr $10^{-5}$, BN istatistikleri donuk, Zhang'ın kendi sınıflandırma loss'u). Her satır
+aynı reçeteyle eğitildi; tek değişken SAM'in kullanım biçimi:
 \begin{enumerate}
-  \item \textbf{Kontrol:} SAM yok.
+  \item \textbf{Kontrol:} SAM yok. Diğer üç satırın kıyas noktası; ``fine-tune'un kendisi ne yapıyor''
+        sorusu için ayrıca Zhang'ın orijinal ağırlığıyla da kıyaslandı.
   \item \textbf{SAM hakem:} rapordaki v2 tutarlılık loss'u (orijinal SAM @ çıktı vs.\ orijinal SAM @ GT,
-        BCE+Dice); Zhang loss'u $\approx 4{,}5$, SC $\approx 0{,}7$ olduğundan $\lambda \in \{1, 5\}$.
-  \item \textbf{SAM rehber:} rapordaki bölge enjeksiyonu (Seri~J), Zhang'ın son katmanından önceki
-        256 kanallı özelliğe: $F' = F + W\cdot\mathrm{ortalama}_R(F)$, $W$ sıfır-init; bölge haritası gri
-        görüntüden LoRA'lı SAM ile (oracle değil).
-  \item \textbf{Eğitimsiz medyan:} kontrolün çıktısında her SAM bölgesinin rengi bölge medyanına eşitlenir
-        (turnusol: eğitilmiş mekanizma basit düzleştirmeden fazlasını yapıyor mu).
+        BCE+Dice), Zhang loss'una eklenir. Zhang loss'u $\approx 4{,}5$, tutarlılık terimi $\approx 0{,}7$
+        olduğundan iki ağırlık denendi: $\lambda = 1$ (ılımlı) ve $\lambda = 5$ (baskın).
+  \item \textbf{SAM rehber:} rapordaki bölge enjeksiyonu, Zhang'ın son katmanından önceki 256 kanallı
+        özelliğe: $F' = F + W\cdot\mathrm{ortalama}_R(F)$; $W$ sıfırdan başlar, yani eğitimin başında model
+        kontrolle özdeştir. Bölge haritası gri görüntüden LoRA'lı SAM ile çıkarılır (gerçek kullanım koşulu,
+        GT'ye bakan oracle harita değil).
+  \item \textbf{Eğitimsiz medyan:} kontrolün çıktısında her SAM bölgesinin ab rengi bölge medyanına eşitlenir.
 \end{enumerate}
-Ölçüm raporla aynı: 300 val görüntüsü; COCO insan maskesi (SAM yalnız ölçüm aracı; \emph{çözülebilir} =
-256 px'te ayırt edilebilen nesneler), Mask2Former (SAM'siz hakem), CDR (kenar metriği), PSNR/LPIPS; artı
-\emph{renklilik} (Hasler--Süsstrunk), çıktının gerçekten renkli olduğunu sayıyla göstermek için.
-Başarı kriteri koşudan önce yazıldı: rehber $-$ kontrol, COCO çözülebilir $\ge +0{,}02$ ve \%95 GA sıfırı
-dışlasın; Mask2Former aynı yönde; rehber medyanı geçsin; renklilik kontrolün $\ge \%90$'ı; PSNR $\ge -0{,}3$ dB.
+Ölçüm raporla aynı, 300 val görüntüsünde:
+\begin{itemize}
+  \item \textbf{COCO insan maskesi:} hedef insan çizimi nesne maskeleri; SAM yalnız ölçüm aracı (noktadan
+        maske çıkarır). \emph{Tümü}: bütün nesneler; \emph{çözülebilir}: 256 px çıktıda zaten ayırt edilebilen
+        nesneler, kazancın mümkün olduğu katman.
+  \item \textbf{Mask2Former:} SAM'siz hakem; SAM'e özgü etkileri ayıklar.
+  \item \textbf{CDR:} literatürün taşma metriği (kenarda renk kümelerinin bozulması).
+  \item \textbf{PSNR/LPIPS} ve \textbf{renklilik} (Hasler--Süsstrunk): renk doğruluğu bedeli ve çıktının
+        gerçekten renkli olduğunun sayısal kanıtı.
+\end{itemize}
+Başarı kriteri koşudan önce yazıldı: rehber $-$ kontrol, COCO çözülebilir $\ge +0{,}02$ ve \%95 güven aralığı
+sıfırı dışlasın; Mask2Former aynı yönde; rehber medyanı geçsin; renklilik kontrolün $\ge \%90$'ı; PSNR
+$\ge -0{,}3$ dB.
 
 Koşular kiralık bir RTX 4090'da yapıldı ($\sim$3,5 saat). Bir sapma kaydedildi: ilk koşuda (K1) sıfırdan
 başlayan enjeksiyon modülü lr $10^{-5}$ ile hiç hareket etmedi (ağırlık normu 0,18; çıktı kontrolle birebir
-aynı). Rehber satırı modüle ayrı lr ($10^{-3}$) ile tekrarlandı (K1b; norm 6,8). Kriter değişmedi; tabloda
-K1b verilmiştir.
+aynı); yani rehber satırı ölçülmemiş sayıldı. Modüle ayrı lr ($10^{-3}$) verilerek tekrarlandı (K1b; norm
+6,8, modül bu sefer öğrendi). Kriter değişmedi; tabloda K1b verilmiştir.
 
 \section*{Sonuç}
 \begin{table}[H]\centering\small
@@ -94,17 +125,15 @@ v1--v3, Seri~J, Zhang) aynı desen çıktı --- SAM ile ölçülen metrikler art
 metrikleri artmıyor. Açık uç, bölge haritasının her denemede SAM'den gelmesi; harita kaynağı değiştirilince
 tablo değişirse yöntem yolu yeniden açılır. İki olası çerçeve:
 \begin{itemize}
-  \item \textbf{Yöntem makalesi:} SAM'siz haritayla rehber satırı (aşağıda 3.\ soru) bağımsız hakemde kazanç
+  \item \textbf{Yöntem makalesi:} SAM'siz bir haritayla (Mask2Former ya da insan maskesi) rehber satırı bağımsız hakemde kazanç
         verirse; ``SAM'i hakem değil rehber yapın, haritayı şuradan alın'' çizgisi kurulur.
   \item \textbf{Değerlendirme/analiz makalesi:} vermezse. Elimizdeki tablo ana sonuç olur: \emph{SAM-tabanlı
         critic/rehber ile SAM-tabanlı değerlendirme birbirini besler; bağımsız segmentör ve kenar metrikleri
         bunu doğrulamaz; basit bir son-işlem aynı SAM artışını daha fazla verir.} Ön-kayıtlı kriterler, gerçek
         renklendirici ve dört kurulum bu çerçeveyi savunulabilir kılıyor.
 \end{itemize}
-Hangi çerçevede ilerleyeceğimizi sizinle birlikte kararlaştırmak istiyorum.
 
 \noindent Kod, loglar ve görüntü düzeyi sonuçlar:
 \url{https://github.com/burakalperen/master_thesis/tree/main/experiments/09_zhang_k1}
-(deney kartı, özet tablo, görüntü düzeyi JSON, cfg ve loglar). Raporun güncel sürümü (yeni Bölüm~6.8):
-\url{https://github.com/burakalperen/master_thesis/blob/main/report/progress_report.pdf}
+(deney kartı, özet tablo, görüntü düzeyi JSON, cfg ve loglar). 
 \end{document}
