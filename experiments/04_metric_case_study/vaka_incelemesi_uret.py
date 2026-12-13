@@ -36,7 +36,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-_m2 = "/Users/burak.ayaz/Desktop/burak_ws/master/experiments"
+_m2 = os.path.join(os.environ.get("TEZ_BASE", "/Users/burak.ayaz/Desktop/burak_ws/master"), "experiments")
 spec = importlib.util.spec_from_file_location(
     "gt", os.path.join(_m2, "02_loss_gradient", "gradyan_birim_testi.py"))
 gt = importlib.util.module_from_spec(spec)

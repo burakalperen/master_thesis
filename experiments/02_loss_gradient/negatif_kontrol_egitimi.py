@@ -30,7 +30,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-_here = "/Users/burak.ayaz/Desktop/burak_ws/master/experiments"
+_here = os.path.join(os.environ.get("TEZ_BASE", "/Users/burak.ayaz/Desktop/burak_ws/master"), "experiments")
 
 spec = importlib.util.spec_from_file_location(
     "gt", os.path.join(_here, "02_loss_gradient", "gradyan_birim_testi.py"))

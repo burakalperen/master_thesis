@@ -27,8 +27,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-_tb_path = ("/Users/burak.ayaz/Desktop/burak_ws/master/experiments/"
-            "01_modality_gap/tum_bolgeler_dogrulama_olcum.py")
+_tb_path = (os.path.join(os.environ.get("TEZ_BASE", "/Users/burak.ayaz/Desktop/burak_ws/master"), "experiments", "01_modality_gap/tum_bolgeler_dogrulama_olcum.py"))
 spec = importlib.util.spec_from_file_location("tb", _tb_path)
 tb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tb)

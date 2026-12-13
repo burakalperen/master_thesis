@@ -29,7 +29,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-_m2 = "/Users/burak.ayaz/Desktop/burak_ws/master/experiments"
+_m2 = os.path.join(os.environ.get("TEZ_BASE", "/Users/burak.ayaz/Desktop/burak_ws/master"), "experiments")
 
 
 def _load(name, path):

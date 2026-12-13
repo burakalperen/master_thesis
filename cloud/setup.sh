@@ -9,8 +9,9 @@ grep -q TEZ_BASE ~/.bashrc 2>/dev/null || cat >> ~/.bashrc <<EOF
 export TEZ_BASE=/workspace/master HF_HOME=/workspace/hf_cache TORCH_HOME=/workspace/torch_cache
 cd /workspace/master
 EOF
-pip install -q --upgrade pip
-pip install -q segment-anything lpips "transformers>=4.40" scipy scikit-image timm pillow numpy
+PIP="pip install -q --break-system-packages"   # RunPod imaji PEP 668 (externally-managed) uyarisi verir; konteynerde guvenli
+$PIP --upgrade pip
+$PIP segment-anything lpips "transformers==4.51.0" accelerate scipy scikit-image matplotlib timm pillow numpy   # lokalle ayni transformers (M2F agirliklari eksiksiz yuklensin)
 python3 - <<'EOF'
 import torch, segment_anything, lpips, transformers, skimage, scipy
 print("torch", torch.__version__, "cuda", torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else "-")

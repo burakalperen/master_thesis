@@ -28,8 +28,7 @@ import numpy as np
 import torch
 
 spec = importlib.util.spec_from_file_location(
-    "ev", "/Users/burak.ayaz/Desktop/burak_ws/master/experiments/"
-          "01_modality_gap/core/sam_lora_core.py")
+    "ev", os.path.join(os.environ.get("TEZ_BASE", "/Users/burak.ayaz/Desktop/burak_ws/master"), "experiments", "01_modality_gap/core/sam_lora_core.py"))
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 
