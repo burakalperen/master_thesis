@@ -99,6 +99,10 @@ if os.path.isdir(os.path.join(ev.BASE_DIR, "src", "colorizers")):
                     _c = json.load(open(_cp)); MODELS.append((f"Zhang {_tag} [{_c['mode']}" + (f" λ={_c['lam']}" if _c["mode"] == "hakem" else "") + "]", f"zhang/{_f}"))
         if os.path.exists(os.path.join(ZHANG_DIR, "zhang_kontrol.pth")) and os.path.exists(os.path.join(ZHANG_DIR, "hist_kontrol.json")):
             MODELS += [("Zhang kontrol + bölge medyanı (eğitimsiz)", "post/zhang_median_1.0"), ("Zhang kontrol + bölge medyanı ½ (eğitimsiz)", "post/zhang_median_0.5")]
+            # Oracle renk testi (14.12): kontrol ciktisinda her gri-SAM bolgesinin ab ortalamasi GT'nin bolge ortalamasina kaydirilir
+            # (bolge ici yapi korunur: ab + (mean_gt - mean_pred)); "flat" = bolge tamamen GT ortalamasina esitlenir (oracle renk + duzlestirme).
+            # Soru: bagimsiz hakem icin kaldirac "hangi renk" mi, "yapi" mi?
+            MODELS += [("Zhang kontrol + oracle bölge rengi (yapı korunur)", "post/zhang_oraclemean_1.0"), ("Zhang kontrol + oracle bölge rengi (düz)", "post/zhang_oracleflat_1.0")]
 if os.environ.get("OLCUM_MODELLER"):
     import re as _re
     MODELS = [(_n, _f) for _n, _f in MODELS if _f in (None, "gt") or _re.search(os.environ["OLCUM_MODELLER"], _n)]
@@ -190,8 +194,19 @@ def zhang_forward(name, fname, model, gray256):
         _c = _zhang_cfg(fname)
         if _c["mode"] == "rehber": reg = region_input(name, _c.get("region_dir") or "masks_gray_lora")
     _, ab = model(L, region=reg)
-    if fname.startswith("post/zhang"):
+    if fname.startswith("post/zhang_median"):
         ab = Z.region_median_ab(ab, region_input(name, "masks_gray_lora"), float(fname.split("_")[-1]))
+    elif fname.startswith("post/zhang_oracle"):
+        from PIL import Image as _Im
+        with _Im.open(os.path.join(ev.VAL_DIR, "rgb", name)) as im:
+            gt256, _ = ev.resize_longest_and_pad(im.convert("RGB"), UNET_SIZE)
+        ab_gt = Z.rgb_to_lab(gt256[None].to(DEVICE))[:, 1:]; reg = region_input(name, "masks_gray_lora"); r = reg[0]
+        out = ab.clone()
+        for rid in torch.unique(r).tolist():
+            if rid == 0: continue
+            m = r == rid; mg = ab_gt[0][:, m].mean(1, keepdim=True)
+            out[0][:, m] = mg if "flat" in fname else ab[0][:, m] + (mg - ab[0][:, m].mean(1, keepdim=True))
+        ab = out
     return Z.lab_to_rgb(torch.cat([L, ab], 1))
 
 

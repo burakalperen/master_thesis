@@ -13,6 +13,9 @@ Deney kartı. Ayrıntılı okuma: `EXPERIMENT_LOG.md` (K1, K1b), rapor §6.8. Ko
 | medyan | eğitimsiz, kontrol çıktısında bölge medyanı | ölçümde `post/zhang_median_1.0` / `_0.5` |
 | `Zhang orijinal` | fine-tune yok | referans |
 
+## Ek: oracle renk testi (14.12, eğitimsiz, `run_oracle_renk.sh`)
+Kontrol çıktısında bölge rengi GT ortalamasına kaydırılır (`post/zhang_oraclemean_1.0` yapı korunur, `post/zhang_oracleflat_1.0` düz). Sonuç: PSNR +3 dB, SAM-metrikleri +0.09, M2F yalnız +0.01 → bağımsız segmentörün gördüğü hata bölge-altı ölçekte. Satırlar `summary_zhang.md` içinde.
+
 ## Bu klasördeki dosyalar
 - `summary_zhang.md` — kontrol farkları tablosu (bootstrap %95 GA) ve düzeyler.
 - `results_zhang_k1.json` — görüntü düzeyi sonuçlar (300 val): PSNR/LPIPS/renklilik, SAM-IoU pGT, M2F, COCO (tümü/çözülebilir), CDR; yalnız Zhang satırları + referanslar.

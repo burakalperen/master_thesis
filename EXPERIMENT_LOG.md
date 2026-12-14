@@ -701,6 +701,28 @@ Okuma:
 - Sonuç: Zhang tabanında da SAM'i rehber olarak vermek bağımsız hakemlerde kazanç vermiyor. Üç kullanım biçimi (hakem, rehber, test-zamanı medyan)
   aynı tabloda; hepsi SAM-ölçümlü metrikleri yükseltip SAM'siz metrikleri yükseltmiyor. Yöntem makalesi iddiası düşüyor; analiz makalesi çerçevesi.
 
+## Oracle renk testi (14.12.2026, lokal, eğitim yok, 43 dk)
+
+Soru: bağımsız hakem (Mask2Former) için kaldıraç "hangi renk" mi, "yapı/taşma" mı? Zhang kontrol çıktısında her gri-SAM bölgesinin ab
+ortalaması GT'nin bölge ortalamasına kaydırıldı; (a) bölge içi yapı korunarak (ab + Δmean), (b) düz (bölge = GT ortalaması). `post/zhang_oracle*`.
+
+| model − Zhang kontrol (300 val) | COCO tümü | COCO çözülebilir | M2F SAM'siz | CDR | SAM-IoU pGT | PSNR / LPIPS |
+|---|---|---|---|---|---|---|
+| oracle bölge rengi, yapı korunur | +0.005 | **+0.026** ✓ | +0.009 (0 içerir) | +0.000 | **+0.088** ✓ | +2.95 dB / −0.049 |
+| oracle bölge rengi, düz | +0.007 | **+0.028** ✓ | **+0.014** ✓ | **−0.008** ✓ | **+0.094** ✓ | +3.43 dB / −0.053 |
+| (kıyas) medyan, eğitimsiz | +0.011 | **+0.036** ✓ | −0.000 | **−0.008** ✓ | **+0.057** ✓ | +0.07 / +0.001 |
+
+Düzeyler M2F: gri 256→1024 0.797, Zhang kontrol 0.774, oracle 0.783/0.788, GT 0.876.
+
+Okuma:
+- Bölge düzeyinde **doğru** renk bile M2F açığının (0.10) yalnız ~%10'unu kapatıyor (+0.009/+0.014); PSNR +3 dB ve SAM-metrikleri (+0.09) ise fırlıyor.
+  Yani "yanlış bölge rengi" teşhisi SAM/PSNR için doğru, bağımsız segmentör için yetersiz.
+- Gri giriş (renk yok) M2F'te her renklendirilmiş çıktıdan iyi (0.797): renklendirme M2F'i bozuyor ve bozulma bölge ortalamalarından değil,
+  bölge altı ölçekte (küçük nesneler, doku içi renk lekeleri, ince yapılar; SAM 16×16 haritası ~50 bölge, bunları çözmüyor).
+- Dolayısıyla SAM-bölgesi paradigması (hakem/rehber/medyan/oracle) M2F'in gördüğü hatayı adresleyemiyor; M2F'in gördüğü şey bölge
+  ortalamasından daha ince. Bu, yöntem değil ölçek sorunu: bölge-düzeyi bilgi (SAM) ile segmentörün ihtiyacı (piksel/doku düzeyi doğruluk) örtüşmüyor.
+- CDR: yapı korunduğunda 0, düzleştirildiğinde −0.008 → CDR gerçekten kenarları ölçüyor, renk ortalamasına duyarsız; medyan ve düz oracle aynı CDR cezası.
+
 ## Yapılacaklar
 
 Güncel iş listesi ve takibi `TODO.md` dosyasında. Bu dosya yalnızca denemelerin kayıt ve sonuçlarını tutar.

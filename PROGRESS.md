@@ -522,6 +522,9 @@ gerekirse yanına kısa bir not / tarih eklenir.
   [+0.0020,+0.0137], çözülebilir +0.0089, CDR +0.0010 GA>0, PSNR −0.11 dB; oracle (+0.0066) ile aynı düzey, harita darboğaz değil.
   +bölge loss gri haritada ek pay yok (COCO +0.0006; yalnız pGT SAM-IoU +0.0127). Haritalar `dataset/*/masks_gray_lora/` kalıcı,
   Zhang (K1) için kullanılacak. `experiments/08_local_series/summary.md`, EXPERIMENT_LOG 10.12 J5.
+- **14.12.2026 — Oracle renk testi (eğitimsiz):** Zhang kontrol çıktısında bölge renkleri GT ortalamasına kaydırıldı: PSNR +3 dB, SAM-metrikleri +0.09,
+  COCO çözülebilir +0.026 ✓ ama M2F yalnız +0.009/+0.014 (açık 0.10). Bağımsız segmentörü bozan şey bölge ortalaması değil, bölge-altı ölçekte renk;
+  SAM-bölgesi paradigması bu ölçeği adresleyemiyor. EXPERIMENT_LOG "Oracle renk testi".
 - **14.12.2026 — K1b rehber tekrar (inj lr 1e-3, modül öğrendi |W| 6.8):** kontrole göre COCO +0.007 / çözülebilir +0.011 ✓ ama M2F −0.007, CDR −0.001 ✓;
   medyanın (+0.036) üçte biri. Ön-kayıtlı kriter sağlanmadı. Rehber de hakem ve medyan gibi yalnız SAM-ölçümlü metrikleri yükseltiyor. Yöntem iddiası
   düştü → analiz makalesi çerçevesi. EXPERIMENT_LOG K1b.
